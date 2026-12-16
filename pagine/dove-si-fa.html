@@ -255,7 +255,8 @@ var PAROLE={
  "suap":"negozio attivita commercio impresa apertura bar ristorante",
  "acqua":"acqua guasto allaccio contatore autobotte",
  "certificati-urbanistici":"cdu terreno urbanistica",
- "abusivismo-condono":"abuso edilizio sanatoria",
+ "condono":"condono edilizio sanatoria abuso",
+ "abusivismo":"abuso edilizio",
  "numerazione-civica":"numero civico via indirizzo",
  "espropriazioni":"esproprio",
  "agricoltura":"agricoltore iap coltivatore pescatore",
@@ -313,7 +314,8 @@ var OURP="lun, mer, ven 8:30–13:00; mar e gio 8:30–13:00 e 15:00–17:00"; /
    con tutti gli orari del Municipio (ver:"registro").
    Leva e certificati storici: come l'Anagrafe, pomeriggio martedì e giovedì (confermato dall'Assessorato, 1/12/2026).
    SUE e SUAP: ricevono lun e mer di mattina e gio di pomeriggio, su appuntamento; il martedì no (confermato dall'Assessorato, 1/12/2026).
-   OSU sono le fasce prenotabili su Municipium; la prenotazione è solo online (confermato dall'Assessorato, 9/12/2026). */
+   OSU sono le fasce prenotabili su Municipium; la prenotazione è solo online (confermato dall'Assessorato, 9/12/2026).
+   Condono edilizio: è di competenza del SUE, non dell'abusivismo (comunicazione all'Assessorato, 16/12/2026). */
 var OSU="lun e mer 9:00–12:30; gio 15:30–17:00";
 /* Polizia Locale: orari dei due uffici del Comando (comunicazione scritta del Comando, 10/12/2026); vedi la sede «polizialocale» */
 var OPC="mer 11:00–13:00; gio 17:00–19:00";
@@ -383,10 +385,11 @@ var SERVIZI=[
  {id:"permessi-polizia",c:"altri",n:"Permessi della Polizia Locale, anche il «pass rosa»",sedi:[{s:"polizialocale",uff:"Ufficio rilascio permessi",orario:OPP,ver:"comando"}],nota:"All'Ufficio rilascio permessi si chiede anche il «pass rosa» per la sosta delle donne in gravidanza. Comando della Polizia Locale: 0923 993100."},
  /* Casa, edilizia e imprese */
  {id:"sue",c:"casa",n:"Pratiche edilizie (SUE): CILA, SCIA, permessi di costruire",url:ST+"/procedure%3Ac_e974%3Aaccedere.servizi.sue",label:"Sportello telematico",sedi:[T("SUE – Edilizia privata",{orario:OSU,prenota:PRENOTA,ver:"conferma"})],nota:"Si riceve solo su appuntamento, da prenotare online."},
+ {id:"condono",c:"casa",n:"Condono edilizio",sedi:[T("SUE – Edilizia privata",{orario:OSU,prenota:PRENOTA,ver:"conferma"})],nota:"Il condono è di competenza del SUE, non dell'ufficio che si occupa di abusivismo edilizio. Si riceve solo su appuntamento, da prenotare online."},
  {id:"suap",c:"casa",n:"Attività produttive (SUAP): aprire, modificare o cessare un'attività",url:ST+"/procedure%3Ac_e974%3Aaccedere.servizi.suap",label:"Sportello telematico",sedi:[T("SUAP",{orario:OSU,prenota:PRENOTA,ver:"conferma"})],nota:"Si riceve solo su appuntamento, da prenotare online."},
  {id:"acqua",c:"casa",n:"Acqua: allacci, guasti, autobotti e autolettura del contatore",sedi:[T("Servizio idrico – front office (segnalazioni, guasti, autobotti)",{orario:OSI,ver:"cartello"}),T("Ufficio contratti (allacci, contratti e volture)",{orario:OCO,ver:"conferma"})],nota:"Autobotti: 0923 993550 e 333 9349932. L'autolettura si può inviare anche su WhatsApp."},
  {id:"certificati-urbanistici",c:"casa",n:"Certificati di destinazione urbanistica e pareri urbanistici",sedi:[T("Urbanistica",{orario:OUA,ver:"modulo"})]},
- {id:"abusivismo-condono",c:"casa",n:"Abusivismo edilizio e condono",sedi:[T("Urbanistica",{orario:OUA,ver:"modulo"})]},
+ {id:"abusivismo",c:"casa",n:"Abusivismo edilizio",sedi:[T("Urbanistica",{orario:OUA,ver:"modulo"})],nota:"Per il condono edilizio non si va qui ma al SUE: vedi «Condono edilizio»."},
  {id:"numerazione-civica",c:"casa",n:"Numero civico e toponomastica",sedi:[T("Toponomastica",{orario:OTO,ver:"modulo"})]},
  {id:"espropriazioni",c:"casa",n:"Espropriazioni",sedi:[T("Espropriazioni",{orario:OES,ver:"modulo"})]},
  {id:"agricoltura",c:"casa",n:"Qualifiche agricole (imprenditore agricolo, coltivatore diretto) e pesca",sedi:[T("Agricoltura e pesca",{orario:OUA,ver:"modulo"})]},

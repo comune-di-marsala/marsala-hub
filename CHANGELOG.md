@@ -2,6 +2,11 @@
 
 Le versioni sono quelle del kit MRS (`VERSIONE_KIT` in `sistema/sistema.py`). Il kit è copiato dentro ogni pagina: quando cambia, tutte le pagine vanno reincollate su Municipium.
 
+## Pagine · 16 dicembre 2026
+
+- **«Dove si fa?»**: il condono edilizio diventa una voce a sé, allo Sportello unico per l'edilizia (SUE), che ne ha la competenza; «Abusivismo edilizio» resta all'Urbanistica e rimanda al SUE. La ricerca trova il SUE anche con «condono» e «sanatoria».
+- **Marsala Hub**: la scheda di «Dove si fa?» conta 69 pratiche (erano 68).
+
 ## 2.3.0 · 16 dicembre 2026 · prima versione pubblica
 
 - Il repository diventa pubblico: codice con licenza EUPL-1.2 (`LICENSE`), documentazione con licenza CC BY 4.0 (`LICENSES/`), scheda `publiccode.yml` per il catalogo del software a riuso di Developers Italia, regole per contribuire in `CONTRIBUTING.md`.
