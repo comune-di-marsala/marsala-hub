@@ -1,0 +1,84 @@
+<div id="mrs-pagina" data-pagina="disinfestazione">
+@KIT@
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+  <li><a href="#di-prossimi">Prossimi interventi</a></li>
+  <li><a href="#di-cosa">Cosa fare durante gli interventi</a></li>
+  <li><a href="#di-chi">Chi chiamare</a></li>
+  <li><a href="#di-fatti">Interventi già fatti</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="di-prossimi">Prossimi interventi</h2>
+<div id="di-prossimi-box"><div class="mrs-avviso mrs-avviso--info"><p>Il calendario compare qui con JavaScript attivo. Gli interventi sono annunciati anche nelle notizie del sito.</p></div></div>
+
+<h2 class="mrs-h2" id="di-cosa">Cosa fare durante gli interventi</h2>
+<p class="mrs-p">Il Comune, tramite una ditta specializzata, interviene in strade e aree pubbliche: il centro storico, il centro urbano e i quartieri di case popolari. La derattizzazione si fa con esche in tombini, pozzetti e rete fognaria; la disinfestazione di notte, con sostanze autorizzate dall'ASP. Lungo le vie interessate la ditta mette i cartelli.</p>
+<div class="mrs-griglia mrs-griglia--due">
+  <div class="mrs-card mrs-card--verde">
+    <h3 class="mrs-h3">Se abiti in una via interessata</h3>
+    <ul class="mrs-lista mrs-lista--si">
+      <li>Chiudi porte e finestre durante l'intervento.</li>
+      <li>Non lasciare fuori cibo, piantine aromatiche e panni stesi.</li>
+      <li>Tieni in casa cani, gatti e altri animali.</li>
+    </ul>
+  </div>
+  <div class="mrs-card mrs-card--verde">
+    <h3 class="mrs-h3">Se hai un locale</h3>
+    <ul class="mrs-lista mrs-lista--si">
+      <li>Togli sedie e tavoli dalle aree esterne prima dell'intervento.</li>
+      <li>Non esporre alimenti all'aperto.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="mrs-h2" id="di-chi">Chi chiamare</h2>
+<ul class="mrs-lista">
+  <li><strong>Topi o insetti in strada, in una piazza o in un'area pubblica:</strong> fai una <a href="@LINK:segnalazione@">segnalazione</a> dall'app Municipium o dal sito, con la foto e il punto sulla mappa.</li>
+  <li><strong>Informazioni sul servizio e sul calendario:</strong> se ne occupa il Settore Servizi pubblici locali. Chiama il centralino <a href="tel:+390923993111">0923 993111</a>.</li>
+</ul>
+<div class="mrs-avviso" data-bozza hidden><p><strong>Da acquisire:</strong> un recapito diretto del servizio e chi interviene in case e condomini privati (Settore Servizi pubblici locali)</p></div>
+
+<h2 class="mrs-h2" id="di-fatti">Interventi già fatti</h2>
+<ul class="mrs-elenco" id="di-fatti-elenco"></ul>
+
+<p class="mrs-fonti">Fonti: notizie del Comune di Marsala sugli interventi di derattizzazione e disinfestazione (giugno 2026) ed elenco delle vie allegato.</p>
+</div>
+
+<script>
+/* Pagina «Disinfestazione e derattizzazione» · kit MRS @VERSIONE@. Per aggiornare il calendario cambia solo il blocco DATI DA AGGIORNARE:
+   un intervento nuovo è una riga in INTERVENTI; il giorno dopo passa da solo tra quelli già fatti. */
+(function(){
+"use strict";
+
+/* ===================== DATI DA AGGIORNARE ===================== */
+/* BOZZA: true mostra in pagina i dati ancora da acquisire. Va messo a false prima di pubblicare. */
+var BOZZA = false;
+var S3 = "https://www.comune.marsala.tp.it/s3/3885/allegati/", NEWS = "https://www.comune.marsala.tp.it/it/news/";
+/* data (AAAA-MM-GG) · cosa e a che ora · zone · elenco delle vie · notizia */
+var INTERVENTI = [
+  {data:"2026-06-22", cosa:"Derattizzazione in mattinata; disinfestazione dalle 23:00 fino alle 5:00 del giorno dopo", zone:"Centro storico, centro urbano e quartieri popolari (prima fase 2026)",
+   vie:S3 + "interventi-derattizzazione-e-disinfestazione.pdf", notizia:NEWS + "lunedi-prossimo-gli-interventi-di-derattizzazione-e-disinfestazione"}
+];
+/* cosa manca nel calendario (si vede solo in bozza) */
+var DA_ACQUISIRE = "le fasi successive del 2026, se ci sono state, e il calendario 2027 (Settore Servizi pubblici locali)";
+
+/* ===================== LOGICA (per aggiornare i dati non serve toccarla) ===================== */
+var E = MRS.esc, OGGI = MRS.oggi();
+function $(id){ return document.getElementById(id); }
+function riga(x){
+  return '<li class="mrs-riga"><span class="mrs-riga-chiave">' + E(MRS.data(x.data, {giorno:true})) + '</span><div class="mrs-riga-corpo"><strong>' + E(x.cosa) + '</strong>' +
+    '<p class="mrs-nota">' + E(x.zone) + '</p>' +
+    '<p class="mrs-nota">' + (x.vie ? '<a href="' + E(x.vie) + '">Elenco delle vie (PDF)</a>' : '') + (x.vie && x.notizia ? ' · ' : '') + (x.notizia ? '<a href="' + E(x.notizia) + '">Notizia</a>' : '') + '</p></div></li>';
+}
+var futuri = INTERVENTI.filter(function(x){ return x.data >= OGGI; }).sort(function(a, b){ return a.data < b.data ? -1 : 1; });
+var fatti = INTERVENTI.filter(function(x){ return x.data < OGGI; }).sort(function(a, b){ return a.data < b.data ? 1 : -1; });
+var bozza = BOZZA ? '<div class="mrs-avviso" data-bozza hidden><p><strong>Da acquisire:</strong> ' + E(DA_ACQUISIRE) + '</p></div>' : '';
+$("di-prossimi-box").innerHTML = futuri.length ?
+  '<div class="mrs-avviso mrs-avviso--verde"><p class="mrs-avviso-titolo">Il prossimo intervento</p><p class="mrs-evidenza">' + E(MRS.data(futuri[0].data, {giorno:true})) + '</p><p>' + E(futuri[0].cosa) + '. ' + E(futuri[0].zone) + '.</p></div>' +
+    (futuri.length > 1 ? '<ul class="mrs-elenco">' + futuri.slice(1).map(riga).join('') + '</ul>' : '') + bozza :
+  '<div class="mrs-avviso mrs-avviso--info"><p>In questo momento non ci sono interventi annunciati. Le date si pubblicano qui e nelle notizie del sito qualche giorno prima.</p></div>' + bozza;
+$("di-fatti-elenco").innerHTML = fatti.length ? fatti.map(riga).join('') : '<li class="mrs-riga"><div class="mrs-riga-corpo">Nessun intervento nel 2026.</div></li>';
+})();
+</script>

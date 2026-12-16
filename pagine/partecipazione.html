@@ -1,0 +1,87 @@
+<div id="mrs-pagina" data-pagina="partecipazione">
+@KIT@
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+  <li><a href="#pa-incontri">Incontri sulla mappa</a></li>
+  <li><a href="#pa-numeri">I numeri del portale</a></li>
+  <li><a href="#pa-spazi">Spazi di partecipazione</a></li>
+  <li><a href="#pa-come">Come partecipare</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="pa-incontri">Incontri sulla mappa</h2>
+<div class="mrs-mappa">
+  <p class="mrs-label" id="pa-mappa-t">Dove si sono tenuti gli incontri</p>
+  <div class="mrs-mappa-canvas" id="pa-mappa-canvas" role="region" aria-labelledby="pa-mappa-t" tabindex="0"></div>
+  <p class="mrs-mappa-nota">Il numero sul segnaposto dice quanti incontri si sono tenuti in quel luogo. L'elenco completo è qui sotto.</p>
+</div>
+<ul class="mrs-elenco" id="pa-elenco"></ul>
+
+<h2 class="mrs-h2" id="pa-numeri">I numeri del portale</h2>
+<div class="mrs-griglia" id="pa-cifre"></div>
+
+<h2 class="mrs-h2" id="pa-spazi">Spazi di partecipazione</h2>
+<ul class="mrs-elenco" id="pa-spazi-elenco"></ul>
+
+<h2 class="mrs-h2" id="pa-come">Come partecipare</h2>
+<ul class="mrs-lista">
+  <li>Crea un account sul portale: basta un indirizzo email.</li>
+  <li>Scegli uno spazio di partecipazione e leggi che cosa si sta discutendo.</li>
+  <li>Scrivi una proposta, commenta quelle degli altri oppure registrati a un incontro.</li>
+</ul>
+<div class="mrs-azioni"><a class="mrs-btn" id="pa-vai" href="#pa-come">Vai al portale di democrazia partecipata</a></div>
+
+<p class="mrs-fonti">Fonti: portale di democrazia partecipata del Comune di Marsala; la posizione dei luoghi viene dalla sezione «Luoghi» del sito del Comune.</p>
+</div>
+
+<script>
+/* Marsala Hub · pagina «Partecipazione: incontri e spazi di confronto» (codice G2) · kit MRS @VERSIONE@. Per aggiornare i dati cambia solo il blocco DATI DA AGGIORNARE. */
+(function(){
+"use strict";
+
+/* ===================== DATI DA AGGIORNARE ===================== */
+var PORTALE = "https://democraziapartecipata.comune.marsala.tp.it/";
+/* numeri mostrati dal portale */
+var NUMERI = {"Partecipanti":139,"Assemblee":1,"Incontri":2,"Dibattiti":5,"Proposte":1,"Commenti":7,"Post":3,"Risposte":7};
+/* tipo · titolo · indirizzo · stato */
+var SPAZI = [
+  ["Assemblea","Assemblea del turismo","https://democraziapartecipata.comune.marsala.tp.it/assemblies/turismo","attiva"]
+];
+/* data · ore · titolo · luogo · lat · lon · indirizzo sul portale · spazio · nota */
+var INCONTRI = [
+  ["2026-09-29","17:30-19:30","Prima Assemblea del turismo","Hub Turistico – Monumento ai Mille",37.7961,12.43168,"https://democraziapartecipata.comune.marsala.tp.it/assemblies/turismo/f/6/meetings/1","Assemblea del turismo",""],
+  ["2026-10-27","17:30-19:30","Assemblea del turismo – Focus Natale e non solo","Hub Turistico – Monumento ai Mille",37.7961,12.43168,"https://democraziapartecipata.comune.marsala.tp.it/assemblies/turismo/f/6/meetings/2","Assemblea del turismo","circa 80 presenti in sala, 30 registrati sul portale (dal verbale pubblicato)"]
+];
+
+/* ===================== LOGICA (per aggiornare i dati non serve toccarla) ===================== */
+/* --- funzioni comuni: sono nel kit (MRS.*); il registro delle fonti è uguale per tutte le pagine del Hub (comuni/fonti.js) --- */
+var E = MRS.esc, euro = MRS.euro, cifre = MRS.cifre, chips = MRS.chips, tabella = MRS.tabella;
+function $(id){ return document.getElementById(id); }
+function num(n, d){ return MRS.numero(n, d || 0); }
+function dataIt(s){ return s ? MRS.data(s) : '—'; }
+@FONTI_COMUNI@
+var F = MRS.fonti(FONTI), fonti = F.html, collegaFonti = F.collega;
+
+function giorno(s){ return MRS.data(s); }
+/* un segnaposto per luogo, con il numero degli incontri */
+var luoghi = [], dove = {};
+INCONTRI.forEach(function(i){ var k = i[4] + ',' + i[5]; if (!dove[k]){ dove[k] = {lat:i[4], lon:i[5], nome:i[3], incontri:[]}; luoghi.push(dove[k]); } dove[k].incontri.push(i); });
+MRS.mappa('pa-mappa-canvas', {adatta:true, maxZoomAdatta:15,
+  /* la mia posizione: il luogo degli incontri più vicino */
+  suPosizione:function(c, qui){
+    var v = null, d = Infinity;
+    luoghi.forEach(function(l){ var x = MRS.distanza(qui, [l.lat, l.lon]); if (x < d){ d = x; v = l; } });
+    return v ? {messaggio:'Luogo degli incontri più vicino: ' + v.nome + ', a ' + MRS.distanzaTesto(d), inquadra:[[v.lat, v.lon]]} : null;
+  },
+  punti:luoghi.map(function(l){
+  return {lat:l.lat, lon:l.lon, nome:l.nome, testo:String(l.incontri.length), html:l.incontri.map(function(i){ return '<p>' + E(giorno(i[0])) + ': <a href="' + E(i[6]) + '" target="_blank" rel="noopener">' + E(i[2]) + '</a></p>'; }).join('')}; })});
+$('pa-elenco').innerHTML = INCONTRI.slice().sort(function(a, b){ return a[0] < b[0] ? 1 : -1; }).map(function(i){
+  return '<li class="mrs-riga"><span class="mrs-riga-chiave">' + E(giorno(i[0])) + '<small>ore ' + E(i[1].split('-').map(MRS.ora).join('–')) + '</small></span>' +
+    '<span class="mrs-riga-corpo"><a href="' + E(i[6]) + '" target="_blank" rel="noopener">' + E(i[2]) + '</a><br>' + E(i[3]) + ' · ' + E(i[7]) + (i[8] ? '<span class="mrs-nota"> ' + E(i[8]) + '</span>' : '') + '</span></li>'; }).join('');
+cifre($('pa-cifre'), Object.keys(NUMERI).map(function(k){ return {t:k, v:num(NUMERI[k])}; }));
+$('pa-spazi-elenco').innerHTML = SPAZI.map(function(s){
+  return '<li class="mrs-riga"><span class="mrs-riga-chiave">' + E(s[0]) + '</span><span class="mrs-riga-corpo"><a href="' + E(s[2]) + '" target="_blank" rel="noopener">' + E(s[1]) + '</a></span><span class="mrs-riga-coda"><span class="mrs-tag mrs-tag--verde">' + E(s[3]) + '</span></span></li>'; }).join('');
+$('pa-vai').href = PORTALE;collegaFonti();
+})();
+</script>

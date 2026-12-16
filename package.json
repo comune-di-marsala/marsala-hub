@@ -1,0 +1,27 @@
+{
+  "name": "marsala-hub",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Marsala Hub: pagine di servizio della Città di Marsala su Municipium, kit MRS e design system «Città di Marsala»",
+  "license": "EUPL-1.2",
+  "homepage": "https://www.comune.marsala.tp.it/it/page/marsala-hub",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/comune-di-marsala/marsala-hub.git"
+  },
+  "author": "Città di Marsala",
+  "scripts": {
+    "build": "python3 strumenti/costruisci.py",
+    "test": "node strumenti/prova.js",
+    "prova:esterne": "node strumenti/prova_esterne.js",
+    "stampe": "node strumenti/stampe.js"
+  },
+  "devDependencies": {
+    "@fontsource/titillium-web": "^5.3.0",
+    "leaflet": "1.9.4",
+    "playwright": "^1.63.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

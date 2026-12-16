@@ -1,0 +1,141 @@
+<div id="mrs-pagina" data-pagina="hub" data-larghezza="piena">
+
+@KIT@
+<div class="mrs-avviso mrs-avviso--info" id="hub-prova" tabindex="-1" hidden>
+  <p class="mrs-avviso-titolo">Vedi anche i servizi in prova</p>
+  <p>I servizi in prova si possono già usare, ma i dati aspettano la verifica degli uffici: non sono ancora ufficiali.</p>
+  <p><button type="button" class="mrs-btn mrs-btn--secondario" id="hub-prova-chiudi">Nascondi i servizi in prova</button></p>
+</div>
+
+<div class="mrs-box" id="hub-cerca" role="search">
+  <p class="mrs-evidenza"><label for="hub-q">Che cosa ti serve?</label></p>
+  <p class="mrs-nota" id="hub-q-aiuto">Scrivi una parola, per esempio autobus, rifiuti o incontri, oppure scegli un argomento.</p>
+  <input class="mrs-input" id="hub-q" type="search" autocomplete="off" aria-describedby="hub-q-aiuto">
+  <p class="mrs-label" id="hub-cat-t">Argomento</p>
+  <div class="mrs-chips" id="hub-cat" role="group" aria-labelledby="hub-cat-t"></div>
+  <p class="mrs-stato" id="hub-n" role="status" aria-live="polite"></p>
+</div>
+<h2 class="mrs-vis-nascosto" id="hub-servizi">I servizi</h2>
+<div class="mrs-griglia mrs-griglia--piena" id="hub-elenco"></div>
+
+<h2 class="mrs-h2" id="hub-come">Come funziona</h2>
+<ul class="mrs-lista">
+  <li data-fonti><strong>Ogni servizio ha la sua fonte,</strong> scritta sotto la descrizione con il collegamento: <span id="hub-fonti-elenco"></span>. Le mappe usano la base di OpenStreetMap.</li>
+  <li><strong>Gli aggiornamenti.</strong> La posizione degli autobus cambia da sola. Calendario dei rifiuti, strade dello spazzamento e incontri si aggiornano quando cambiano; dove serve, c'è la data in cui i dati sono stati letti.</li>
+  <li><strong>Il valore.</strong> Le informazioni servono a orientarsi: per gli atti valgono i documenti ufficiali del Comune.</li>
+</ul>
+
+<h2 class="mrs-h2" id="hub-dati">Dati da riusare</h2>
+<div class="mrs-box">
+  <p class="mrs-p">I dati del Comune sono aperti: chiunque può scaricarli e riusarli citando la fonte (licenza CC BY 4.0). Altri dati su Marsala, dalle banche dati nazionali, sono nella scheda del Comune su Cruscotto Italia, il sito dell'Agenzia per l'Italia Digitale: ogni sezione dice fonte e licenza.</p>
+  <div class="mrs-azioni">
+    <a class="mrs-btn" href="@LINK:portale-dati@">Vai al portale dei dati aperti</a>
+    <a class="mrs-btn mrs-btn--secondario" href="https://www.comune.marsala.tp.it/it/page/orari-del-trasporto-pubblico-locale">Orari degli autobus in formato GTFS</a>
+    <a class="mrs-btn mrs-btn--secondario" href="https://cruscotto-italia.dati.gov.it/comune.html?istat=081011" target="_blank" rel="noopener">Marsala su Cruscotto Italia</a>
+  </div>
+</div>
+
+<p class="mrs-fonti">Le fonti sono indicate sotto ogni servizio, con il collegamento.</p>
+</div>
+
+<script>
+/* Marsala Hub · pagina «Marsala Hub: i servizi della città in un solo posto» (codice HUB) · kit MRS v@VERSIONE@ · generata il 21/11/2026, adattata al kit 2 il 22/11/2026 e al kit 2.3 il 23/11/2026. Per aggiornare i dati cambia solo il blocco DATI DA AGGIORNARE. */
+(function(){
+"use strict";
+
+/* ===================== DATI DA AGGIORNARE ===================== */
+var ANTEPRIMA = false;   /* true solo nei file di anteprima: i servizi in prova senza indirizzo si aprono dai file della stessa cartella */
+/* Gli indirizzi delle pagine (campo u) vengono dall'elenco unico del progetto, uguale in tutte le pagine.
+   Per un servizio in prova (p:1) il Hub aggiunge da solo ?force_preview=true: quando la pagina è pubblicata, metti p:0.
+   Qui si può scrivere un indirizzo diverso per un servizio, per esempio mentre si prova una pagina nuova. */
+var INDIRIZZI = {};
+/* i servizi in prova (campo p) compaiono solo a chi scrive questa parola nella ricerca, o apre la pagina con #parola in fondo all'indirizzo. Stringa vuota: non compaiono mai */
+var PAROLA_SEGRETA = "lilibeo";
+/* c codice · t titolo · d descrizione · g argomento · p 1 = in prova (compare solo con la parola segreta), 0 = lo vedono tutti · u indirizzo della pagina · f file dell'anteprima · fo fonte · da data dei dati (per chi aggiorna: non si mostra) · n numeri */
+var SERVIZI = [
+  {"c":"C1","t":"Servizio comunale di trasporto pubblico locale","d":"Linee, fermate, orari e posizione degli autobus.","g":"Mobilità","p":0,"u":"@LINK:trasporto-pubblico@","f":"trasporto-pubblico.html","fo":"Servizio di trasporto pubblico locale, orari in formato GTFS","da":"2026-11-21","n":"10 linee, 572 fermate, 333 corse"},
+  {"c":"D1","t":"Calendario Raccolta Rifiuti","d":"Scrivi la tua via e vedi che cosa si espone oggi e domani.","g":"Ambiente e rifiuti","p":0,"u":"@LINK:rifiuti@","f":"rifiuti.html","fo":"Servizi di igiene urbana","da":"2026-11-21","n":"464 vie, 6 zone, 4 centri"},
+  {"c":"D1","t":"Divieti di sosta per pulizia notturna delle strade","d":"Le strade con divieto di sosta per la pulizia, notte per notte.","g":"Ambiente e rifiuti","p":0,"u":"@LINK:spazzamento@","f":"","fo":"Servizi di igiene urbana","da":"2026-11-21","n":"122 vie, 6 notti"},
+  {"c":"G2","t":"Partecipazione: incontri e spazi di confronto","d":"Dove e quando si tengono gli incontri pubblici del Comune, e come partecipare.","g":"Partecipazione","p":0,"u":"@LINK:partecipazione@","f":"partecipazione.html","fo":"Portale di democrazia partecipata","da":"2026-11-21","n":"2 incontri, 1 assemblea, 139 partecipanti sul portale"},
+  {"c":"E1","t":"Dove si fa? Uffici, sportelli e spazi del Comune","d":"Cerca una pratica: vedi se si fa da casa, a quale sportello andare e con quale autobus arrivarci.","g":"Sportelli e pratiche","p":0,"u":"@LINK:dove-si-fa@","f":"dove-si-fa.html","fo":"URP, Anagrafe, Servizi sociali, Polizia Locale, uffici dell'Ex Tribunale, sezione Uffici e sezione Luoghi del sito","da":"2026-12-14","n":"68 pratiche, 5 sportelli, 104 zone"},
+  {"c":"E2","t":"Dove sono gli uffici del Municipio","d":"Tocca quello che devi fare: a quale ingresso del Municipio andare, a che piano e quando l'ufficio è aperto.","g":"Sportelli e pratiche","p":0,"u":"@LINK:uffici-municipio@","f":"uffici-municipio.html","fo":"Registro degli uffici e planimetrie del Municipio, cartelli sulle porte degli uffici, sezione Luoghi del sito","da":"2026-12-14","n":"10 ingressi, 2 piani, 25 uffici"},
+  {"c":"C2","t":"Sosta a pagamento (strisce blu)","d":"Cerca la tua via: dove si paga il parcheggio, quanto costa e in quali orari.","g":"Mobilità","p":1,"u":"@LINK:sosta@","f":"sosta.html","fo":"Polizia Municipale","da":"2026-11-21","n":"25 vie e piazze, 1040 posti, 23 parcometri"},
+  {"c":"DT","t":"Marsala Digital Twin","d":"Cerca un luogo o tocca la mappa: vedi la contrada, gli autobus che passano e i servizi intorno.","g":"Territorio","p":1,"u":"@LINK:mappa-della-citta@","f":"mappa-della-citta.html","fo":"Comune di Marsala, ANNCSU, ISTAT, Ministero della Salute, Ministero della Cultura, GSE, MIMIT","da":"2026-11-21","n":""},
+  {"c":"MK","t":"Media Kit","d":"Il logo per gli eventi patrocinati, le regole per usarlo, come chiedere il patrocinio e le informazioni di base sul Comune.","g":"Comunicazione","p":1,"u":"@LINK:media-kit@","f":"media-kit.html","fo":"Comune di Marsala","da":"2026-11-19","n":""},
+  {"c":"A3","t":"Contrade e quartieri: residenti, sportello e autobus","d":"Per ogni contrada: residenti, sportello più vicino e quanti autobus passano.","g":"Territorio","p":1,"u":"@LINK:contrade@","f":"contrade.html","fo":"dati aperti dell'Anagrafe, GTFS del Comune, ANNCSU","da":"2026-11-21","n":""},
+  {"c":"B1","t":"Marsala in chiaro: opere, PNRR, contratti e cassa","d":"Progetti, importi e stato di avanzamento, dalle banche dati pubbliche.","g":"Trasparenza","p":1,"u":"@LINK:marsala-in-chiaro@","f":"marsala-in-chiaro.html","fo":"Italia Domani, BDAP, ANAC, SIOPE, attraverso Cruscotto Italia","da":"2026-11-21","n":""},
+  {"c":"B2","t":"Indicatori di Marsala: il punto di partenza","d":"I numeri che descrivono la città, con fonte e confronto.","g":"Trasparenza","p":1,"u":"@LINK:indicatori@","f":"indicatori.html","fo":"ISTAT, MEF, SIOPE, ISPRA, ACI, AGCOM, attraverso Cruscotto Italia","da":"2026-11-29","n":""},
+  {"c":"G1","t":"Dati aperti del Comune","d":"I dataset del portale, riordinati per tema, e i nuovi dati geografici.","g":"Dati aperti","p":1,"u":"@LINK:dati-aperti@","f":"dati-aperti.html","fo":"Portale dei dati aperti del Comune","da":"2026-11-21","n":""}
+];
+
+/* ===================== LOGICA (per aggiornare i dati non serve toccarla) ===================== */
+/* --- funzioni comuni alle pagine del Marsala Hub (usano solo componenti del kit MRS) --- */
+var E = MRS.esc;
+function $(id){ return document.getElementById(id); }
+/* fonti: lo stesso registro di tutte le pagine del Marsala Hub (nome della fonte → indirizzo) */
+@FONTI_COMUNI@
+var F = MRS.fonti(FONTI), fonti = F.html, collegaFonti = F.collega;
+
+/* gli indirizzi scritti nel blocco INDIRIZZI valgono come indirizzo della pagina */
+SERVIZI.forEach(function(m){ if (INDIRIZZI[m.c]) m.u = INDIRIZZI[m.c]; });
+var radice = $('mrs-pagina'), catBox = $('hub-cat'), avviso = $('hub-prova');
+var filtro = {q:'', g:''}, aperto = false, CHIAVE = 'mrs-hub-prova';
+/* ogni servizio si apre al suo indirizzo; nei file di anteprima, se l'indirizzo manca, si apre il file della stessa cartella */
+function indirizzo(m){ return m.u ? m.u + (m.p && m.u.indexOf('?') < 0 ? '?force_preview=true' : '') : (ANTEPRIMA && m.f ? m.f : ''); }
+function visibili(){ return SERVIZI.filter(function(m){ return indirizzo(m) && (!m.p || aperto); }); }
+function scheda(m){
+  return '<article class="mrs-card' + (m.p ? ' mrs-card--blu' : '') + '"><p class="mrs-sovra">' + E(m.g) + '</p>' +
+    '<div class="mrs-card-testa"><h3 class="mrs-h3"><a href="' + E(indirizzo(m)) + '">' + E(m.t) + '</a></h3></div>' +
+    '<p class="mrs-p">' + E(m.d) + '</p>' +
+    (m.p ? '<div class="mrs-tags"><span class="mrs-tag mrs-tag--info">In prova</span></div>' : '') +
+    '<p class="mrs-nota">' + (m.n ? E(m.n) + '. ' : '') + 'Fonte: ' + fonti(m.fo) + '</p></article>';
+}
+function disegna(){
+  var tutti = visibili(), q = MRS.norm(filtro.q), r = tutti.filter(function(m){
+    return (!filtro.g || m.g === filtro.g) && (!q || MRS.norm([m.t, m.d, m.g, m.fo, m.n].join(' ')).indexOf(q) >= 0); });
+  $('hub-elenco').innerHTML = r.map(scheda).join('');
+  /* le fonti dei servizi che si vedono, ognuna con il suo collegamento, una volta sola */
+  var nomi = []; tutti.forEach(function(m){ if (nomi.indexOf(m.fo) < 0) nomi.push(m.fo); });
+  $('hub-fonti-elenco').innerHTML = fonti(nomi.join('; '));
+  $('hub-n').textContent = r.length === 0 ? 'Nessun servizio trovato. Togli il filtro o cambia parola.'
+    : (r.length === 1 ? '1 servizio' : r.length + ' servizi') + (r.length < tutti.length ? ' su ' + tutti.length : '') + '.';
+}
+function argomenti(){
+  var n = {}, ordine = [], tutti = visibili();
+  tutti.forEach(function(m){ if (!n[m.g]){ n[m.g] = 0; ordine.push(m.g); } n[m.g]++; });
+  catBox.innerHTML = [{v:'', t:'Tutti', n:tutti.length}].concat(ordine.map(function(g){ return {v:g, t:g, n:n[g]}; })).map(function(x){
+    return '<button type="button" class="mrs-chip" aria-pressed="' + (x.v === filtro.g ? 'true' : 'false') + '" data-v="' + E(x.v) + '">' + E(x.t) + ' <small>' + x.n + '</small></button>'; }).join('');
+}
+/* ----- servizi in prova: restano nascosti finché non si scrive la parola segreta nella ricerca, o in fondo all'indirizzo dopo il segno # ----- */
+function ricorda(si){ try { if (si) localStorage.setItem(CHIAVE, '1'); else localStorage.removeItem(CHIAVE); } catch(e){} }
+function ricordato(){ try { return localStorage.getItem(CHIAVE) === '1'; } catch(e){ return false; } }
+function segreta(t){ return !!PAROLA_SEGRETA && MRS.norm(t) === MRS.norm(PAROLA_SEGRETA); }
+function mostraProva(si, fuoco){
+  /* se in questa pagina non c'è nessun servizio in prova da aprire, la parola non fa nulla */
+  if (si && !SERVIZI.some(function(m){ return m.p && indirizzo(m); })) si = false;
+  aperto = si; ricorda(si);
+  if (si) radice.setAttribute('data-prova', '1'); else radice.removeAttribute('data-prova');
+  avviso.hidden = !si;
+  Array.prototype.forEach.call(radice.querySelectorAll('[data-solo-prova]'), function(e){ e.hidden = !si; });
+  filtro = {q:'', g:''}; $('hub-q').value = ''; argomenti(); disegna();
+  if (fuoco) try { (si ? avviso : $('hub-q')).focus(); } catch(e){}
+}
+function parolaNellIndirizzo(){
+  var h = ''; try { h = decodeURIComponent(location.hash.replace(/^#/, '')); } catch(e){}
+  if (!segreta(h)) return false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e){ location.hash = ''; }
+  return true;
+}
+catBox.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.mrs-chip') : null; if (!b) return;
+  MRS.premi(catBox.querySelectorAll('.mrs-chip'), b); filtro.g = b.getAttribute('data-v'); disegna(); });
+$('hub-q').addEventListener('input', function(){
+  if (segreta(this.value)){ mostraProva(true, true); return; }
+  filtro.q = this.value; disegna(); });
+$('hub-prova-chiudi').addEventListener('click', function(){ mostraProva(false, true); });
+window.addEventListener('hashchange', function(){ if (parolaNellIndirizzo()) mostraProva(true, true); });
+var daIndirizzo = parolaNellIndirizzo();
+mostraProva(daIndirizzo || ricordato(), false);
+collegaFonti();
+})();
+</script>

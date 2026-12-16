@@ -1,0 +1,335 @@
+/* ==========================================================================
+   MRS kit v@VERSIONE@ — stile comune delle pagine di servizio della Città di Marsala
+   È la parte web del design system della Città di Marsala: i blu sono quelli del
+   tema del sito (le pagine devono sembrare parte del sito), stati, testi e regole
+   gli stessi del template istituzionale e del media kit; caratteri, spazi e
+   accessibilità del design system .italia (linee guida AgID).
+   Dove si incolla: dentro <div id="mrs-pagina">, subito dopo il lead, in un <style>.
+   Tutto è agganciato a #mrs-pagina: lo stile del sito non lo scavalca.
+   Colori e misure stanno nelle variabili --mrs-*: si cambiano solo qui.
+   v2.1 (22/11/2026): dalla 1.1 arrivano data-larghezza="piena" sul contenitore e la griglia mrs-griglia--piena;
+   nelle intestazioni ordinabili la freccia la scrive lo script della pagina, come nella 1.x.
+   v2.2 (23/11/2026): i blu dell'interfaccia tornano quelli del sito (--mrs-blu, --mrs-blu-scuro,
+   --mrs-blu-velatura); i blu dello stemma restano per slide, documenti e grafiche.
+   v2.3 (23/11/2026): «La mia posizione» su tutte le mappe (acceso / spento) con lo stesso avviso;
+   pulsanti sopra la mappa, punto «sei qui», classi di testo (mrs-tenue, mrs-piccolo, mrs-a-capo, mrs-titoletto)
+   e funzioni comuni per ricerca, filtri, tabelle, cifre e fonti (in mrs.js).
+   ========================================================================== */
+#mrs-pagina{
+@RADICE@
+  font-family:var(--mrs-carattere);color:var(--mrs-testo);font-size:16px;line-height:24px;max-width:var(--mrs-pagina);padding-bottom:40px;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+@media (min-width:576px){#mrs-pagina{font-size:18px;line-height:28px}}
+/* tutte le pagine usano tutta la colonna del sito (--mrs-pagina: 100%), allineate a titolo e descrizione di Municipium;
+   anche paragrafi, elenchi e fonti (--mrs-prosa: 100%). data-larghezza="piena" resta valido per le pagine già fatte */
+#mrs-pagina[data-larghezza="piena"]{max-width:none}
+#mrs-pagina *,#mrs-pagina *::before,#mrs-pagina *::after{box-sizing:border-box}
+#mrs-pagina [hidden]{display:none !important}
+#mrs-pagina [id]{scroll-margin-top:var(--mrs-ancora)}
+#mrs-pagina a{color:var(--mrs-blu);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#mrs-pagina a:hover{color:var(--mrs-blu-scuro)}
+#mrs-pagina button{font:inherit;color:inherit;margin:0;cursor:pointer}
+#mrs-pagina strong,#mrs-pagina b{font-weight:700}
+/* Il CSS del sito (Bootstrap Italia) dà a p, ul e ol caratteri da 18 px, margini e rientri suoi, e alle etichette un altro colore:
+   dentro le nostre pagine valgono le misure del kit, anche nei riquadri a 16 px. */
+#mrs-pagina p,#mrs-pagina ul,#mrs-pagina ol,#mrs-pagina dl{font-size:inherit;line-height:inherit}
+#mrs-pagina p{margin:0 0 16px}
+#mrs-pagina ul,#mrs-pagina ol{margin:0 0 16px;padding-left:24px}
+#mrs-pagina label{color:inherit}
+#mrs-pagina small{font-size:14px}
+/* Fuoco da tastiera: lo stesso anello del sito (3 px neri, 3 px bianchi fuori). Si vede su ogni fondo. */
+#mrs-pagina :focus-visible{outline:3px solid var(--mrs-bianco);outline-offset:3px;box-shadow:0 0 0 3px var(--mrs-fuoco)}
+/* un blocco che riceve il fuoco dallo script (tabindex="-1") non è un controllo: niente anello.
+   !important perché il CSS del sito mette il suo anello con !important a ogni elemento con il fuoco */
+#mrs-pagina [tabindex="-1"]:focus,#mrs-pagina [tabindex="-1"]:focus-visible{outline:0 !important;box-shadow:none !important}
+/* un riquadro con dentro uno Shadow DOM (il widget degli autobus): per il sito ha il fuoco ogni volta che lo ha qualcosa dentro,
+   e si accenderebbe tutto; l'anello lo mostrano i controlli interni */
+#mrs-pagina [data-mrs-ombra]:focus,#mrs-pagina [data-mrs-ombra]:focus-visible{outline:0 !important;box-shadow:none !important}
+/* dentro i contenitori che tagliano il bordo l'anello sta all'interno */
+#mrs-pagina .mrs-riga-btn:focus-visible,#mrs-pagina .mrs-riga-apri:focus-visible,#mrs-pagina .mrs-ordina:focus-visible,#mrs-pagina .mrs-mappa-canvas:focus-visible{outline-offset:-6px;box-shadow:inset 0 0 0 3px var(--mrs-fuoco)}
+
+/* --- Testi --- */
+#mrs-pagina .mrs-lead{margin:0 0 24px;font-size:18px;line-height:28px;max-width:var(--mrs-prosa);text-wrap:pretty}
+#mrs-pagina .mrs-p{margin:0 0 16px;max-width:var(--mrs-prosa);text-wrap:pretty}
+#mrs-pagina .mrs-nota{margin:0 0 12px;font-size:14px;line-height:20px;color:var(--mrs-grigio)}
+#mrs-pagina .mrs-etichetta{display:block;margin:0 0 8px;font-size:14px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mrs-grigio)}
+#mrs-pagina .mrs-h2{margin:40px 0 16px;padding-bottom:8px;border-bottom:3px solid var(--mrs-blu);font-size:22px;line-height:28px;font-weight:700;color:var(--mrs-blu-scuro);text-wrap:balance}
+#mrs-pagina .mrs-h2:first-of-type{margin-top:24px}
+#mrs-pagina .mrs-h3{margin:24px 0 8px;font-size:20px;line-height:28px;font-weight:700;color:var(--mrs-blu-scuro);text-wrap:balance}
+/* un titolo che è tutto un link (le schede di un indice): senza sottolineatura, come i titoli delle schede del sito */
+#mrs-pagina .mrs-h3 a{font-weight:inherit;text-decoration:none}
+#mrs-pagina .mrs-h3 a:hover{text-decoration:underline}
+#mrs-pagina .mrs-h4{margin:24px 0 8px;padding-left:12px;border-left:4px solid var(--mrs-blu);font-size:18px;line-height:24px;font-weight:700;color:var(--mrs-blu-scuro)}
+#mrs-pagina .mrs-fonti{margin:32px 0 0;padding-top:12px;border-top:1px solid var(--mrs-linee);font-size:14px;line-height:20px;color:var(--mrs-grigio);max-width:var(--mrs-prosa)}
+#mrs-pagina .mrs-lista{margin:0 0 16px;padding-left:24px;max-width:var(--mrs-prosa)}
+#mrs-pagina .mrs-lista li{margin:0 0 8px}
+#mrs-pagina .mrs-nuda{list-style:none;margin:0;padding:0}
+/* Orari: righe «giorni — ore». In una scheda stretta le ore vanno sotto i giorni invece di uscire dal bordo;
+   ogni fascia oraria (MRS.ore) resta intera su una riga */
+#mrs-pagina .mrs-orari{list-style:none;margin:0 0 12px;padding:0}
+#mrs-pagina .mrs-orari li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:12px;padding:6px 0;border-top:1px solid var(--mrs-linee)}
+#mrs-pagina .mrs-orari li>span{flex:1 1 9em;min-width:0}
+#mrs-pagina .mrs-orari strong{font-weight:700}
+#mrs-pagina .mrs-ore{white-space:nowrap}
+#mrs-pagina .mrs-num{font-variant-numeric:tabular-nums}
+#mrs-pagina .mrs-forte{font-weight:700}
+/* Codici da copiare (colori, codice fiscale, sigle tecniche) */
+#mrs-pagina .mrs-codice{font-family:var(--mrs-carattere-codice);font-size:14px;line-height:20px;font-weight:400;padding:2px 6px;border-radius:var(--mrs-raggio);background:var(--mrs-blu-velatura);color:var(--mrs-testo);white-space:nowrap}
+/* Elenchi «si fa» e «non si fa»: il segno dice il senso anche senza colore */
+#mrs-pagina .mrs-lista--si,#mrs-pagina .mrs-lista--no{list-style:none;padding-left:0}
+#mrs-pagina .mrs-lista--si li,#mrs-pagina .mrs-lista--no li{position:relative;padding-left:28px}
+#mrs-pagina .mrs-lista--si li::before,#mrs-pagina .mrs-lista--no li::before{position:absolute;left:0;top:0;width:20px;font-weight:700;text-align:center}
+#mrs-pagina .mrs-lista--si li::before{content:"\2713";color:var(--mrs-verde)}
+#mrs-pagina .mrs-lista--no li::before{content:"\2715";color:var(--mrs-rosso-lilibeo)}
+
+/* --- Indice «In questa pagina» --- */
+#mrs-pagina .mrs-indice{background:var(--mrs-blu-velatura);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);padding:12px 16px;margin:0 0 8px}
+#mrs-pagina .mrs-indice ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:24px}
+#mrs-pagina .mrs-indice li{flex:1 1 220px}
+#mrs-pagina .mrs-indice a{display:flex;align-items:center;min-height:var(--mrs-tocco);text-decoration:none}
+#mrs-pagina .mrs-indice a:hover{text-decoration:underline}
+/* Indice a due livelli: sotto ogni voce una fila di link secondari */
+#mrs-pagina .mrs-indice--livelli li{flex:1 1 100%}
+#mrs-pagina .mrs-indice--livelli .mrs-tags{margin:0 0 12px;padding-left:12px;border-left:2px solid var(--mrs-linee)}
+#mrs-pagina .mrs-indice--livelli .mrs-tags a{font-weight:400;color:var(--mrs-testo);font-size:14px;padding:2px 12px}
+
+/* --- Contenitori --- */
+#mrs-pagina .mrs-box{background:var(--mrs-blu-velatura);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);padding:16px;margin:0 0 16px}
+#mrs-pagina .mrs-card{background:var(--mrs-bianco);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);padding:16px;margin:0 0 16px}
+#mrs-pagina .mrs-card--blu{border-top:4px solid var(--mrs-blu)}
+#mrs-pagina .mrs-card--verde{border-top:4px solid var(--mrs-verde)}
+#mrs-pagina .mrs-card--ambra{border-top:4px solid var(--mrs-ambra)}
+#mrs-pagina .mrs-card--rosso{border-top:4px solid var(--mrs-rosso-lilibeo)}
+#mrs-pagina .mrs-card>:last-child,#mrs-pagina .mrs-box>:last-child{margin-bottom:0}
+#mrs-pagina .mrs-card-testa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:12px;row-gap:4px}
+#mrs-pagina .mrs-card-testa .mrs-h3{margin:0}
+#mrs-pagina .mrs-card>.mrs-h3:first-child,#mrs-pagina .mrs-card>.mrs-etichetta+.mrs-h3{margin-top:0}
+#mrs-pagina .mrs-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:0 0 16px}
+#mrs-pagina .mrs-griglia--stretta{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+#mrs-pagina .mrs-griglia--due{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+/* griglia «piena»: le righe si riempiono sempre. 3, 6, 9 riquadri: righe da 3 (uno per riga sotto i 744 px).
+   4, 8, 12: righe da 4 (da 2 sotto i 996 px, uno per riga sotto i 520 px). Altri numeri: le colonne vuote si chiudono e i riquadri si allargano.
+   I pixel tolti alle percentuali tengono conto dello spazio di 16 px tra i riquadri. */
+#mrs-pagina .mrs-griglia--piena{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#mrs-pagina .mrs-griglia--piena:has(>:nth-child(3n):last-child){grid-template-columns:repeat(auto-fit,minmax(clamp(calc(33.333% - 11px),(744px - 100%)*999,100%),1fr))}
+#mrs-pagina .mrs-griglia--piena:has(>:nth-child(4n):last-child){grid-template-columns:repeat(auto-fit,minmax(clamp(clamp(calc(25% - 13px),(996px - 100%)*999,calc(50% - 9px)),(520px - 100%)*999,100%),1fr))}
+#mrs-pagina .mrs-griglia>.mrs-card{margin:0;display:flex;flex-direction:column}
+#mrs-pagina .mrs-griglia>.mrs-card>.mrs-azioni:last-child,#mrs-pagina .mrs-griglia>.mrs-card>.mrs-nota:last-child{margin-top:auto}
+#mrs-pagina .mrs-card>.mrs-tags{margin:0 0 12px}
+/* Tessera con un numero chiave: è il «riquadro numero» del template */
+#mrs-pagina .mrs-tile{background:var(--mrs-bianco);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);padding:12px 16px;min-width:0}
+#mrs-pagina .mrs-tile--blu{border-top:4px solid var(--mrs-blu)}
+#mrs-pagina .mrs-tile .mrs-etichetta{margin-bottom:4px}
+#mrs-pagina .mrs-tile .mrs-nota{margin:4px 0 0}
+#mrs-pagina .mrs-tile>:last-child{margin-bottom:0}
+#mrs-pagina .mrs-cifra{margin:0;font-size:28px;line-height:32px;font-weight:700;color:var(--mrs-blu-scuro);font-variant-numeric:tabular-nums}
+#mrs-pagina .mrs-cifra--critica{color:var(--mrs-rosso-lilibeo)}
+/* Scheda di una linea (o di un altro elemento con un colore proprio): bordo sinistro nel colore --c */
+#mrs-pagina .mrs-card--linea{--c:var(--mrs-blu);border-left:4px solid var(--c);padding:0;overflow:hidden}
+#mrs-pagina .mrs-riga-apri{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;background:var(--mrs-bianco)}
+#mrs-pagina .mrs-riga-apri:hover{background:var(--mrs-blu-velatura)}
+#mrs-pagina .mrs-riga-apri .mrs-nota{margin:2px 0 0;display:block}
+#mrs-pagina .mrs-dettaglio{padding:16px;background:var(--mrs-blu-velatura);border-top:1px solid var(--mrs-linee)}
+#mrs-pagina .mrs-corpo{padding:0 16px 16px}
+/* Figura: un'immagine (logo, foto, schema) centrata su un fondo che ne mostra i bordi */
+#mrs-pagina .mrs-figura{display:flex;align-items:center;justify-content:center;margin:0 0 12px;padding:16px;min-height:200px;background:var(--mrs-blu-velatura);border-radius:var(--mrs-raggio)}
+#mrs-pagina .mrs-figura img{display:block;max-width:100%;height:auto;max-height:240px;width:auto}
+#mrs-pagina .mrs-figura--bianco{background:var(--mrs-bianco);border:1px solid var(--mrs-linee)}
+
+/* --- Avvisi: ambra = attenzione (predefinito), verde = la risposta / tutto ok, blu = nota o avviso a tempo, rosso = errore --- */
+#mrs-pagina .mrs-avviso{background:var(--mrs-ambra-velatura);border:1px solid var(--mrs-linee);border-left:4px solid var(--mrs-ambra);border-radius:var(--mrs-raggio);padding:16px;margin:0 0 16px;font-size:16px;line-height:24px}
+#mrs-pagina .mrs-avviso--verde{background:var(--mrs-verde-velatura);border-left-color:var(--mrs-verde)}
+#mrs-pagina .mrs-avviso--info,#mrs-pagina .mrs-avviso--blu{background:var(--mrs-blu-velatura);border-left-color:var(--mrs-blu)}
+#mrs-pagina .mrs-avviso--rosso{background:var(--mrs-rosso-velatura);border-left-color:var(--mrs-rosso-lilibeo)}
+#mrs-pagina .mrs-avviso>p{margin:0 0 8px}
+#mrs-pagina .mrs-avviso>:last-child{margin-bottom:0}
+#mrs-pagina .mrs-avviso-titolo{margin:0 0 4px;font-weight:700}
+#mrs-pagina .mrs-avviso--verde .mrs-avviso-titolo{color:var(--mrs-verde)}
+#mrs-pagina .mrs-avviso--rosso .mrs-avviso-titolo{color:var(--mrs-rosso-lilibeo)}
+#mrs-pagina .mrs-evidenza{margin:0 0 12px;font-size:20px;line-height:28px;font-weight:700;color:var(--mrs-blu-scuro)}
+/* Avviso temporaneo: con data-dal / data-fino (AAAA-MM-GG) il kit lo mostra solo in quelle date */
+#mrs-pagina .mrs-sovra{margin:0 0 4px;font-size:14px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mrs-blu)}
+
+/* --- Pulsanti e chip --- */
+#mrs-pagina .mrs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--mrs-tocco);padding:8px 16px;border:1px solid var(--mrs-blu);border-radius:var(--mrs-raggio);background:var(--mrs-blu);color:var(--mrs-bianco);font-size:16px;line-height:24px;font-weight:600;text-decoration:none}
+#mrs-pagina .mrs-btn:hover{background:var(--mrs-blu-scuro);border-color:var(--mrs-blu-scuro);color:var(--mrs-bianco)}
+#mrs-pagina .mrs-btn--secondario{background:var(--mrs-bianco);color:var(--mrs-blu)}
+#mrs-pagina .mrs-btn--secondario:hover{background:var(--mrs-blu-velatura);color:var(--mrs-blu-scuro)}
+#mrs-pagina .mrs-btn--verde{background:var(--mrs-verde);border-color:var(--mrs-verde)}
+#mrs-pagina .mrs-btn--verde:hover{background:var(--mrs-verde-scuro);border-color:var(--mrs-verde-scuro)}
+#mrs-pagina .mrs-btn--testo{display:inline-flex;align-items:center;min-height:var(--mrs-tocco);padding:0;border:0;background:none;color:var(--mrs-blu);font-size:16px;line-height:24px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#mrs-pagina .mrs-btn--testo:hover{color:var(--mrs-blu-scuro)}
+#mrs-pagina .mrs-btn--piccolo{min-height:36px;padding:4px 12px;font-size:14px;line-height:20px}
+/* pulsante con icona (per esempio «Usa la mia posizione»): l'icona gira mentre si aspetta */
+#mrs-pagina .mrs-btn svg{flex:0 0 auto;width:20px;height:20px}
+#mrs-pagina .mrs-btn[aria-busy=true]{cursor:progress}
+#mrs-pagina .mrs-btn[aria-busy=true] svg{animation:mrs-cerca 1.2s linear infinite}
+#mrs-pagina .mrs-posizione-nota{margin:4px 0 0}
+#mrs-pagina .mrs-btn small{font-size:14px;font-weight:400}
+#mrs-pagina .mrs-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#mrs-pagina .mrs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#mrs-pagina .mrs-chip{--c:var(--mrs-blu);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--mrs-tocco);min-width:44px;padding:8px 16px;border:1px solid var(--mrs-grigio);border-radius:var(--mrs-pillola);background:var(--mrs-bianco);color:var(--mrs-testo);font-size:16px;line-height:24px;font-weight:600;text-decoration:none}
+#mrs-pagina .mrs-chip:hover{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+#mrs-pagina .mrs-chip[aria-pressed=true],#mrs-pagina .mrs-chip.attiva{background:var(--c);border-color:var(--c);color:var(--mrs-bianco)}
+#mrs-pagina .mrs-chip:focus-visible{box-shadow:0 0 0 3px var(--mrs-fuoco)}
+#mrs-pagina .mrs-chip i,#mrs-pagina .mrs-pallino{display:inline-block;flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:var(--c,var(--mrs-blu))}
+#mrs-pagina .mrs-chip[aria-pressed=true] i{background:var(--mrs-bianco)}
+#mrs-pagina .mrs-chip small{font-size:14px;font-weight:400;color:inherit}
+/* Tag «di sola lettura» (per esempio un rifiuto o un orario): non si preme */
+#mrs-pagina .mrs-tag{display:inline-flex;align-items:center;gap:8px;padding:2px 12px;border:1px solid var(--mrs-linee);border-radius:var(--mrs-pillola);background:var(--mrs-bianco);color:var(--mrs-testo);font-size:16px;line-height:24px;font-weight:400;white-space:nowrap}
+#mrs-pagina .mrs-tag small{color:var(--mrs-grigio);font-size:14px}
+#mrs-pagina a.mrs-tag{text-decoration:none;border-color:var(--mrs-grigio)}
+#mrs-pagina a.mrs-tag:hover{text-decoration:underline}
+#mrs-pagina button.mrs-tag{cursor:pointer;border-color:var(--mrs-grigio)}
+#mrs-pagina button.mrs-tag:hover{border-color:var(--mrs-blu)}
+#mrs-pagina .mrs-tag--info{background:var(--mrs-blu-velatura);color:var(--mrs-blu);font-weight:600;border-radius:var(--mrs-raggio)}
+#mrs-pagina .mrs-tag--ambra{background:var(--mrs-ambra-velatura);color:var(--mrs-testo);font-weight:600}
+#mrs-pagina .mrs-tag--verde{background:var(--mrs-verde-velatura);color:var(--mrs-verde);font-weight:600}
+#mrs-pagina .mrs-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+/* Badge pieno: numero di linea, sigla, zona */
+#mrs-pagina .mrs-badge{display:inline-block;min-width:36px;padding:2px 8px;border-radius:var(--mrs-raggio);background:var(--c,var(--mrs-blu));color:var(--mrs-bianco);font-weight:700;font-size:14px;line-height:20px;text-align:center;white-space:nowrap}
+#mrs-pagina .mrs-badge--grande{min-width:52px;padding:8px;font-size:18px;line-height:20px}
+
+/* --- Moduli --- */
+#mrs-pagina .mrs-label{display:block;margin:0 0 8px;font-size:16px;line-height:24px;font-weight:600}
+#mrs-pagina .mrs-label small{font-size:14px;font-weight:400;color:var(--mrs-grigio)}
+#mrs-pagina .mrs-input,#mrs-pagina .mrs-select{display:block;width:100%;max-width:400px;min-height:48px;padding:8px 12px;margin:0;border:1px solid var(--mrs-grigio);border-radius:var(--mrs-raggio);background:var(--mrs-bianco);color:var(--mrs-testo);font:inherit;font-size:16px;line-height:24px;-webkit-appearance:none;appearance:none}
+#mrs-pagina .mrs-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%2323262F' d='M3 6l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+#mrs-pagina .mrs-input::placeholder{color:var(--mrs-grigio);opacity:1}
+#mrs-pagina .mrs-stato{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--mrs-grigio)}
+/* un'etichetta che segue un campo o un messaggio prende le distanze */
+#mrs-pagina .mrs-input+.mrs-label,#mrs-pagina .mrs-select+.mrs-label,#mrs-pagina .mrs-stato+.mrs-label{margin-top:16px}
+
+/* --- Elenchi a righe (risultati, giorni, corse) --- */
+#mrs-pagina .mrs-elenco{list-style:none;margin:0 0 16px;padding:0;background:var(--mrs-bianco);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio)}
+#mrs-pagina .mrs-riga{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:12px;row-gap:4px;padding:12px 16px;font-size:16px;line-height:24px;border-top:1px solid var(--mrs-linee)}
+#mrs-pagina .mrs-riga:first-child{border-top:0}
+#mrs-pagina .mrs-riga--oggi{background:var(--mrs-verde-velatura)}
+#mrs-pagina .mrs-riga-chiave{flex:0 0 7.5em;font-weight:700}
+#mrs-pagina .mrs-riga-chiave small{display:block;font-size:14px;font-weight:400;color:var(--mrs-verde)}
+#mrs-pagina .mrs-riga-corpo{flex:1 1 13em;min-width:0}
+#mrs-pagina .mrs-riga-coda{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+#mrs-pagina .mrs-nessuno{color:var(--mrs-grigio)}
+/* Riga cliccabile: un pulsante largo quanto la riga */
+#mrs-pagina .mrs-riga-btn{display:block;width:100%;min-height:var(--mrs-tocco);padding:12px 16px;border:0;background:var(--mrs-bianco);color:var(--mrs-testo);text-align:left;font-size:16px;line-height:24px;border-radius:0}
+#mrs-pagina .mrs-riga-btn:hover{background:var(--mrs-blu-velatura)}
+#mrs-pagina .mrs-elenco li+li .mrs-riga-btn{border-top:1px solid var(--mrs-linee)}
+/* Passi numerati: una procedura in ordine (è la «cronologia» del template) */
+#mrs-pagina .mrs-passi{list-style:none;counter-reset:mrs-passo;margin:0 0 16px;padding:0;max-width:var(--mrs-prosa)}
+#mrs-pagina .mrs-passi>li{counter-increment:mrs-passo;position:relative;margin:0;padding:0 0 24px 48px}
+#mrs-pagina .mrs-passi>li::before{content:counter(mrs-passo);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--mrs-blu-scuro);color:var(--mrs-bianco);font-size:16px;line-height:32px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#mrs-pagina .mrs-passi>li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--mrs-linee)}
+#mrs-pagina .mrs-passi>li:last-child{padding-bottom:0}
+#mrs-pagina .mrs-passi>li:last-child::after{display:none}
+#mrs-pagina .mrs-passo-titolo{display:block;margin:0 0 4px;padding-top:2px;font-weight:700;color:var(--mrs-blu-scuro)}
+
+/* --- Tabelle --- */
+#mrs-pagina .mrs-tabella{overflow-x:auto;margin:0 0 16px}
+#mrs-pagina .mrs-tabella table{width:100%;border-collapse:collapse;border:1px solid var(--mrs-linee);font-size:16px;line-height:24px}
+#mrs-pagina .mrs-tabella th{padding:12px;text-align:left;background:var(--mrs-blu-velatura);border-bottom:2px solid var(--mrs-blu-scuro);font-size:16px;font-weight:700;color:var(--mrs-blu-scuro);vertical-align:bottom}
+#mrs-pagina .mrs-tabella td{padding:12px;border-bottom:1px solid var(--mrs-linee);vertical-align:top}
+#mrs-pagina .mrs-tabella tbody th{border-bottom:1px solid var(--mrs-linee);vertical-align:top;font-weight:600;white-space:nowrap}
+#mrs-pagina .mrs-tabella tr:last-child td,#mrs-pagina .mrs-tabella tbody tr:last-child th{border-bottom:0}
+#mrs-pagina .mrs-tabella .mrs-dx{text-align:right;white-space:nowrap}
+#mrs-pagina .mrs-tabella .mrs-ordina{display:block;width:100%;min-height:var(--mrs-tocco);padding:12px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--mrs-blu-scuro);text-align:inherit;white-space:nowrap}
+#mrs-pagina .mrs-tabella [aria-sort=ascending] .mrs-ordina,#mrs-pagina .mrs-tabella [aria-sort=descending] .mrs-ordina{color:var(--mrs-blu);text-decoration:underline;text-underline-offset:4px}
+#mrs-pagina .mrs-tabella th:has(.mrs-ordina){padding:0}
+#mrs-pagina .mrs-tabella td.mrs-td--verde{background:var(--mrs-verde-velatura)}
+#mrs-pagina .mrs-tabella td.mrs-td--fondo{background:var(--mrs-blu-velatura)}
+/* Link «quieto»: dentro tabelle e testi fitti, eredita il colore e resta sottolineato */
+#mrs-pagina .mrs-link-quieto{color:inherit;font-weight:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+#mrs-pagina .mrs-link-quieto:hover{color:var(--mrs-blu)}
+
+/* --- Campioni di colore (media kit, guide) --- */
+#mrs-pagina .mrs-campioni{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+#mrs-pagina .mrs-campione{display:flex;flex-direction:column;min-width:0;border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);background:var(--mrs-bianco);overflow:hidden;font-size:14px;line-height:20px}
+#mrs-pagina .mrs-campione>i{display:block;height:64px;background:var(--c);border-bottom:1px solid var(--mrs-linee)}
+#mrs-pagina .mrs-campione>span{display:block;padding:8px 12px 12px;color:var(--mrs-grigio)}
+#mrs-pagina .mrs-campione strong{display:block;font-size:16px;line-height:24px;color:var(--mrs-testo)}
+#mrs-pagina .mrs-campione .mrs-codice{padding:0;background:none}
+
+/* --- Mappa OpenStreetMap (Leaflet) --- */
+#mrs-pagina .mrs-mappa{background:var(--mrs-blu-velatura);border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);padding:16px;margin:0 0 16px}
+#mrs-pagina .mrs-mappa-canvas{position:relative;width:100%;height:420px;max-height:70vh;border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);background:var(--mrs-linee);overflow:hidden;isolation:isolate}
+#mrs-pagina .mrs-mappa-canvas--alta{height:540px}
+#mrs-pagina .mrs-mappa-nota{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--mrs-grigio)}
+#mrs-pagina .mrs-mappa-attesa,#mrs-pagina .mrs-mappa-vuota{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;background:var(--mrs-blu-velatura);color:var(--mrs-grigio);font-size:16px;line-height:24px}
+#mrs-pagina .mrs-mappa-sugg{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:900;background:var(--mrs-blu-scuro);color:var(--mrs-bianco);font-size:14px;line-height:20px;padding:4px 12px;border-radius:var(--mrs-pillola);pointer-events:none;transition:opacity .4s;width:max-content;max-width:calc(100% - 24px);text-align:center;opacity:1}
+#mrs-pagina .mrs-mappa-sugg.via{opacity:0}
+#mrs-pagina .leaflet-container{font:inherit;font-size:14px;line-height:20px}
+#mrs-pagina .leaflet-tile-pane{filter:saturate(.35) brightness(1.05) contrast(.95)}
+#mrs-pagina .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px;font-weight:400;color:var(--mrs-testo);text-decoration:none}
+#mrs-pagina .leaflet-popup-content{margin:12px 16px;font-size:14px;line-height:20px}
+#mrs-pagina .leaflet-popup-content p{margin:0 0 4px}
+#mrs-pagina .leaflet-popup-content-wrapper{border-radius:var(--mrs-raggio)}
+#mrs-pagina .leaflet-control-attribution{font-size:12px}
+#mrs-pagina .leaflet-control-attribution a{font-weight:400}
+/* Segnaposto: un cerchio pieno col numero o una lettera dentro */
+#mrs-pagina .mrs-pin{--c:var(--mrs-blu);width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--mrs-bianco);border:2px solid var(--mrs-bianco);box-shadow:0 0 0 1px var(--c),0 3px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;line-height:1;cursor:pointer;transition:transform .15s}
+#mrs-pagina .mrs-pin:hover{transform:scale(1.1)}
+#mrs-pagina .mrs-pin.scelto{transform:scale(1.2);box-shadow:0 0 0 3px var(--mrs-bianco),0 0 0 5px var(--c),0 3px 8px rgba(0,0,0,.3)}
+#mrs-pagina .mrs-pin--punto{width:16px;height:16px;font-size:0}
+#mrs-pagina .mrs-pin--quadrato{border-radius:var(--mrs-raggio)}
+#mrs-pagina .leaflet-div-icon{background:none;border:0}
+/* --- Pulsanti sopra la mappa (in alto a destra) e «La mia posizione» --- */
+#mrs-pagina .mrs-mappa-btn{display:inline-flex;align-items:center;gap:8px;min-height:var(--mrs-tocco);margin:12px 12px 0 0;padding:8px 16px;border:1px solid var(--mrs-grigio);border-radius:var(--mrs-pillola);background:var(--mrs-bianco);color:var(--mrs-blu-scuro);font:600 14px/20px var(--mrs-carattere);text-decoration:none;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#mrs-pagina .mrs-mappa-btn svg{flex:0 0 auto;width:20px;height:20px}
+#mrs-pagina .mrs-mappa-btn:hover{border-color:var(--mrs-blu);color:var(--mrs-blu)}
+#mrs-pagina .mrs-mappa-btn[aria-pressed=true]{background:var(--mrs-blu);border-color:var(--mrs-blu);color:var(--mrs-bianco)}
+#mrs-pagina .mrs-mappa-btn[aria-pressed=true]:hover{background:var(--mrs-blu-scuro);border-color:var(--mrs-blu-scuro);color:var(--mrs-bianco)}
+#mrs-pagina .mrs-mappa-btn[aria-busy=true]{cursor:progress}
+#mrs-pagina .mrs-mappa-btn[aria-busy=true] svg{animation:mrs-cerca 1.2s linear infinite}
+@keyframes mrs-cerca{to{transform:rotate(360deg)}}
+#mrs-pagina .mrs-io{width:20px;height:20px;border-radius:50%;background:var(--mrs-blu);border:3px solid var(--mrs-bianco);box-shadow:0 0 0 1px var(--mrs-blu),0 3px 8px rgba(0,0,0,.3)}
+#mrs-pagina .mrs-legenda .mrs-legenda-io{width:16px;height:16px;border-radius:50%;background:var(--mrs-blu);box-shadow:inset 0 0 0 3px var(--mrs-bianco),0 0 0 1px var(--mrs-blu)}
+@media (max-width:480px){#mrs-pagina .mrs-mappa-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#mrs-pagina .mrs-mappa-btn{padding:8px 12px}}
+
+/* --- Testi brevi dentro righe, schede e risultati (al posto degli stili scritti a mano) --- */
+#mrs-pagina .mrs-tenue{color:var(--mrs-grigio);font-weight:400}
+#mrs-pagina .mrs-piccolo{font-size:14px;line-height:20px}
+#mrs-pagina .mrs-a-capo{overflow-wrap:anywhere}
+#mrs-pagina .mrs-titoletto{display:block;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700;color:var(--mrs-testo)}
+#mrs-pagina .mrs-blocco{display:block}
+#mrs-pagina .mrs-separa{margin-top:12px;padding-top:12px;border-top:1px solid var(--mrs-linee)}
+#mrs-pagina .mrs-fondo{padding:8px 12px;background:var(--mrs-blu-velatura);border-radius:var(--mrs-raggio)}
+#mrs-pagina .mrs-legenda{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:16px;line-height:24px}
+#mrs-pagina .mrs-legenda li{display:flex;align-items:center;gap:8px}
+#mrs-pagina .mrs-legenda i{display:inline-block;flex:0 0 auto;width:16px;height:16px;border-radius:var(--mrs-raggio);background:var(--c,var(--mrs-blu))}
+
+/* --- Orari (pillole con l'ora: bianca = normale, ambra = corsa scolastica, info = variante, verde = coincidenza) --- */
+#mrs-pagina .mrs-ora{display:inline-block;min-width:64px;text-align:center;padding:4px 8px;margin:0 8px 8px 0;border:1px solid var(--mrs-linee);background:var(--mrs-bianco);color:var(--mrs-testo);border-radius:var(--mrs-raggio);font-size:16px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
+#mrs-pagina .mrs-ora--ambra{border-color:var(--mrs-ambra);background:var(--mrs-ambra-velatura);color:var(--mrs-ambra)}
+#mrs-pagina .mrs-ora--info{border-color:var(--mrs-blu);background:var(--mrs-blu-velatura);color:var(--mrs-blu)}
+#mrs-pagina .mrs-ora--verde{border-color:var(--mrs-verde);background:var(--mrs-verde-velatura);color:var(--mrs-verde)}
+#mrs-pagina .mrs-ora sup{font-size:12px;line-height:0;vertical-align:super;font-weight:700}
+#mrs-pagina .mrs-sigla{display:inline-block;padding:0 8px;border:1px solid var(--mrs-linee);border-radius:var(--mrs-raggio);background:var(--mrs-bianco);font-weight:700;font-size:14px;line-height:20px}
+#mrs-pagina .mrs-sigla--ambra{border-color:var(--mrs-ambra);background:var(--mrs-ambra-velatura);color:var(--mrs-ambra)}
+#mrs-pagina .mrs-sigla--info{border-color:var(--mrs-blu);background:var(--mrs-blu-velatura);color:var(--mrs-blu)}
+#mrs-pagina .mrs-sigla--verde{border-color:var(--mrs-verde);background:var(--mrs-verde-velatura);color:var(--mrs-verde)}
+
+/* --- Contatti e varie --- */
+#mrs-pagina .mrs-vis-nascosto{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#mrs-pagina .mrs-tel{display:inline-flex;align-items:center;min-height:var(--mrs-tocco);padding:8px 16px;border:1px solid var(--mrs-blu);border-radius:var(--mrs-pillola);background:var(--mrs-bianco);color:var(--mrs-blu);font-size:16px;line-height:24px;font-weight:600;text-decoration:none;white-space:nowrap}
+#mrs-pagina .mrs-tel:hover{background:var(--mrs-blu-velatura)}
+#mrs-pagina .mrs-contatto{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border:1px solid var(--mrs-blu);border-radius:var(--mrs-raggio);background:var(--mrs-bianco);color:var(--mrs-blu);text-decoration:none}
+#mrs-pagina .mrs-contatto:hover{background:var(--mrs-blu-velatura)}
+#mrs-pagina .mrs-contatto small{font-size:14px;line-height:20px;color:var(--mrs-grigio);font-weight:400}
+#mrs-pagina .mrs-contatto strong{font-size:18px;line-height:24px;white-space:nowrap}
+#mrs-pagina .mrs-contatti{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin:0 0 12px}
+
+@media (min-width:576px){
+  #mrs-pagina .mrs-lead{font-size:20px;line-height:32px}
+  #mrs-pagina .mrs-h2{font-size:24px;line-height:32px}
+}
+@media (max-width:480px){
+  #mrs-pagina .mrs-mappa-canvas{height:360px}
+  #mrs-pagina .mrs-tabella tbody th{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  #mrs-pagina *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  #mrs-pagina .mrs-mappa,#mrs-pagina .mrs-btn,#mrs-pagina .mrs-chips,#mrs-pagina .mrs-indice{display:none}
+  #mrs-pagina{max-width:none;font-size:11pt;line-height:1.4}
+}

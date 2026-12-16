@@ -1,0 +1,78 @@
+<div id="mrs-pagina" data-pagina="imu">
+@KIT@
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+  <li><a href="#im-scadenze">Scadenze</a></li>
+  <li><a href="#im-aliquote">Aliquote</a></li>
+  <li><a href="#im-pagare">Come si paga</a></li>
+  <li><a href="#im-calcolo">Calcolo, rimborsi e pratiche</a></li>
+  <li><a href="#im-ufficio">L'ufficio</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="im-scadenze">Scadenze</h2>
+<div class="mrs-avviso mrs-avviso--verde" id="im-prossima">
+  <p class="mrs-avviso-titolo">L'IMU si paga in due rate</p>
+  <p>Acconto entro il 16 giugno, saldo entro il 16 dicembre. Si può pagare tutto in una volta entro il 16 giugno.</p>
+</div>
+<p class="mrs-nota">L'abitazione principale non paga l'IMU, salvo le case delle categorie catastali A/1, A/8 e A/9.</p>
+
+<h2 class="mrs-h2" id="im-aliquote">Aliquote</h2>
+<div class="mrs-avviso">
+  <p>Per il 2026 il Comune non ha pubblicato un nuovo prospetto delle aliquote sul sito del Dipartimento delle Finanze (verificato il 16 dicembre 2026). In questo caso valgono le aliquote del 2025, approvate con la delibera n. 312 del 17 dicembre 2024.</p>
+</div>
+<ul class="mrs-lista">
+  <li><strong>Abitazione principale e pertinenze:</strong> esenti, tranne le categorie catastali A/1, A/8 e A/9.</li>
+  <li><strong>Immobili non affittati di anziani o persone con disabilità che vivono in istituti di ricovero o sanitari:</strong> esenti, come l'abitazione principale.</li>
+  <li><strong>Fabbricati rurali a uso strumentale</strong> (per conservare i prodotti, custodire le macchine agricole e simili): aliquota zero.</li>
+</ul>
+<div class="mrs-avviso" data-bozza hidden><p><strong>Da acquisire:</strong> tabella completa delle aliquote dal prospetto della delibera 312/2024, e conferma che vale anche per il 2026 (Ufficio Tributi)</p></div>
+<div class="mrs-azioni"><a class="mrs-btn mrs-btn--secondario" href="https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_imu/sceltaregione.htm">Il prospetto sul sito del Dipartimento delle Finanze</a></div>
+<p class="mrs-nota">Sul sito del Dipartimento delle Finanze scrivi «Marsala» e scegli l'anno.</p>
+
+<h2 class="mrs-h2" id="im-pagare">Come si paga</h2>
+<p class="mrs-p">L'IMU si calcola da soli e si paga con il modello F24, nella sezione «IMU e altri tributi locali», indicando il codice del Comune di Marsala <strong>E974</strong>.</p>
+<div class="mrs-tabella"><table>
+  <caption class="mrs-vis-nascosto">Codici tributo dell'IMU per il modello F24</caption>
+  <thead><tr><th scope="col">Codice</th><th scope="col">Per che cosa</th></tr></thead>
+  <tbody>
+    <tr><td class="mrs-num">3912</td><td>Abitazione principale delle categorie A/1, A/8, A/9 e pertinenze</td></tr>
+    <tr><td class="mrs-num">3914</td><td>Terreni</td></tr>
+    <tr><td class="mrs-num">3916</td><td>Aree fabbricabili</td></tr>
+    <tr><td class="mrs-num">3918</td><td>Altri fabbricati</td></tr>
+    <tr><td class="mrs-num">3925</td><td>Fabbricati del gruppo D, quota dello Stato</td></tr>
+    <tr><td class="mrs-num">3930</td><td>Fabbricati del gruppo D, quota del Comune</td></tr>
+  </tbody>
+</table></div>
+
+<h2 class="mrs-h2" id="im-calcolo">Calcolo, rimborsi e pratiche</h2>
+<ul class="mrs-lista">
+  <li><a href="https://marsala.comune-online.it/">Sportello polifunzionale</a>: calcolatrice IMU, la tua posizione tributaria, l'estratto conto e i pagamenti pagoPA.</li>
+  <li><a href="https://sportellotelematico.comune.marsala.tp.it/activity/56">Sportello telematico</a>: pratiche tributarie, variazioni e rimborsi.</li>
+</ul>
+
+<h2 class="mrs-h2" id="im-ufficio">L'ufficio</h2>
+<div class="mrs-card mrs-card--blu">
+  <h3 class="mrs-h3">Tributi – IMU</h3>
+  <p class="mrs-p">Municipio, Via Garibaldi, Ingresso 7 dal cortile.</p>
+  <ul class="mrs-orari"><li><span>Lunedì, mercoledì, venerdì</span><strong>8:30–13:00</strong></li><li><span>Martedì e giovedì</span><strong>15:00–17:00</strong></li></ul>
+  <p class="mrs-nota">Telefono: centralino <a href="tel:+390923993111">0923 993111</a>.</p>
+  <div class="mrs-azioni"><a class="mrs-btn mrs-btn--secondario" href="@LINK:uffici-municipio@?ufficio=imu">Dove si trova nel Municipio</a></div>
+</div>
+
+<p class="mrs-fonti">Fonti: Dipartimento delle Finanze, prospetti delle aliquote IMU del Comune di Marsala (2025 e 2026); notizia del Comune di Marsala sulle aliquote IMU (26 novembre 2024); legge n. 160 del 2019, art. 1; Agenzia delle Entrate, codici tributo per il modello F24; «Dove sono gli uffici del Municipio».</p>
+</div>
+
+<script>
+/* Pagina «IMU» · kit MRS @VERSIONE@. Le date delle rate sono fissate dalla legge (16 giugno e 16 dicembre): la pagina mostra la prossima. */
+(function(){
+"use strict";
+var OGGI = MRS.oggi(), anno = +OGGI.slice(0, 4);
+var rate = [[anno + "-06-16", "Acconto " + anno], [anno + "-12-16", "Saldo " + anno], [(anno + 1) + "-06-16", "Acconto " + (anno + 1)]];
+var prossima = rate.filter(function(r){ return r[0] >= OGGI; })[0];
+var box = document.getElementById("im-prossima");
+if (prossima) box.innerHTML = '<p class="mrs-avviso-titolo">Prossima scadenza: ' + MRS.esc(prossima[1]) + '</p><p class="mrs-evidenza">' + MRS.esc(MRS.data(prossima[0], {giorno:true})) + (prossima[0] === OGGI ? ' (oggi)' : '') + '</p>' +
+  '<p>L\'IMU si paga in due rate: acconto entro il 16 giugno, saldo entro il 16 dicembre. Si può pagare tutto in una volta entro il 16 giugno.</p>';
+})();
+</script>

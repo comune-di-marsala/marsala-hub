@@ -1,0 +1,791 @@
+<div id="mrs-pagina" data-pagina="uffici">
+@KIT@
+<style>
+/* Pagina «Dove sono gli uffici del Municipio» (anche per il totem del cortile): solo ciò che il kit non ha. Colori sempre dalle variabili --mrs-* del kit 2.3. */
+#mrs-pagina .tt-testa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--mrs-linee)}
+#mrs-pagina .tt-testa .mrs-etichetta,#mrs-pagina .tt-testa .mrs-cifra{margin:0}
+/* Schermata iniziale: pianta e "Cosa devi fare?" nella stessa schermata */
+#mrs-pagina .tt-due{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+@media (min-width:760px){
+  #mrs-pagina .tt-due{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  #mrs-pagina .tt-col-mappa{grid-column:1;grid-row:1}
+  #mrs-pagina .tt-col-cosa{grid-column:2;grid-row:1}
+  #mrs-pagina .tt-col-cosa .mrs-griglia{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+#mrs-pagina .tt-col-mappa .mrs-chips{margin-bottom:8px}
+#mrs-pagina .tt-col-mappa .mrs-mappa{padding:10px}
+#mrs-pagina .tt-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;min-height:80px;margin:0;padding:10px 14px;text-align:left;color:var(--mrs-testo)}
+#mrs-pagina .tt-legenda-uffici .mrs-riga-btn{padding:5px 12px}
+#mrs-pagina .tt-tile:hover{border-color:var(--mrs-blu);background:var(--mrs-blu-velatura)}
+#mrs-pagina .tt-tile .mrs-nota{margin:0}
+#mrs-pagina .tt-tile-titolo{font-size:17px;line-height:1.25;font-weight:700;color:var(--mrs-blu)}
+#mrs-pagina .tt-nome{display:block;font-weight:700;color:var(--mrs-blu)}
+#mrs-pagina .tt-riga-num{display:flex;align-items:center;gap:12px}
+#mrs-pagina .tt-riga-num>span:last-child{flex:1 1 auto;min-width:0}
+#mrs-pagina .tt-sotto{display:block;margin:0}
+#mrs-pagina .tt-stato{margin:0 0 8px}
+#mrs-pagina .tt-badge-tondo{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 4px;border-radius:17px}
+#mrs-pagina .tt-riga-tag{display:block;margin-top:4px}
+#mrs-pagina .tt-due-piante{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 16px}
+#mrs-pagina .tt-due-piante .mrs-mappa{margin:0}
+#mrs-pagina .tt-due-piante .mrs-etichetta{margin-bottom:6px}
+@media (min-width:760px){#mrs-pagina .tt-due-piante{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Scheda di un ufficio o di una porta: su schermi larghi la pianta del piano terra sta a destra delle informazioni, così la pagina usa tutta la larghezza; su telefono resta sotto il riquadro «Dove» */
+#mrs-pagina .tt-scheda{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+@media (min-width:760px){
+  #mrs-pagina .tt-scheda{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;align-items:start}
+  #mrs-pagina .tt-s-dove{grid-column:1;grid-row:1}
+  #mrs-pagina .tt-s-resto{grid-column:1;grid-row:2}
+  #mrs-pagina .tt-s-resto>.mrs-h3:first-child{margin-top:8px}
+  #mrs-pagina .tt-s-mappa{grid-column:2;grid-row:1 / span 2}
+  #mrs-pagina .tt-s-mappa .tt-pianta--piccola{max-width:none}
+}
+/* Pianta: strade grigie, palazzo bianco, uffici azzurri, cortile color pietra, aiuole verdi, percorso blu, "Sei qui" verde */
+#mrs-pagina .tt-pianta{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+#mrs-pagina .tt-pianta--piccola{max-width:440px}
+#mrs-pagina .tt-strada{fill:var(--mrs-linee)}
+#mrs-pagina .tt-mercato{fill:var(--mrs-bianco);stroke:var(--mrs-grigio);stroke-width:1;stroke-dasharray:4 3}
+#mrs-pagina .tt-banco{fill:var(--mrs-linee)}
+#mrs-pagina .tt-edificio{fill:var(--mrs-bianco)}
+#mrs-pagina .tt-zona{fill:var(--mrs-blu);fill-opacity:.16;stroke:var(--mrs-bianco);stroke-width:1.5;stroke-linejoin:round}
+#mrs-pagina .tt-zona--int{fill:var(--mrs-grigio);fill-opacity:.14}
+#mrs-pagina .tt-zona--qui{fill:var(--mrs-blu);fill-opacity:1}
+#mrs-pagina .tt-scala{fill:var(--mrs-bianco);stroke:var(--mrs-grigio);stroke-width:.8}
+#mrs-pagina .tt-gradini{fill:none;stroke:var(--mrs-grigio);stroke-width:.8}
+#mrs-pagina .tt-asc{fill:var(--mrs-bianco);stroke:var(--mrs-blu);stroke-width:1.4}
+#mrs-pagina .tt-asc-freccia{fill:var(--mrs-blu)}
+#mrs-pagina .tt-cortile{fill:var(--mrs-ambra-velatura)}
+#mrs-pagina .tt-cortile--sotto{fill:var(--mrs-blu-velatura)}
+#mrs-pagina .tt-pav{fill:none;stroke:var(--mrs-bianco);stroke-width:.8}
+#mrs-pagina .tt-aiuola{fill:var(--mrs-verde-velatura);stroke:var(--mrs-verde);stroke-width:1;stroke-linejoin:round}
+#mrs-pagina .tt-fontana{fill:var(--mrs-bianco);stroke:var(--mrs-verde);stroke-width:2}
+#mrs-pagina .tt-acqua{fill:var(--mrs-blu-velatura);stroke:var(--mrs-blu);stroke-width:1}
+#mrs-pagina .tt-muro{fill:none;stroke:var(--mrs-testo);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:square}
+#mrs-pagina .tt-muro--int{stroke-width:1.8}
+#mrs-pagina .tt-t{fill:var(--mrs-grigio);font-weight:700}
+#mrs-pagina .tt-t--strada{font-weight:600;letter-spacing:.02em}
+#mrs-pagina .tt-t--blu{fill:var(--mrs-blu)}
+#mrs-pagina .tt-t--bianco{fill:var(--mrs-bianco)}
+#mrs-pagina .tt-t--norm{font-weight:400}
+#mrs-pagina .tt-porta-citta{fill:none;stroke:var(--mrs-grigio);stroke-width:2;stroke-linecap:round}
+#mrs-pagina .tt-freccia{fill:none;stroke:var(--mrs-blu);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#mrs-pagina .tt-percorso{fill:none;stroke:var(--mrs-blu);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.5 8}
+#mrs-pagina .tt-meta{fill:var(--mrs-blu);stroke:var(--mrs-bianco);stroke-width:2.5}
+#mrs-pagina .tt-segno{cursor:pointer}
+#mrs-pagina .tt-tocco{fill:var(--mrs-bianco);fill-opacity:0}
+/* il sito colora il bordo degli elementi col focus: il titolo che riceve il focus a ogni cambio di vista resta blu */
+#mrs-pagina .mrs-h2[tabindex="-1"]:focus{border-bottom-color:var(--mrs-blu)!important}
+#mrs-pagina .tt-segno:focus{outline:none}
+#mrs-pagina .tt-segno:focus-visible .tt-tocco{stroke:var(--mrs-fuoco);stroke-width:2.5}
+#mrs-pagina .tt-num{fill:var(--mrs-blu);stroke:var(--mrs-bianco);stroke-width:2}
+#mrs-pagina .tt-segno--qui .tt-num{fill:var(--mrs-blu-scuro);stroke-width:3}
+#mrs-pagina .tt-segno:hover .tt-num,#mrs-pagina .tt-segno:active .tt-num{fill:var(--mrs-blu-scuro)}
+#mrs-pagina .tt-qui{fill:var(--mrs-verde);stroke:var(--mrs-bianco);stroke-width:2.5}
+#mrs-pagina .tt-onda{fill:var(--mrs-verde);opacity:0;transform-box:fill-box;transform-origin:center;animation:tt-onda 2.4s ease-out infinite}
+#mrs-pagina .tt-pillola{fill:var(--mrs-verde)}
+@keyframes tt-onda{0%{transform:scale(1);opacity:.45}100%{transform:scale(2.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){#mrs-pagina .tt-onda{animation:none;opacity:.25;transform:scale(1.8)}}
+/* Legenda sotto la pianta */
+#mrs-pagina .tt-legenda{margin:10px 0 0}
+#mrs-pagina .tt-legenda i.tt-l-tondo{border-radius:50%}
+#mrs-pagina .tt-legenda i.tt-l-chiaro{opacity:.3}
+#mrs-pagina .tt-legenda i.tt-l-pietra{background:var(--mrs-ambra-velatura);border:1px solid var(--mrs-linee)}
+#mrs-pagina .tt-legenda i.tt-l-percorso{width:22px;height:4px;border-radius:2px}
+#mrs-pagina .tt-legenda i.tt-l-asc{background:var(--mrs-bianco);border:2px solid var(--mrs-blu);border-radius:2px;width:12px;height:16px;box-sizing:border-box}
+/* Totem (pagina aperta con ?totem=1): tutto più grande */
+#mrs-pagina.tt-totem{zoom:1.25;max-width:none;user-select:none;-webkit-user-select:none}
+/* sul totem i link che portano fuori dalla pagina non servono */
+#mrs-pagina.tt-totem .tt-fuori-totem{display:none}
+</style>
+
+<div class="tt-testa">
+<p class="mrs-etichetta">Municipio · Quartiere Spagnolo</p>
+<p class="mrs-cifra mrs-num"><span class="mrs-vis-nascosto">Ora attuale: </span><span id="tt-ora"></span></p>
+</div>
+
+<div class="mrs-avviso" data-dal="2026-12-16" data-fino="2026-12-31" hidden><p><strong>Natale e Capodanno:</strong> giovedì 24 e giovedì 31 dicembre gli uffici comunali non riaprono il pomeriggio. Il rientro pomeridiano è anticipato a lunedì 21 e lunedì 28 dicembre. Per il pomeriggio di questi quattro giorni vale questo avviso, non gli orari qui sotto. Non riguarda i servizi essenziali. Decreto sindacale n. 48 del 2 dicembre 2026.</p></div>
+
+<div id="tt-vista" aria-live="polite"></div>
+
+<p class="mrs-p tt-fuori-totem">Cerchi un ufficio che sta in un'altra sede, come le delegazioni o l'Ex Tribunale, o una pratica che si fa online? Guarda <a href="@LINK:dove-si-fa@">Dove si fa?</a></p>
+
+<p class="mrs-fonti">Fonti: registro degli uffici del Municipio, planimetrie degli uffici e orari indicati dagli uffici comunali. La pianta è schematica e non in scala. Orari e uffici possono cambiare: in caso di dubbio chiedi all'URP, alla portineria o chiama il centralino 0923 993111.</p>
+
+</div>
+
+<script>
+/* Pagina «Dove sono gli uffici del Municipio» (uffici-municipio) · kit MRS @VERSIONE@. Sul totem del cortile si apre con ?totem=1.
+   Si apre già su un ufficio con ?ufficio=cie, su un gruppo di uffici con ?zona=statocivile, su una porta con ?ingresso=7
+   (la pagina «Dove si fa?» usa questi indirizzi per il link «da quale porta»).
+   Per aggiornare uffici, orari e pianta cambia solo i blocchi DATI DA AGGIORNARE e PIANTA DEL PALAZZO. */
+(function(){
+"use strict";
+
+/* =====================================================================
+   DATI DA AGGIORNARE
+   Modifica solo questa parte. La logica della pagina è più in basso.
+   ===================================================================== */
+
+/* Dove si trova il totem, in parole. Sul totem compare come «Sei qui»; sulla pagina web, nella pianta del piano terra, come «Totem». Lasciare vuoto per non mostrarlo. */
+var SEI_QUI="Nel cortile, accanto alla portineria, all'ingresso dell'aiuola verso l'interno";
+/* Punto del totem sulla pianta: [da sinistra a destra, dal fondo all'ingresso] del cortile, numeri da 0 a 1.
+   null = non mostrare "Sei qui". */
+/* Il totem è accanto alla portineria (Ingresso 10), all'ingresso dell'aiuola verso l'interno (indicazione dell'Assessorato, 2/12/2026); installato (9/12/2026) */
+var TOTEM_PIANO="Piano terra",TOTEM_PUNTO=[0.90,0.85];
+
+/* Piani del palazzo, nell'ordine in cui mostrarli. */
+var PIANI=["Piano terra","Primo piano"];
+
+/* Orari: una riga per gruppo di giorni, separati da ";".
+   Giorni: lun mar mer gio ven sab, con "-" per un intervallo e "," per un elenco. Fasce: 8.30-13, più fasce con "e".
+   Esempio: "lun-ven 8.30-13; mar,gio 15.30-17". null = orario non ancora verificato. */
+var ORARIO_STATO_CIVILE="lun-ven 8.30-13; mar,gio 15.30-17";
+
+/* Uffici aperti al pubblico. Orari confermati dall'Assessorato (9/12/2026).
+   Telefoni: solo i numeri confermati; dove manca, la scheda dà il centralino 0923 993111 (indicazione dell'Assessorato, 14/12/2026).
+   Dopo ogni cambio: npm run build e npm run stampe (cartelli A4 e mappa A3 in materiali/municipio).
+   zona:     dove si trova sulla pianta (vedi PALAZZO.zone); vuota = posizione non ancora indicata.
+   ingresso: al piano terra, il numero della porta: sul cortile, oppure su Via Garibaldi per Stato civile (1) e Anagrafe ("A" = porte dell'Anagrafe).
+   stanza:   numero della stanza, se utile. dove: indicazione in più. note: una frase utile.
+   sede:     "altrove" per gli uffici in un'altra sede (scrivere indirizzo).
+   tel:      numero diretto; vuoto = si mostra il centralino. prenota: se serve un appuntamento.
+   dsf:      scheda della pratica nella pagina «Dove si fa?» (sedi e orari); il link non compare sul totem. */
+var UFFICI=[
+ /* ---- Piano terra, a sinistra entrando ---- */
+ {id:"notifiche",nome:"Ufficio notifiche",piano:"Piano terra",zona:"notifiche",ingresso:"1",
+  orari:"lun-ven 8.30-9.30 e 12.30-13.30",cosa:["Notifica degli atti del Comune con consegna diretta"]},
+ {id:"certificati",nome:"Stato civile – Certificati",piano:"Piano terra",zona:"statocivile",ingresso:"1",
+  orari:ORARIO_STATO_CIVILE,
+  cosa:["Richiesta e rilascio di certificati di stato civile","Consegna di moduli e protocollazione","Informazioni e orientamento"]},
+ {id:"matrimoni",nome:"Pubblicazioni di matrimonio e cittadinanza",piano:"Piano terra",zona:"statocivile",ingresso:"1",
+  orari:ORARIO_STATO_CIVILE,
+  cosa:["Dichiarazioni di nascita e riconoscimenti prenatali","Matrimoni civili e concordatari: pubblicazioni e celebrazioni","Cittadinanza: giuramenti e pratiche","Amministrazioni di sostegno e tutele"]},
+ {id:"nascite",nome:"Atti di nascita e di matrimonio",piano:"Piano terra",zona:"statocivile",ingresso:"1",
+  orari:ORARIO_STATO_CIVILE,cosa:["Registrazione e trascrizione degli atti di nascita e di matrimonio","Certificati ed estratti"]},
+ {id:"morte",nome:"Atti di morte",piano:"Piano terra",zona:"statocivile",ingresso:"1",
+  orari:ORARIO_STATO_CIVILE,cosa:["Denunce di decesso","Autorizzazioni a cremazione, sepoltura e trasporto","Certificati ed estratti di morte"]},
+ {id:"casacomunale",nome:"Casa comunale – Atti depositati",piano:"Piano terra",zona:"statocivile",ingresso:"1",
+  orari:"lun-ven 8.30-9.30 e 12.30-13.30", /* come sul cartello «Notifiche» (5/11/2026), confermato dall'Assessorato (1/12/2026) */cosa:["Ritiro degli atti depositati in Comune quando non eri in casa alla notifica"]},
+ {id:"protocollo",nome:"Protocollo generale",piano:"Piano terra",zona:"protocollo",ingresso:"2",
+  orari:"lun-ven 8.30-13; mar,gio 15.30-17.30",
+  note:"Qui si presentano anche le richieste di risarcimento danni e le richieste per i teatri comunali.",
+  cosa:["Consegna di domande, istanze e documenti indirizzati al Comune","Richieste di risarcimento danni","Richieste di uso dei teatri"]},
+ {id:"elettorale",nome:"Ufficio elettorale",piano:"Piano terra",zona:"elettorale",ingresso:"2",dove:"Tra l'Ingresso 2 e l'Ingresso 3",
+  orari:"lun-ven 8.30-13; mar,gio 15.30-17.30",
+  cosa:["Tessera elettorale: rilascio e duplicato","Certificati di godimento dei diritti politici","Iscrizioni, cancellazioni e cambi di indirizzo degli elettori","Albi di giudici popolari, presidenti di seggio e scrutatori"]},
+ /* ---- Piano terra, in fondo e a destra ---- */
+ {id:"cie",nome:"Carte d'identità",piano:"Piano terra",zona:"ci",ingresso:"5",
+  orari:ORARIO_STATO_CIVILE,
+  prenota:"Serve un appuntamento: prenota online su comune.marsala.tp.it/it/book o chiama il centralino.",
+  cosa:["Rilascio e rinnovo della Carta d'identità elettronica","Si va di persona: servono foto e impronte"]},
+ {id:"urp",nome:"URP – Ufficio relazioni con il pubblico",piano:"Piano terra",zona:"urp",ingresso:"6",
+  orari:"lun-ven 8.30-13; mar,gio 15-17",tel:"0923 993371",
+  cosa:["Informazioni su uffici, servizi e pratiche","Segnalazioni, suggerimenti e reclami","Bollette e TARI"]},
+ {id:"imu",nome:"Tributi – IMU, TASI e ICI",piano:"Piano terra",zona:"tributi7",ingresso:"7",
+  orari:"lun,mer,ven 8.30-13; mar,gio 15-17",cosa:["Imposte sugli immobili: IMU, TASI e ICI"]},
+ {id:"tari",nome:"Tributi – TARI e altre imposte",piano:"Piano terra",zona:"tributi8",ingresso:"8",
+  orari:"lun,mer,ven 8.30-13; mar,gio 15-17",
+  note:"Per bollette e segnalazioni sulla TARI puoi rivolgerti anche all'URP (Ingresso 6).",
+  cosa:["Tassa sui rifiuti (TARI)","Occupazione di suolo pubblico (TOSAP)","Imposta di soggiorno","Pubblicità e pubbliche affissioni"]},
+ {id:"economato",nome:"Economato e provveditorato",piano:"Piano terra",zona:"economato",ingresso:"9",
+  orari:"lun-ven 8.30-12.30; mar,gio 15-17",cosa:["Abbonamenti mensili","Vendita delle park card ai tabaccai"]},
+ {id:"portineria",nome:"Portineria",piano:"Piano terra",zona:"portineria",ingresso:"10",
+  orari:"lun-ven 8-19",cosa:["Accoglienza e informazioni"]},
+ /* ---- Piano terra, a destra dell'androne: Anagrafe ---- */
+ {id:"anagrafe",nome:"Anagrafe – Front office",piano:"Piano terra",zona:"anagrafe",ingresso:"A",
+  orari:ORARIO_STATO_CIVILE,tel:"0923 993325",
+  cosa:["Certificati di residenza e di stato di famiglia","Certificati cumulativi per il matrimonio","Cambi di residenza e di domicilio"]},
+ {id:"autentiche",nome:"Autentiche e pensioni",piano:"Piano terra",zona:"anagrafe",ingresso:"A",stanza:"38",
+  orari:"lun,mer,ven 8.30-13; mar,gio 15.30-17", /* come sul cartello alla porta (5/11/2026), confermato dall'Assessorato (1/12/2026): martedì e giovedì solo di pomeriggio */cosa:["Autentiche","Passaggi di proprietà","Segnalazioni di persone irreperibili"]},
+ {id:"aire",nome:"AIRE e pensioni",piano:"Piano terra",zona:"anagrafe",ingresso:"A",stanza:"11",
+  orari:ORARIO_STATO_CIVILE,cosa:["Anagrafe degli italiani residenti all'estero (AIRE)","Pensioni"]},
+ {id:"immigrazione",nome:"Ufficio immigrazione",piano:"Piano terra",zona:"anagrafe",ingresso:"A",stanza:"40",
+  orari:ORARIO_STATO_CIVILE,cosa:["Residenze temporanee ed effettive","Certificati per i cittadini comunitari","Attestazione di soggiorno permanente per i cittadini dell'Unione europea"]},
+ {id:"leva",nome:"Leva e certificati storici",piano:"Piano terra",zona:"anagrafe",ingresso:"A",stanza:"41",
+  orari:ORARIO_STATO_CIVILE, /* pomeriggio martedì e giovedì, confermato dall'Assessorato (1/12/2026) */cosa:["Ufficio leva","Certificati storici"]},
+ {id:"pratiche",nome:"Pratiche anagrafiche: matrimoni, decessi e nascite",piano:"Piano terra",zona:"anagrafe",ingresso:"A",stanza:"41a",
+  orari:ORARIO_STATO_CIVILE,cosa:["Aggiornamento dei dati anagrafici per matrimoni, decessi e nascite","Cittadinanza","Toponomastica"]},
+ {id:"autotrasporti",nome:"Abbonamenti autotrasporti",piano:"Piano terra",zona:"anagrafe",ingresso:"A",dove:"Sportello del front office",
+  orari:"mar,gio 9-11",cosa:["Abbonamenti per gli autotrasporti"]},
+ /* ---- Primo piano (si sale dalla scala dell'Ingresso 3) ---- */
+ {id:"cultura",nome:"Cultura, teatri, sport e turismo",piano:"Primo piano",zona:"cultura",stanza:"1A–1C",
+  orari:"lun-ven 8-14 e 15-18",
+  note:"Le richieste per i teatri si presentano tramite il Protocollo generale (Ingresso 2).",
+  cosa:["Proposte di attività culturali ed eventi","Richieste per teatri e impianti sportivi","Promozione turistica e del territorio"]},
+ {id:"sport",nome:"Ufficio sport",piano:"Primo piano",zona:"sport",stanza:"6",
+  orari:"lun-ven 9-13",cosa:["Richieste di uso degli impianti sportivi comunali"]},
+ {id:"entrate",nome:"Ufficio unico delle entrate",piano:"Primo piano",zona:"entrate",stanza:"5A–5B",
+  orari:"lun-ven 9-13 e 15.30-17.30",tel:"0923 993421 · 0923 993428",
+  cosa:["Oneri di urbanizzazione (Bucalossi)","Proposte di incasso per la Tesoreria comunale","Front office dei ruoli della Polizia municipale"]},
+ {id:"patrimonio",nome:"Patrimonio – Servitù militari",piano:"Primo piano",zona:"patrimonio",stanza:"10",
+  orari:"lun-ven 9-12.30",cosa:["Pratiche di indennizzo per le servitù militari"]},
+ /* ---- Posizione non ancora indicata o altra sede ---- */
+ {id:"sindaco",nome:"Segreteria della Sindaca",cosa:["Richiesta di appuntamento con la Sindaca"]},
+ /* Acquedotto: all'Ex Tribunale (cartello «Acquedotto», bollettazione nelle stanze 31 e 33, foto del 7/12/2026).
+    Orari della Bollettazione e dell'Ufficio contratti: indicazione dell'Assessorato (14/12/2026), come in «Dove si fa?» */
+ {id:"acquedotto",nome:"Acquedotto – Bollettazione",sede:"altrove",indirizzo:"Ex Tribunale, Piazza Paolo Borsellino (segui i cartelli «Acquedotto»)",dsf:"bollette-acqua",
+  orari:"lun,mer,ven 9-13; mar,gio 15-17",note:"La bollettazione è nelle stanze 31 e 33.",cosa:["Bollette dell'acqua"]},
+ {id:"acquedottocontratti",nome:"Acquedotto – Ufficio contratti",sede:"altrove",indirizzo:"Ex Tribunale, Piazza Paolo Borsellino (segui i cartelli «Acquedotto»)",dsf:"acqua",
+  orari:"lun,mer 9-13; gio 15-17.30",cosa:["Allacci, contratti e volture"]},
+ /* Servizi sociali: non sono nel palazzo. Sedi, orari e telefoni dall'elenco inviato dai Servizi sociali (7/12/2026), come in «Dove si fa?» */
+ {id:"sociali",nome:"Servizi sociali – Segretariato sociale e Alloggi popolari",sede:"altrove",indirizzo:"Via Giovanni Falcone, 5 (Sappusi), piano terra",dsf:"servizi-sociali",
+  orari:"lun-ven 9-13; mar,gio 15.30-17",tel:"0923 993862 · 0923 993763",
+  cosa:["Contributi economici","Persone anziane, con disabilità o senza dimora","Alloggi popolari e social housing"]},
+ {id:"tutelaminori",nome:"Servizi sociali – Tutela minori e Spazio Neutro",sede:"altrove",indirizzo:"Largo Venerabile Padre Elia, 2",dsf:"minori-famiglie",
+  orari:"lun-ven 9-13; mar,gio 15.30-17",tel:"0923 993178",
+  cosa:["Minori e famiglie in difficoltà","Affido e adozione"]},
+ /* SUE e SUAP: Ex Tribunale, al primo piano, come nella scheda del luogo sul sito (comune.marsala.tp.it/it/point-of-interest/758227) e in «Dove si fa?» */
+ {id:"sue",nome:"SUE – Sportello unico per l'edilizia",sede:"altrove",indirizzo:"Ex Tribunale, Piazza Paolo Borsellino (primo piano)",dsf:"sue",
+  orari:"lun,mer 9-12.30; gio 15.30-17", /* come il SUAP: il martedì non riceve (confermato dall'Assessorato, 1/12/2026) */prenota:"Si riceve solo su appuntamento: prenota online su comune.marsala.tp.it/it/book.",
+  cosa:["Pratiche edilizie e permessi di costruire"]},
+ {id:"suap",nome:"SUAP – Sportello unico per le attività produttive",sede:"altrove",indirizzo:"Ex Tribunale, Piazza Paolo Borsellino (primo piano)",dsf:"suap",
+  orari:"lun,mer 9-12.30; gio 15.30-17",tel:"0923 993330",prenota:"Si riceve solo su appuntamento: prenota online su comune.marsala.tp.it/it/book.",
+  cosa:["Aprire, modificare o chiudere un'attività","Pratiche edilizie delle attività produttive"]},
+ /* Polizia Locale: Comando in via Ernesto Del Giudice 16/18 (indicazione dell'Assessorato, 7/12/2026).
+    Due uffici con orari diversi, dalla comunicazione scritta del Comando (10/12/2026), come in «Dove si fa?».
+    Il «pass rosa» è dell'Ufficio rilascio permessi (conferma dell'Assessorato, 14/12/2026). */
+ {id:"polizia",nome:"Polizia Locale – Ufficio contravvenzioni",sede:"altrove",indirizzo:"Via Ernesto Del Giudice, 16/18 (Comando della Polizia Locale)",tel:"0923 993100",
+  orari:"mer 11-13; gio 17-19",dsf:"verbali-polizia",cosa:["Verbali e multe"]},
+ {id:"poliziapermessi",nome:"Polizia Locale – Ufficio rilascio permessi",sede:"altrove",indirizzo:"Via Ernesto Del Giudice, 16/18 (Comando della Polizia Locale)",tel:"0923 993100",
+  orari:"lun,mer 9-12; mar 15-18",dsf:"permessi-polizia",cosa:["Permessi della Polizia Locale","«Pass rosa» per la sosta delle donne in gravidanza"]}
+];
+
+/* Pulsanti della schermata iniziale. u = ufficio; z = zona con più uffici (si apre l'elenco). */
+var BISOGNI=[
+ {t:"Carta d'identità",s:"Rilascio e rinnovo",u:"cie"},
+ {t:"Certificati e residenza",s:"Residenza, stato di famiglia, cambi di indirizzo",u:"anagrafe"},
+ {t:"Nascite, matrimoni e decessi",s:"Stato civile, da Via Garibaldi",z:"statocivile"},
+ {t:"Tessera elettorale",s:"Rilascio e duplicato",u:"elettorale"},
+ {t:"TARI e tassa rifiuti",s:"Anche TOSAP e imposta di soggiorno",u:"tari"},
+ {t:"IMU",s:"Imposte sugli immobili",u:"imu"},
+ {t:"Consegnare documenti",s:"Domande, istanze, risarcimenti",u:"protocollo"},
+ {t:"Ritirare un atto",s:"Se non eri in casa alla notifica",u:"casacomunale"},
+ {t:"Autentiche e passaggi di proprietà",s:"Anagrafe, stanza 38",u:"autentiche"},
+ {t:"Cittadini stranieri e UE",s:"Residenze e soggiorno",u:"immigrazione"},
+ {t:"Cultura, eventi e teatri",s:"Primo piano",u:"cultura"},
+ {t:"Impianti sportivi",s:"Primo piano",u:"sport"},
+ {t:"Oneri e incassi",s:"Ufficio unico delle entrate",u:"entrate"},
+ {t:"Informazioni e segnalazioni",s:"URP",u:"urp"}
+];
+
+/* =====================================================================
+   PIANTA DEL PALAZZO (Quartiere Spagnolo, Via Garibaldi)
+   Disegnata sulle planimetrie degli uffici (piano terra e primo piano), con l'ingresso in basso.
+   Le posizioni sono in frazioni dell'edificio: u da sinistra (0) a destra (1), v dal fondo (0) al portone (1).
+   Per spostare un ufficio basta cambiare la sua "zona" nei dati; qui si modificano solo zone, ingressi e scale.
+   ===================================================================== */
+var PALAZZO=(function(){
+ var X0=40,Y0=44,BW=190,BH=319;                 /* edificio: 52 x 89 m circa */
+ function x(u){return X0+u*BW} function y(v){return Y0+v*BH}
+ var C=[0.19,0.145,0.82,0.775];                 /* cortile */
+ var A=[0.50,0.58];                             /* androne */
+ return {
+  w:290,h:420,X0:X0,Y0:Y0,BW:BW,BH:BH,x:x,y:y,C:C,A:A,
+  asse:0.54,                                    /* asse androne-fontana */
+  smusso:0.045,                                 /* angoli smussati in fondo al cortile */
+  rientro:[0.03,0.29],                          /* muro esterno sinistro rientrato fino a v=0.29 */
+  corpoPP:[1.0,0.69,1.27,0.80],                 /* corpo che sporge verso il mercato (solo primo piano) */
+  fontana:[0.54,0.47],
+  aiuole:[ /* [u0,v0,u1,v1, angolo verso cui si curva] */
+   [0.23,0.27,0.255,0.64,"s"],[0.755,0.30,0.78,0.62,"s"],
+   [0.30,0.655,0.44,0.745,"bl"],[0.605,0.655,0.745,0.745,"br"],
+   [0.25,0.17,0.29,0.235,"tl"],[0.665,0.165,0.735,0.215,"tr"]],
+  /* scale: [piano, u0,v0,u1,v1, nome] */
+  scale:[
+   ["Piano terra",0.04,0.20,0.19,0.265,"Scala dell'Ingresso 3"],["Primo piano",0.04,0.20,0.19,0.265,"Scala dell'Ingresso 3"],
+   ["Piano terra",0.36,0.02,0.41,0.085,"Scala davanti al bar"],["Primo piano",0.36,0.02,0.41,0.085,"Scala davanti al bar"],
+   ["Piano terra",0.86,0.705,0.97,0.765,"Scala della portineria"],["Primo piano",0.86,0.705,0.97,0.765,"Scala della portineria"]],
+  ascensore:[0.362,0.09,0.408,0.14],           /* ascensore nella scala davanti al bar (tutti e due i piani) */
+  doveAscensore:"nella scala davanti al bar, in fondo al cortile",
+  arrivoPP:[0.115,0.232],                       /* dove si arriva al primo piano salendo dall'Ingresso 3 */
+  /* zone: id: [piano, poligono o rettangolo [u0,v0,u1,v1], nome breve scritto in pianta, aperta al pubblico] */
+  zone:{
+   statocivile:["Piano terra",[[0,0.65],[0.19,0.65],[0.19,0.775],[0.42,0.775],[0.42,1],[0,1]],"Stato civile",true],
+   notifiche:["Piano terra",[0.42,0.775,0.50,1],"Notifiche",true],
+   anagrafe:["Piano terra",[0.58,0.775,1,1],"Anagrafe",true],
+   protocollo:["Piano terra",[0,0.51,0.19,0.65],"Protocollo",true],
+   elettorale:["Piano terra",[0,0.28,0.19,0.47],"Elettorale",true],
+   autorimessa:["Piano terra",[0.42,0,0.49,0.145],"",false],
+   bar:["Piano terra",[0.49,0,0.57,0.145],"Bar",true],
+   ci:["Piano terra",[0.665,0,0.735,0.145],"C.I.",true],
+   urp:["Piano terra",[0.745,0,0.82,0.145],"URP",true],
+   tributi7:["Piano terra",[0.82,0.10,1,0.24],"",true],
+   tributi8:["Piano terra",[0.82,0.24,1,0.45],"Tributi",true],
+   economato:["Piano terra",[0.82,0.45,1,0.60],"Economato",true],
+   centralino:["Piano terra",[0.82,0.62,1,0.70],"Centralino",false],
+   portineria:["Piano terra",[0.82,0.70,1,0.775],"",true],
+   cultura:["Primo piano",[0.03,0.265,0.19,0.40],"Cultura",true],
+   contratti:["Primo piano",[0.03,0.40,0.19,0.50],"Contratti",false],
+   legale:["Primo piano",[0.03,0.50,0.19,0.73],"Legale",false],
+   telefonia:["Primo piano",[0.03,0.115,0.19,0.175],"",false],
+   sport:["Primo piano",[0,0,0.10,0.10],"Sport",true],
+   dirigente:["Primo piano",[0.10,0,0.19,0.10],"",false],
+   entrate:["Primo piano",[0.19,0,0.355,0.145],"Entrate",true],
+   rilevazioni:["Primo piano",[0.42,0,0.49,0.145],"",false],
+   fiscale:["Primo piano",[0.49,0,0.57,0.145],"",false],
+   patrimonio:["Primo piano",[0.57,0,0.65,0.145],"",true],
+   contabile:["Primo piano",[0.74,0,0.81,0.145],"",false]
+  },
+  /* ingressi (piano terra): punto sul bordo del cortile, oppure sulla facciata di Via Garibaldi (v = 1: porta esterna, non si passa dal cortile),
+     frase per trovarlo, nome breve per la legenda. Ingresso 1 e Anagrafe sono su Via Garibaldi (indicazione dell'Assessorato, 2/12/2026); posizioni delle porte confermate dall'Assessorato (9/12/2026) */
+  porte:{
+   "1":[0.15,1,"su Via Garibaldi, a sinistra del portone","Notifiche e Stato civile"],
+   "2":[0.19,0.50,"a metà del lato sinistro del cortile","Protocollo ed Elettorale"],
+   "3":[0.19,0.235,"in fondo a sinistra del cortile","Elettorale e scala per il primo piano"],
+   "5":[0.675,0.145,"in fondo al cortile, verso destra","Carta d'identità"],
+   "6":[0.797,0.159,"in fondo al cortile, nell'angolo a destra","URP"],
+   "7":[0.82,0.225,"sul lato destro del cortile, vicino all'angolo in fondo","Tributi: IMU"],
+   "8":[0.82,0.31,"sul lato destro del cortile, verso il fondo","Tributi: TARI e altre imposte"],
+   "9":[0.82,0.52,"a metà del lato destro del cortile","Economato"],
+   "10":[0.82,0.74,"sul lato destro del cortile, vicino all'androne","Portineria"],
+   "A":[0.85,1,"su Via Garibaldi, a destra del portone","Anagrafe"]
+  },
+  /* segni delle stanze al primo piano (numeri usati sulla pianta degli uffici) */
+  stanzePP:{cultura:"1",entrate:"5",sport:"6",patrimonio:"10",contratti:"2",legale:"3",telefonia:"4",dirigente:"7",rilevazioni:"8",fiscale:"9",contabile:"11"},
+  /* nella mappa per uso interno i numeri delle stanze vicine si sfalsano in altezza per non sovrapporsi */
+  sfalsa:{rilevazioni:-11,fiscale:11,patrimonio:-11,contabile:11,sport:-9,dirigente:9},
+  /* frase per trovare le zone del primo piano */
+  dovePP:{cultura:"lato sinistro, subito dopo la scala",contratti:"lato sinistro",legale:"lato sinistro, verso il portone",telefonia:"lato sinistro, vicino alla scala",
+   sport:"nell'angolo in fondo a sinistra",dirigente:"nell'angolo in fondo a sinistra",entrate:"lato di fondo, a sinistra",rilevazioni:"lato di fondo",fiscale:"lato di fondo",
+   patrimonio:"lato di fondo, a metà",contabile:"lato di fondo, verso destra"},
+  strade:{bonanno:"Vicolo Bonanno",caterina:"Via Santa Caterina",mercato:"Mercato del pesce",garibaldi:"Via Garibaldi"}
+ };
+})();
+
+/* =====================================================================
+   LOGICA DELLA PAGINA
+   ===================================================================== */
+
+/* Modalità totem: aprire la pagina con ?totem=1 (oppure #totem).
+   Pagina più grande, ritorno all'inizio dopo un minuto e mezzo senza tocchi, telefoni non cliccabili. */
+var TOTEM=/[?&]totem=1/.test(location.search)||location.hash==="#totem";
+var DOVE_SI_FA="@LINK:dove-si-fa@";
+var ATTESA_MS=90000;
+
+var radice=document.getElementById("mrs-pagina"),vista=document.getElementById("tt-vista");
+var esc=MRS.esc;
+function trova(id){for(var i=0;i<UFFICI.length;i++){if(UFFICI[i].id===id)return UFFICI[i]}return null}
+
+/* ---------- Pianta del palazzo (SVG) ---------- */
+function n1(v){return Math.round(v*10)/10}
+function pt(u,v){return [PALAZZO.x(u),PALAZZO.y(v)]}
+function punti(a){return a.map(function(p){return n1(p[0])+","+n1(p[1])}).join(" ")}
+function testo(x,y,t,cl,fs,extra){return '<text class="tt-t'+(cl?" "+cl:"")+'" x="'+n1(x)+'" y="'+n1(y)+'" font-size="'+fs+'"'+(extra||' text-anchor="middle"')+'>'+MRS.esc(t)+'</text>'}
+function ruota(x,y,r){return r?' transform="rotate('+r+' '+n1(x)+' '+n1(y)+')"':''}
+/* Zone */
+function zonaRett(z){var g=PALAZZO.zone[z][1];if(typeof g[0]==="number")return g;var u0=1,v0=1,u1=0,v1=0;g.forEach(function(p){u0=Math.min(u0,p[0]);v0=Math.min(v0,p[1]);u1=Math.max(u1,p[0]);v1=Math.max(v1,p[1])});return [u0,v0,u1,v1]}
+function zonaPunti(z){var g=PALAZZO.zone[z][1];if(typeof g[0]==="number")return [pt(g[0],g[1]),pt(g[2],g[1]),pt(g[2],g[3]),pt(g[0],g[3])];return g.map(function(p){return pt(p[0],p[1])})}
+/* dove scrivere il nome: per lo Stato civile la parte nell'ala d'ingresso */
+function zonaEtichetta(z){var r=z==="statocivile"?[0,0.775,0.42,1]:zonaRett(z);var a=pt(r[0],r[1]),b=pt(r[2],r[3]);return {x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,w:b[0]-a[0],h:b[1]-a[1],u:(r[0]+r[2])/2}}
+/* Il cortile e il percorso lungo i suoi bordi */
+function cortile(){var P=PALAZZO,a=pt(P.C[0],P.C[1]),b=pt(P.C[2],P.C[3]);return [a[0],a[1],b[0],b[1]]}
+function anello(piano){var c=cortile(),d=piano===PIANI[0]?5:-7;return [c[0]+d,c[1]+d,c[2]-d,c[3]-d]}
+function sulAnello(R,p){
+ var w=R[2]-R[0],h=R[3]-R[1],x=Math.max(R[0],Math.min(R[2],p[0])),y=Math.max(R[1],Math.min(R[3],p[1]));
+ var d=[Math.abs(p[1]-R[1]),Math.abs(p[0]-R[2]),Math.abs(p[1]-R[3]),Math.abs(p[0]-R[0])],k=d.indexOf(Math.min.apply(null,d));
+ if(k===0)return x-R[0];if(k===1)return w+(y-R[1]);if(k===2)return w+h+(R[2]-x);return 2*w+h+(R[3]-y);
+}
+function puntoAnello(R,t){var w=R[2]-R[0],h=R[3]-R[1],L=2*(w+h);t=((t%L)+L)%L;
+ if(t<w)return [R[0]+t,R[1]];if(t<w+h)return [R[2],R[1]+t-w];if(t<2*w+h)return [R[2]-(t-w-h),R[3]];return [R[0],R[3]-(t-2*w-h)]}
+function lungoAnello(R,ta,tb){
+ var w=R[2]-R[0],h=R[3]-R[1],L=2*(w+h),avanti=((tb-ta)%L+L)%L,dir=avanti<=L/2?1:-1,lung=dir>0?avanti:L-avanti,ang=[0,w,w+h,2*w+h],out=[puntoAnello(R,ta)];
+ var tappe=[];ang.forEach(function(c){var d=dir>0?((c-ta)%L+L)%L:((ta-c)%L+L)%L;if(d>0.01&&d<lung-0.01)tappe.push([d,c])});
+ tappe.sort(function(p,q){return p[0]-q[0]}).forEach(function(p){out.push(puntoAnello(R,p[1]))});
+ out.push(puntoAnello(R,tb));return out;
+}
+/* Il totem */
+function totemQui(o){return !!(TOTEM&&TOTEM_PUNTO&&TOTEM_PUNTO.length===2&&o.piano===TOTEM_PIANO)}
+/* sulla pagina web (non sul totem) la pianta principale mostra dove si trova il totem */
+function totemSulWeb(o){return !!(!TOTEM&&TOTEM_PUNTO&&TOTEM_PUNTO.length===2&&o.piano===TOTEM_PIANO&&o.segni)}
+function puntoTotem(){var c=cortile();return [c[0]+(c[2]-c[0])*TOTEM_PUNTO[0],c[1]+(c[3]-c[1])*TOTEM_PUNTO[1]]}
+function puntoPorta(id){var p=PALAZZO.porte[id];return p?pt(p[0],p[1]):null}
+/* porta sulla facciata di Via Garibaldi: ci si arriva dalla strada, non dal cortile */
+function esterna(id){var p=PALAZZO.porte[id];return !!p&&p[1]>=1}
+/* Percorso: al piano terra dal totem (o dal portone) all'ingresso; al primo piano dalla scala dell'Ingresso 3 alla zona */
+function percorso(piano,meta){
+ var R=anello(piano),da,a;
+ if(piano===PIANI[0]){
+  a=puntoPorta(meta);if(!a)return null;
+  if(esterna(meta)){
+   /* dalla strada davanti al portone (o dal totem, uscendo dall'androne) lungo Via Garibaldi fino alla porta */
+   var ex=PALAZZO.x(PALAZZO.asse),strada=PALAZZO.Y0+PALAZZO.BH+12,via;
+   if(TOTEM&&TOTEM_PUNTO&&TOTEM_PIANO===piano){var t0=puntoTotem();via=[t0].concat(lungoAnello(R,sulAnello(R,t0),sulAnello(R,[ex,R[3]])));}
+   else via=[[ex,PALAZZO.Y0+PALAZZO.BH+34]];
+   return via.concat([[ex,strada],[a[0],strada],a]);
+  }
+  if(TOTEM&&TOTEM_PUNTO&&TOTEM_PIANO===piano)da=[puntoTotem()];
+  else{var ax=PALAZZO.x(PALAZZO.asse);da=[[ax,PALAZZO.Y0+PALAZZO.BH+34],[ax,R[3]]];}
+ }else{
+  if(!PALAZZO.zone[meta])return null;
+  var e=zonaEtichetta(meta),c=cortile();
+  a=[Math.max(c[0],Math.min(c[2],e.x)),Math.max(c[1],Math.min(c[3],e.y))];
+  if(e.x<c[0]&&e.y<c[1])a=[c[0],c[1]];
+  a=[a[0]+(a[0]<=c[0]?-7:a[0]>=c[2]?7:0),a[1]+(a[1]<=c[1]?-7:a[1]>=c[3]?7:0)];
+  da=[pt(PALAZZO.arrivoPP[0],PALAZZO.arrivoPP[1])];
+ }
+ var ultimo=da[da.length-1];
+ return da.concat(lungoAnello(R,sulAnello(R,ultimo),sulAnello(R,a))).concat([a]);
+}
+/* Aiuola: rettangolo con il lato verso il centro incurvato */
+function aiuola(a){
+ var p=pt(a[0],a[1]),q=pt(a[2],a[3]),x0=p[0],y0=p[1],x1=q[0],y1=q[1],k=a[4];
+ if(k==="s")return 'M'+n1(x0)+' '+n1(y0+3)+'Q'+n1((x0+x1)/2)+' '+n1(y0-2)+' '+n1(x1)+' '+n1(y0+3)+'V'+n1(y1-3)+'Q'+n1((x0+x1)/2)+' '+n1(y1+2)+' '+n1(x0)+' '+n1(y1-3)+'Z';
+ var cx=k.charAt(1)==="l"?x0:x1,cy=k.charAt(0)==="t"?y0:y1,ox=cx===x0?x1:x0,oy=cy===y0?y1:y0;
+ return 'M'+n1(cx)+' '+n1(cy)+'L'+n1(ox)+' '+n1(cy)+'Q'+n1(cx+(ox-cx)*0.2)+' '+n1(cy+(oy-cy)*0.2)+' '+n1(cx)+' '+n1(oy)+'Z';
+}
+/* Scritta dentro una zona, solo se ci sta */
+function scrittaZona(z,cl,fs){
+ var e=zonaEtichetta(z),t=PALAZZO.zone[z][2];if(!t)return "";
+ var L=t.length*fs*0.6,alto=fs*0.75+2;
+ if(L<=e.w-6&&alto<=e.h)return testo(e.x,e.y,t,cl,fs,' text-anchor="middle" dominant-baseline="central"');
+ if(L<=e.h-6&&alto<=e.w)return testo(e.x,e.y,t,cl,fs,' text-anchor="middle" dominant-baseline="central"'+ruota(e.x,e.y,e.u<0.5?-90:90));
+ var sp=t.indexOf(" ");
+ if(sp>0){var a=t.slice(0,sp),b=t.slice(sp+1),M=Math.max(a.length,b.length)*fs*0.6;
+  if(M<=e.w-6&&fs*2.3<=e.h)return '<text class="tt-t'+(cl?" "+cl:"")+'" x="'+n1(e.x)+'" y="'+n1(e.y-fs*0.55)+'" font-size="'+fs+'" text-anchor="middle" dominant-baseline="central">'+MRS.esc(a)+'<tspan x="'+n1(e.x)+'" dy="'+n1(fs*1.15)+'">'+MRS.esc(b)+'</tspan></text>';}
+ return "";
+}
+/* segno tondo (ingresso) o quadrato (stanze del primo piano), toccabile */
+function segno(x,y,t,attr,quadro,attivo,nome){
+ var c=(attivo?" tt-segno--qui":""),forma=quadro?'<rect class="tt-num" x="'+n1(x-10)+'" y="'+n1(y-10)+'" width="20" height="20" rx="4"/>':'<circle class="tt-num" cx="'+n1(x)+'" cy="'+n1(y)+'" r="10"/>';
+ if(attr)attr+=' role="button" tabindex="0" aria-label="'+MRS.esc(nome||t)+'"';
+ return '<g class="tt-segno'+c+'"'+(attr||"")+(attr?'':' aria-hidden="true"')+'><circle class="tt-tocco" cx="'+n1(x)+'" cy="'+n1(y)+'" r="16"/>'+forma+testo(x,y,t,"tt-t--bianco",13,' text-anchor="middle" dominant-baseline="central"')+'</g>';
+}
+/* o: {piano, evidenzia: zona, porta: ingresso da segnare, percorso: meta, segni: true, interno: true (stampa per uso interno), piccola, titolo} */
+function pianta(o){
+ var P=PALAZZO,c=cortile(),pt0=o.piano===PIANI[0],h='',X1=P.X0+P.BW,Y1=P.Y0+P.BH,ax=P.x(P.asse),A0=P.x(P.A[0]),A1=P.x(P.A[1]),s=P.BW*P.smusso;
+ h+='<svg xmlns="http://www.w3.org/2000/svg" class="tt-pianta'+(o.piccola?" tt-pianta--piccola":"")+'" viewBox="0 0 '+P.w+' '+P.h+'" role="'+(o.segni?"group":"img")+'" aria-label="'+MRS.esc(o.titolo||"Pianta del palazzo")+'">';
+ /* strade, mercato, Porta Garibaldi */
+ h+='<path class="tt-strada" d="M8 10H236V34H32V373H284V403H8Z"/>';
+ h+='<rect class="tt-mercato" x="240" y="44" width="44" height="319" rx="6"/>';
+ for(var b=0;b<5;b++)h+='<rect class="tt-banco" x="246" y="'+(56+b*60)+'" width="9" height="38" rx="2"/><rect class="tt-banco" x="269" y="'+(56+b*60)+'" width="9" height="38" rx="2"/>';
+ h+=testo(122,27,P.strade.bonanno,"tt-t--strada",13)+testo(20,204,P.strade.caterina,"tt-t--strada",13,' text-anchor="middle"'+ruota(20,204,-90))+testo(266,204,P.strade.mercato,"tt-t--strada",13,' text-anchor="middle"'+ruota(266,204,90))+testo(86,393,P.strade.garibaldi,"tt-t--strada",13);
+ h+='<path class="tt-porta-citta" d="M254 397V388A8 8 0 0 1 270 388V397"/>'+testo(284,417,"Porta Garibaldi","tt-t--norm",13,' text-anchor="end"');
+ /* edificio */
+ var r0=P.x(P.rientro[0]),rv=P.y(P.rientro[1]);
+ var contorno='M'+P.X0+' '+Y1+'V'+n1(rv)+'H'+n1(r0)+'V'+P.Y0+'H'+X1;
+ if(!pt0){var k=P.corpoPP,k0=P.y(k[1]),k1=P.y(k[3]),kx=Math.min(286,P.x(k[2]));contorno+='V'+n1(k0)+'H'+n1(kx)+'V'+n1(k1)+'H'+X1;}
+ contorno+='V'+Y1+'Z';
+ h+='<path class="tt-edificio" d="'+contorno+'"/>';
+ /* zone degli uffici */
+ Object.keys(P.zone).forEach(function(z){var Z=P.zone[z];if(Z[0]!==o.piano)return;if(!Z[3]&&!o.interno&&o.evidenzia!==z)return;
+  h+='<polygon class="tt-zona'+(Z[3]?"":" tt-zona--int")+(o.evidenzia===z?" tt-zona--qui":"")+'" points="'+punti(zonaPunti(z))+'"/>';});
+ /* scale */
+ P.scale.forEach(function(S){if(S[0]!==o.piano)return;var a=pt(S[1],S[2]),q=pt(S[3],S[4]),w=q[0]-a[0],hh=q[1]-a[1],g='';
+  if(w>=hh){for(var i=1;i<6;i++)g+='M'+n1(a[0]+w*i/6)+' '+n1(a[1]+2)+'V'+n1(q[1]-2);}else{for(var j=1;j<6;j++)g+='M'+n1(a[0]+2)+' '+n1(a[1]+hh*j/6)+'H'+n1(q[0]-2);}
+  h+='<rect class="tt-scala" x="'+n1(a[0]+1)+'" y="'+n1(a[1]+1)+'" width="'+n1(w-2)+'" height="'+n1(hh-2)+'"/><path class="tt-gradini" d="'+g+'"/>';});
+ /* ascensore */
+ if(P.ascensore){var e0=pt(P.ascensore[0],P.ascensore[1]),e1=pt(P.ascensore[2],P.ascensore[3]),ex=(e0[0]+e1[0])/2,ey=(e0[1]+e1[1])/2;
+  h+='<rect class="tt-asc" x="'+n1(e0[0])+'" y="'+n1(e0[1])+'" width="'+n1(e1[0]-e0[0])+'" height="'+n1(e1[1]-e0[1])+'" rx="1.5"/>'
+   +'<path class="tt-asc-freccia" d="M'+n1(ex-3)+' '+n1(ey-1.5)+'L'+n1(ex)+' '+n1(ey-5.5)+'L'+n1(ex+3)+' '+n1(ey-1.5)+'ZM'+n1(ex-3)+' '+n1(ey+1.5)+'L'+n1(ex)+' '+n1(ey+5.5)+'L'+n1(ex+3)+' '+n1(ey+1.5)+'Z"/>';}
+ /* cortile */
+ var cort='M'+n1(c[0])+' '+n1(c[3])+'V'+n1(c[1]+s)+'L'+n1(c[0]+s)+' '+n1(c[1])+'H'+n1(c[2]-s)+'L'+n1(c[2])+' '+n1(c[1]+s)+'V'+n1(c[3])+'Z';
+ h+='<path class="tt-cortile'+(pt0?"":" tt-cortile--sotto")+'" d="'+cort+'"/>';
+ if(pt0){
+  var pv='';for(var gx=c[0]+12;gx<c[2];gx+=12)pv+='M'+n1(gx)+' '+n1(c[1])+'V'+n1(c[3]);for(var gy=c[1]+12;gy<c[3];gy+=12)pv+='M'+n1(c[0])+' '+n1(gy)+'H'+n1(c[2]);
+  h+='<path class="tt-pav" d="'+pv+'"/>';
+  P.aiuole.forEach(function(a){h+='<path class="tt-aiuola" d="'+aiuola(a)+'"/>'});
+  var F=pt(P.fontana[0],P.fontana[1]),ott=function(r){var q=[];for(var i=0;i<8;i++){var t=Math.PI/8+i*Math.PI/4;q.push([F[0]+r*Math.cos(t),F[1]+r*Math.sin(t)])}return punti(q)};
+  [[-19,-18],[19,-18],[-19,18],[19,18]].forEach(function(d){var cx=F[0]+d[0],cy=F[1]+d[1];h+='<polygon class="tt-aiuola" points="'+punti([[cx,cy-9],[cx+9,cy],[cx,cy+9],[cx-9,cy]])+'"/>'});
+  h+='<polygon class="tt-fontana" points="'+ott(11)+'"/><polygon class="tt-acqua" points="'+ott(6)+'"/>';
+  h+='<rect class="tt-cortile" x="'+n1(A0)+'" y="'+n1(c[3]-2)+'" width="'+n1(A1-A0)+'" height="'+n1(Y1-c[3]+4)+'"/>';
+ }else h+=testo((c[0]+c[2])/2,(c[1]+c[3])/2,"Cortile","tt-t--norm",13,' text-anchor="middle" dominant-baseline="central"');
+ /* muri */
+ h+='<path class="tt-muro" d="'+(pt0?'M'+n1(A0)+' '+Y1+'H'+P.X0+'V'+n1(rv)+'H'+n1(r0)+'V'+P.Y0+'H'+X1+'V'+Y1+'H'+n1(A1):contorno)+'"/>';
+ h+='<path class="tt-muro tt-muro--int" d="'+(pt0?'M'+n1(A0)+' '+n1(c[3])+'H'+n1(c[0])+'V'+n1(c[1]+s)+'L'+n1(c[0]+s)+' '+n1(c[1])+'H'+n1(c[2]-s)+'L'+n1(c[2])+' '+n1(c[1]+s)+'V'+n1(c[3])+'H'+n1(A1)+'M'+n1(A0)+' '+n1(c[3])+'V'+Y1+'M'+n1(A1)+' '+n1(c[3])+'V'+Y1:cort)+'"/>';
+ /* nomi delle zone */
+ Object.keys(P.zone).forEach(function(z){var Z=P.zone[z];if(Z[0]!==o.piano)return;if(!Z[3]&&!o.interno)return;
+  if(!pt0&&P.stanzePP[z])return; /* al primo piano parlano i numeri delle stanze */
+  h+=scrittaZona(z,o.evidenzia===z?"tt-t--bianco":Z[3]?"tt-t--blu":"",13);});
+ if(pt0&&!o.piccola)h+=testo((c[0]+c[2])/2,c[1]+24,"Cortile","tt-t--norm",13);
+ /* ingresso dal portone (senza freccia quando il percorso va a una porta su Via Garibaldi: lì non si entra nel palazzo) */
+ var fuori=!!(o.percorso&&pt0&&esterna(o.percorso));
+ if(!fuori)h+='<path class="tt-freccia" d="M'+n1(ax)+' 399V'+(pt0?n1(c[3]+6):Y1+3)+'M'+n1(ax-7)+' '+n1((pt0?c[3]+6:Y1+3)+9)+'L'+n1(ax)+' '+n1(pt0?c[3]+6:Y1+3)+'L'+n1(ax+7)+' '+n1((pt0?c[3]+6:Y1+3)+9)+'"/>';
+ h+=testo(ax+8,393,fuori?"Portone":"Ingresso","tt-t--blu",13,' text-anchor="start"');
+ /* arrivo dalla scala al primo piano */
+ if(!pt0&&o.percorso){var ar=pt(P.arrivoPP[0],P.arrivoPP[1]);h+=testo(c[0]+5,ar[1]+4,"Scala Ingr. 3","tt-t--blu",13,' text-anchor="start"');}
+ /* percorso */
+ var tr=o.percorso?percorso(o.piano,o.percorso):null;
+ if(tr){var fine=tr[tr.length-1];h+='<path class="tt-percorso" d="M'+tr.map(function(p){return n1(p[0])+" "+n1(p[1])}).join("L")+'"/><circle class="tt-meta" cx="'+n1(fine[0])+'" cy="'+n1(fine[1])+'" r="6"/>';}
+ /* segni: ingressi al piano terra, stanze al primo piano */
+ if(pt0){Object.keys(P.porte).forEach(function(id){
+   var vis=o.interno||o.segni||o.porta===id;if(!vis)return;var q=puntoPorta(id);
+   h+=segno(q[0],q[1],id,o.segni?' data-porta="'+id+'"':'',false,o.porta===id,nomeIngresso(id)+": "+P.porte[id][3]);});}
+ else{Object.keys(P.stanzePP).forEach(function(z){var Z=P.zone[z];if(!Z)return;
+   var vis=(o.segni&&Z[3])||o.interno||o.evidenzia===z;if(!vis)return;var e=zonaEtichetta(z),q=[e.x,e.y];
+   if(Z[2]&&scrittaZona(z,"",13)){q=e.w>e.h?[e.x,e.y+e.h/2-11]:[e.x,e.y-e.h/2+12];}
+   if(o.interno&&P.sfalsa&&P.sfalsa[z])q=[q[0],q[1]+P.sfalsa[z]];
+   h+=segno(q[0],q[1],P.stanzePP[z],o.segni&&Z[3]?' data-zona="'+z+'"':'',true,o.evidenzia===z,"Stanza "+P.stanzePP[z]+(Z[2]?": "+Z[2]:""));});}
+ /* sei qui */
+ if(totemQui(o)){var sp=puntoTotem(),px=Math.max(c[0]+31,Math.min(c[2]-31,sp[0])),py=sp[1]-24;
+  h+='<circle class="tt-onda" cx="'+n1(sp[0])+'" cy="'+n1(sp[1])+'" r="7"/><circle class="tt-qui" cx="'+n1(sp[0])+'" cy="'+n1(sp[1])+'" r="7"/>';
+  h+='<rect class="tt-pillola" x="'+n1(px-30)+'" y="'+n1(py-11)+'" width="60" height="22" rx="11"/>'+testo(px,py,"Sei qui","tt-t--bianco",13,' text-anchor="middle" dominant-baseline="central"');}
+ else if(totemSulWeb(o)){var tp=puntoTotem(),tx=Math.max(c[0]+31,Math.min(c[2]-31,tp[0])),ty=tp[1]-24;
+  h+='<circle class="tt-qui" cx="'+n1(tp[0])+'" cy="'+n1(tp[1])+'" r="7"/>';
+  h+='<rect class="tt-pillola" x="'+n1(tx-30)+'" y="'+n1(ty-11)+'" width="60" height="22" rx="11"/>'+testo(tx,ty,"Totem","tt-t--bianco",13,' text-anchor="middle" dominant-baseline="central"');}
+ return h+'</svg>';
+}
+
+/* Telefono: pulsante di chiamata sul sito, numero in chiaro sul totem */
+function contatti(n,etichetta){
+ return '<div class="mrs-contatti">'+n.split("·").map(function(x){x=x.trim();
+  var dentro='<small>'+esc(etichetta)+'</small><strong class="mrs-num">'+esc(x)+'</strong>';
+  return TOTEM?'<div class="mrs-contatto">'+dentro+'</div>':'<a class="mrs-contatto" href="tel:+39'+x.replace(/ /g,"")+'">'+dentro+'</a>';
+ }).join("")+'</div>';
+}
+function centralino(){return TOTEM?'<strong class="mrs-num">0923 993111</strong>':'<a href="tel:+390923993111" class="mrs-num">0923 993111</a>'}
+
+/* Orari: dal testo dei dati ("lun-ven 8.30-13; mar,gio 15.30-17") a sei elenchi di fasce, da lunedì a sabato */
+var GG=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+var GN=["Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+var GA=["lun","mar","mer","gio","ven","sab"];
+var MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+function minuti(t){var p=t.split(".");return (+p[0])*60+(p[1]?+p[1]:0)}
+function leggiOrari(s){
+ if(!s)return null;var g=[[],[],[],[],[],[]];
+ s.split(";").forEach(function(parte){var m=parte.trim().match(/^([a-z,\-]+)\s+(.+)$/);if(!m)return;var gi=[];
+  m[1].split(",").forEach(function(d){var r=d.split("-"),a=GA.indexOf(r[0]),b=r[1]?GA.indexOf(r[1]):a;for(var i=a;i<=b&&i>=0;i++)gi.push(i)});
+  m[2].split(/\s+e\s+/).forEach(function(f){var q=f.trim().split("-");if(q.length===2){var fa=[minuti(q[0]),minuti(q[1])];gi.forEach(function(i){g[i].push(fa)})}});});
+ g.forEach(function(d){d.sort(function(a,b){return a[0]-b[0]})});return g;
+}
+function orariDi(u){if(u._o===undefined)u._o=leggiOrari(u.orari);return u._o}
+function fmt(m){return MRS.ora(m)}
+var ROMA=(function(){try{return new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})}catch(e){return null}})();
+var GS={dom:0,lun:1,mar:2,mer:3,gio:4,ven:5,sab:6};
+/* adesso, con l'ora italiana: g giorno della settimana (0 = domenica), m minuti dalla mezzanotte, giorno e mese per l'orologio */
+function adesso(){var d=new Date();
+ if(ROMA){try{var p={};ROMA.formatToParts(d).forEach(function(x){p[x.type]=x.value});var g=GS[String(p.weekday).toLowerCase().slice(0,3)];
+  if(g!==undefined)return {g:g,m:(+p.hour%24)*60+(+p.minute),giorno:+p.day,mese:+p.month-1}}catch(e){}}
+ return {g:d.getDay(),m:d.getHours()*60+d.getMinutes(),giorno:d.getDate(),mese:d.getMonth()}}
+function stato(giorni){
+ var a=adesso(),oggi=a.g===0?null:giorni[a.g-1];
+ if(oggi){for(var i=0;i<oggi.length;i++){
+  if(a.m>=oggi[i][0]&&a.m<oggi[i][1])return {on:true,t:"Aperto adesso, chiude alle "+fmt(oggi[i][1]),b:"Aperto fino alle "+fmt(oggi[i][1])};
+  if(a.m<oggi[i][0])return {on:false,t:"Chiuso, apre oggi alle "+fmt(oggi[i][0]),b:"Chiuso, apre alle "+fmt(oggi[i][0])};}}
+ for(var k=1;k<=7;k++){var g=(a.g+k)%7;if(g===0)continue;var f=giorni[g-1];
+  if(f&&f.length)return {on:false,t:"Chiuso, apre "+(k===1?"domani":GG[g])+" alle "+fmt(f[0][0]),b:"Chiuso, apre "+(k===1?"domani":GG[g])};}
+ return {on:false,t:"Chiuso",b:"Chiuso"};
+}
+function etichettaStato(s,breve){return '<span class="mrs-tag '+(s.on?"mrs-tag--verde":"mrs-tag--ambra")+'">'+esc(breve?s.b:s.t)+'</span>'}
+function settimana(giorni){
+ var oggi=adesso().g;
+ return '<ul class="mrs-elenco">'+giorni.map(function(f,i){var e=oggi===i+1;
+  return '<li class="mrs-riga'+(e?" mrs-riga--oggi":"")+'"><span class="mrs-riga-chiave">'+GN[i]+(e?'<small>oggi</small>':'')+'</span>'
+   +'<span class="mrs-riga-corpo mrs-num">'+(f.length?f.map(function(o){return fmt(o[0])+"–"+fmt(o[1])}).join(" e "):'<span class="mrs-nessuno">Chiuso</span>')+'</span></li>';}).join("")+'</ul>';
+}
+
+/* Dove si trova un ufficio */
+function nomeIngresso(i){return i==="A"?"Ingresso dell'Anagrafe":"Ingresso "+i}
+function doveBreve(u){
+ if(u.sede==="altrove")return "In un'altra sede: "+u.indirizzo;
+ if(u.zona&&u.piano===PIANI[0])return u.piano+" · "+nomeIngresso(u.ingresso)+(u.stanza?" · stanza "+u.stanza:"");
+ if(u.zona)return u.piano+" · stanz"+(/–/.test(u.stanza)?"e ":"a ")+u.stanza;
+ return "Chiedi all'URP dove si trova";
+}
+function maiuscola(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function comeArrivare(u){
+ if(!u.zona||!PALAZZO.zone[u.zona])return "";
+ var via=TOTEM?"":"Entra dal portone di Via Garibaldi e attraversa l'androne fino al cortile. ";
+ if(u.piano===PIANI[0]){var p=PALAZZO.porte[u.ingresso];if(!p)return "";
+  if(esterna(u.ingresso))return (TOTEM?"Esci dal portone dell'androne: ":"Non si entra dal cortile: ")+(u.ingresso==="A"?"le porte dell'Anagrafe sono ":"l'Ingresso "+u.ingresso+" è ")+p[2]+".";
+  return via+(u.ingresso==="A"?"Le porte dell'Anagrafe sono "+p[2]+".":"Vai all'Ingresso "+u.ingresso+": è "+p[2]+".");}
+ return via+"Vai all'Ingresso 3, "+PALAZZO.porte["3"][2]+", e sali la scala fino al primo piano; se preferisci l'ascensore, è "+PALAZZO.doveAscensore+". Al primo piano: "+(PALAZZO.dovePP[u.zona]||"")+(u.stanza?" (stanz"+(/–/.test(u.stanza)?"e ":"a ")+u.stanza+")":"")+".";
+}
+function urpDove(){var u=trova("urp");return u&&u.zona?" (Ingresso "+u.ingresso+", in fondo al cortile)":""}
+function conZona(piano){return UFFICI.filter(function(u){return u.zona&&u.piano===piano&&PALAZZO.zone[u.zona]})}
+/* Le righe della legenda: al piano terra una per ingresso, al primo piano una per zona */
+var ORDINE_PORTE=["1","2","3","5","6","7","8","9","10","A"];
+function righePiano(piano){
+ if(piano===PIANI[0])return ORDINE_PORTE.map(function(id){
+  var us=UFFICI.filter(function(u){return u.piano===piano&&u.ingresso===id}),nomi=us.map(function(u){return u.nome});
+  if(id==="3"){nomi=["Ufficio elettorale","Scala per il primo piano"];}
+  if(id==="10")nomi.push("Scala");
+  return nomi.length?{porta:id,titolo:PALAZZO.porte[id][3],uno:us.length===1&&id!=="3"?us[0].id:null}:null;}).filter(Boolean);
+ var zone=[];conZona(piano).forEach(function(u){if(zone.indexOf(u.zona)<0)zone.push(u.zona)});
+ return zone.map(function(z){var us=UFFICI.filter(function(u){return u.zona===z});
+  return {zona:z,titolo:us.map(function(u){return u.nome}).join(" · "),uno:us.length===1?us[0].id:null};});
+}
+function rigaLegenda(r){
+ var att=r.uno?' data-ufficio="'+r.uno+'"':r.porta?' data-porta="'+r.porta+'"':' data-zona="'+r.zona+'"';
+ var segno=r.porta?'<span class="mrs-badge tt-badge-tondo">'+esc(r.porta)+'</span>':'<span class="mrs-badge">'+esc(PALAZZO.stanzePP[r.zona]||"")+'</span>';
+ return '<li><button type="button" class="mrs-riga-btn"'+att+'><span class="tt-riga-num">'+segno+'<span class="tt-nome">'+esc(r.titolo)+'</span></span></button></li>';
+}
+
+/* ---------- Schermate ---------- */
+var corrente="inizio",storia=[],piano=TOTEM_PIANO||PIANI[0];
+function titolo(t){return '<h2 class="mrs-h2" id="tt-titolo" tabindex="-1">'+esc(t)+'</h2>'}
+function indietro(){return '<div class="mrs-azioni"><button type="button" class="mrs-btn mrs-btn--secondario" data-vai="indietro">&larr; '+(storia.length>1?"Indietro":"Torna all'inizio")+'</button>'+(storia.length>1?'<button type="button" class="mrs-btn mrs-btn--testo" data-vai="inizio">Torna all\'inizio</button>':'')+'</div>'}
+function legenda(voci){
+ var L={qui:'<li><i class="tt-l-tondo" style="--c:var(--mrs-verde)"></i>Sei qui</li>',
+  totem:'<li><i class="tt-l-tondo" style="--c:var(--mrs-verde)"></i>Totem informativo</li>',
+  porte:'<li><i class="tt-l-tondo"></i>Ingressi: tocca un numero</li>',
+  stanze:'<li><i></i>Stanze: tocca un numero</li>',
+  uffici:'<li><i class="tt-l-chiaro"></i>Uffici aperti al pubblico</li>',
+  ala:'<li><i></i>L\'ufficio è qui</li>',
+  percorso:'<li><i class="tt-l-percorso"></i>Percorso</li>',
+  asc:'<li><i class="tt-l-asc"></i>Ascensore</li>'};
+ var v=voci.filter(Boolean);return v.length?'<ul class="mrs-legenda tt-legenda">'+v.map(function(k){return L[k]}).join("")+'</ul>':'';
+}
+function mappaUnaTappa(u,meta,porta,ev){
+ var pt0=u.piano===PIANI[0],qui=totemQui({piano:PIANI[0]});
+ if(pt0)return '<div class="mrs-mappa">'+pianta({piano:PIANI[0],evidenzia:ev,porta:porta,percorso:porta,piccola:true,titolo:"Pianta del piano terra con il percorso fino all'"+nomeIngresso(porta)})
+  +legenda([qui&&"qui",ev&&"ala","percorso"])+'<p class="mrs-mappa-nota">Pianta del piano terra'+(qui&&SEI_QUI?'. Sei qui: '+esc(SEI_QUI).toLowerCase():'')+'.</p></div>';
+ return '<div class="tt-due-piante"><div class="mrs-mappa"><p class="mrs-etichetta">1 · Piano terra: vai all\'Ingresso 3</p>'+pianta({piano:PIANI[0],porta:"3",percorso:"3",piccola:true,titolo:"Pianta del piano terra con il percorso fino all'Ingresso 3"})
+  +legenda([qui&&"qui","percorso"])+'</div><div class="mrs-mappa"><p class="mrs-etichetta">2 · Primo piano: sali la scala</p>'+pianta({piano:PIANI[1],evidenzia:ev,percorso:ev,piccola:true,titolo:"Pianta del primo piano con il percorso dalla scala"})
+  +legenda(["ala","percorso","asc"])+'</div></div>';
+}
+
+/* Schermata iniziale: a sinistra la pianta, a destra "Cosa devi fare?" (su telefono una sotto l'altra) */
+function inizio(){
+ var h='<div class="tt-due">';
+ h+='<section class="tt-col-cosa" aria-labelledby="tt-titolo"><h2 class="mrs-h2" id="tt-titolo" tabindex="-1">Cosa devi fare?</h2><div class="mrs-griglia">';
+ BISOGNI.forEach(function(b){var u=b.u?trova(b.u):null;if(b.u&&!u)return;
+  var st=u&&orariDi(u)?stato(orariDi(u)):null;
+  h+='<button type="button" class="mrs-card mrs-card--blu tt-tile" '+(u?'data-ufficio="'+u.id+'"':'data-zona="'+b.z+'"')+'><span class="tt-tile-titolo">'+esc(b.t)+'</span><span class="mrs-nota">'+esc(b.s)+'</span>'+(st?etichettaStato(st,true):'')+'</button>';});
+ h+='</div><div class="mrs-azioni"><button type="button" class="mrs-btn mrs-btn--secondario" data-vai="elenco">Tutti gli uffici dalla A alla Z</button></div>';
+ h+='<p class="mrs-nota">Non trovi quello che cerchi? Chiedi all\'URP'+esc(urpDove())+', alla portineria (Ingresso 10) o chiama il centralino '+centralino()+'.</p></section>';
+ var qui=totemQui({piano:piano}),tot=totemSulWeb({piano:piano,segni:true}),pt0=piano===PIANI[0],righe=righePiano(piano);
+ h+='<section class="tt-col-mappa" aria-labelledby="tt-h-mappa"><h2 class="mrs-h2" id="tt-h-mappa">Mappa del Municipio</h2>';
+ if(PIANI.length>1)h+='<div class="mrs-chips" role="group" aria-label="Scegli il piano">'+PIANI.map(function(p){return '<button type="button" class="mrs-chip" data-piano="'+esc(p)+'" aria-pressed="'+(piano===p)+'">'+esc(p)+'</button>'}).join("")+'</div>';
+ h+='<div class="mrs-mappa">'+pianta({piano:piano,segni:true,titolo:"Pianta del Municipio, "+piano.toLowerCase()+(qui?", con il punto in cui ti trovi":tot?", con il totem informativo":"")})
+  +legenda([qui&&"qui",tot&&"totem",pt0?"porte":"stanze","uffici","asc"])
+  +'<p class="mrs-mappa-nota">'+(qui&&SEI_QUI?'<strong>Sei qui:</strong> '+esc(SEI_QUI).toLowerCase()+'. ':'')+(tot&&SEI_QUI?'<strong>Totem informativo:</strong> '+esc(SEI_QUI).toLowerCase()+'. ':'')
+  +(pt0?'Agli uffici si entra dalle porte numerate sul cortile; Stato civile e Anagrafe hanno le porte su Via Garibaldi, ai lati del portone. L\'ascensore per il primo piano è '+esc(PALAZZO.doveAscensore)+'.':'Al primo piano si sale dalla scala dell\'Ingresso 3, in fondo a sinistra del cortile, oppure con l\'ascensore '+esc(PALAZZO.doveAscensore)+'.')+'</p></div>';
+ if(righe.length)h+='<ul class="mrs-elenco tt-legenda-uffici">'+righe.map(rigaLegenda).join("")+'</ul>';
+ return h+'</section></div>';
+}
+
+/* Un ingresso (piano terra) o una zona (primo piano, o un gruppo di uffici): elenco degli uffici e percorso */
+/* Su schermi larghi una pianta sola (piano terra) sta accanto alle informazioni; le due piante del primo piano restano sotto, una accanto all'altra */
+function affianca(dove,mappa,resto,singola){
+ if(!mappa||!singola)return dove+mappa+resto;
+ return '<div class="tt-scheda"><div class="tt-s-dove">'+dove+'</div><div class="tt-s-mappa">'+mappa+'</div><div class="tt-s-resto">'+resto+'</div></div>';
+}
+function gruppo(tipo,id){
+ var us,tit,dove,mappa;
+ if(tipo==="p"){
+  us=UFFICI.filter(function(u){return u.piano===PIANI[0]&&(u.ingresso===id||(id==="3"&&u.id==="elettorale"))});
+  tit=nomeIngresso(id);dove='Piano terra: '+(PALAZZO.porte[id]?PALAZZO.porte[id][2]:"");
+  var zs=[];us.forEach(function(u){if(zs.indexOf(u.zona)<0)zs.push(u.zona)});
+  mappa=mappaUnaTappa({piano:PIANI[0]},id,id,zs.length===1?zs[0]:"");
+ }else{
+  us=UFFICI.filter(function(u){return u.zona===id});if(!us.length)return inizio();
+  var u0=us[0];tit=PALAZZO.zone[id][2]||u0.nome;
+  dove=u0.piano===PIANI[0]?'Piano terra: '+nomeIngresso(u0.ingresso)+', '+PALAZZO.porte[u0.ingresso][2]:'Primo piano: '+(PALAZZO.dovePP[id]||"");
+  mappa=mappaUnaTappa(u0,id,u0.ingresso,id);
+ }
+ var testa=indietro()+titolo(tit),riquadro='<div class="mrs-avviso mrs-avviso--verde"><p class="mrs-avviso-titolo">Dove</p><p class="mrs-evidenza">'+esc(maiuscola(dove))+'</p>'
+  +(tipo==="z"&&us[0].piano!==PIANI[0]?'<p>'+esc(comeArrivare(us[0]))+'</p>':'')+'</div>',h="";
+ if(us.length)h+='<h3 class="mrs-h3">'+(us.length===1?"Ufficio":"Uffici")+'</h3><ul class="mrs-elenco">'+us.map(function(u){var st=orariDi(u)?stato(orariDi(u)):null;
+  return '<li><button type="button" class="mrs-riga-btn" data-ufficio="'+u.id+'"><span class="tt-nome">'+esc(u.nome)+'</span><span class="mrs-nota tt-sotto">'+esc(u.stanza?"Stanza "+u.stanza:(u.dove||u.cosa[0]))+'</span>'+(st?'<span class="tt-riga-tag">'+etichettaStato(st,true)+'</span>':'')+'</button></li>';}).join("")+'</ul>';
+ if(tipo==="p"&&id==="3"){var pp=UFFICI.filter(function(u){return u.piano===PIANI[1]&&u.zona});
+  h+='<h3 class="mrs-h3">Dalla scala, al primo piano</h3><ul class="mrs-elenco">'+pp.map(function(u){return '<li><button type="button" class="mrs-riga-btn" data-ufficio="'+u.id+'"><span class="tt-nome">'+esc(u.nome)+'</span><span class="mrs-nota tt-sotto">'+esc(doveBreve(u))+'</span></button></li>'}).join("")+'</ul>';}
+ if(tipo==="p"&&id==="3")h+='<div class="mrs-avviso mrs-avviso--info"><p><strong>Ascensore:</strong> '+esc(PALAZZO.doveAscensore)+'.</p></div>';
+ if(tipo==="p"&&id==="10")h+='<div class="mrs-avviso mrs-avviso--info"><p>Dalla portineria parte anche una scala per il primo piano.</p></div>';
+ return testa+affianca(riquadro,mappa,h,tipo==="p"||us[0].piano===PIANI[0]);
+}
+
+function scheda(id){
+ var u=trova(id);if(!u)return inizio();
+ var testa=indietro()+titolo(u.nome),h="",mappa="";
+ /* Dove */
+ if(u.sede==="altrove")h+='<div class="mrs-avviso mrs-avviso--blu"><p class="mrs-sovra">Dove</p><p class="mrs-evidenza">Non è in questo palazzo: vai in '+esc(u.indirizzo)+'</p></div>';
+ else if(u.zona&&PALAZZO.zone[u.zona]){
+  var strada=comeArrivare(u);
+  h+='<div class="mrs-avviso mrs-avviso--verde"><p class="mrs-avviso-titolo">Dove</p><p class="mrs-evidenza">'+esc(doveBreve(u))+'</p>'
+   +(strada?'<p><strong>Come arrivarci:</strong> '+esc(strada)+'</p>':'')+(u.dove?'<p>'+esc(u.dove)+'.</p>':'')+'</div>';
+  mappa=mappaUnaTappa(u,u.zona,u.ingresso,u.zona);
+ }
+ else h+='<div class="mrs-avviso"><p class="mrs-avviso-titolo">Dove</p><p class="mrs-evidenza">Chiedi all\'URP dove si trova</p><p>L\'URP è all\'Ingresso 6, in fondo al cortile. Oppure chiama il centralino '+centralino()+'.</p></div>';
+ if(u.dsf&&!TOTEM)h+='<p class="mrs-p"><a href="'+DOVE_SI_FA+'#cm-s-'+esc(u.dsf)+'">Sedi, orari e pratiche online in «Dove si fa?» &rarr;</a></p>';
+ var dove=h;h="";
+ /* Quando */
+ h+='<h3 class="mrs-h3">Quando</h3>';
+ if(orariDi(u))h+='<div class="mrs-tags tt-stato">'+etichettaStato(stato(orariDi(u)))+'</div>'+settimana(orariDi(u));
+ else h+='<p class="mrs-p">Per l\'orario chiedi all\'URP o chiama il centralino '+centralino()+'.</p>';
+ if(u.prenota)h+='<div class="mrs-avviso"><p><strong>Da sapere:</strong> '+esc(u.prenota)+'</p></div>';
+ if(u.note)h+='<div class="mrs-avviso mrs-avviso--info"><p><strong>Nota:</strong> '+esc(u.note)+'</p></div>';
+ h+='<h3 class="mrs-h3">Cosa puoi fare qui</h3><ul class="mrs-lista">'+u.cosa.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';
+ h+='<h3 class="mrs-h3">Telefono</h3>'+(u.tel?contatti(u.tel,"Ufficio"):contatti("0923 993111","Centralino"));
+ return testa+affianca(dove,mappa,h,u.piano===PIANI[0]);
+}
+
+function elenco(){
+ return indietro()+titolo("Tutti gli uffici")
+  +'<p class="mrs-p">Dalla A alla Z. Tocca un ufficio per vedere dove si trova e gli orari.</p>'
+  +'<ul class="mrs-elenco">'+UFFICI.slice().sort(function(a,b){return a.nome.localeCompare(b.nome,"it")}).map(function(u){
+   return '<li><button type="button" class="mrs-riga-btn" data-ufficio="'+u.id+'"><span class="tt-nome">'+esc(u.nome)+'</span><span class="mrs-nota tt-sotto">'+esc(doveBreve(u))+'</span></button></li>';}).join("")+'</ul>';
+}
+
+function disegna(v){
+ if(v==="inizio")return inizio();if(v==="elenco")return elenco();
+ var k=v.slice(0,2),id=v.slice(2);
+ if(k==="u:")return scheda(id);if(k==="p:")return gruppo("p",id);if(k==="z:")return gruppo("z",id);return inizio();
+}
+/* un ingresso o una zona con un solo ufficio apre direttamente la scheda */
+function semplifica(v){
+ var k=v.slice(0,2),id=v.slice(2),us=null;
+ if(k==="p:"&&id!=="3")us=UFFICI.filter(function(u){return u.piano===PIANI[0]&&u.ingresso===id});
+ if(k==="z:")us=UFFICI.filter(function(u){return u.zona===id});
+ return us&&us.length===1?"u:"+us[0].id:v;
+}
+function mostra(v){
+ v=semplifica(v);
+ if(v==="inizio")storia=[];else if(v!==corrente)storia.push(corrente);
+ corrente=v;vista.innerHTML=disegna(v);
+ var r=radice.getBoundingClientRect();if(r.top<0)radice.scrollIntoView({block:"start"});
+ var t=document.getElementById("tt-titolo");if(t&&v!=="inizio"){try{t.focus({preventScroll:true})}catch(e){t.focus()}}
+}
+function torna(){var v=storia.pop()||"inizio";corrente=v;vista.innerHTML=disegna(v);if(v==="inizio")storia=[];
+ var r=radice.getBoundingClientRect();if(r.top<0)radice.scrollIntoView({block:"start"});
+ var t=document.getElementById("tt-titolo");if(t&&v!=="inizio"){try{t.focus({preventScroll:true})}catch(e){t.focus()}}}
+
+vista.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button,[data-ufficio],[data-porta],[data-zona]"):null;if(!b)return;
+ if(b.hasAttribute("data-ufficio"))mostra("u:"+b.getAttribute("data-ufficio"));
+ else if(b.hasAttribute("data-porta"))mostra("p:"+b.getAttribute("data-porta"));
+ else if(b.hasAttribute("data-zona"))mostra("z:"+b.getAttribute("data-zona"));
+ else if(b.getAttribute("data-vai")==="indietro")torna();
+ else if(b.hasAttribute("data-vai"))mostra(b.getAttribute("data-vai"));
+ else if(b.hasAttribute("data-piano")){piano=b.getAttribute("data-piano");vista.innerHTML=inizio();
+  var nb=vista.querySelector('[data-piano="'+piano+'"]');if(nb){try{nb.focus({preventScroll:true})}catch(x){nb.focus()}}}
+});
+
+/* Con la tastiera, Invio o barra spaziatrice su un numero della pianta fanno come il tocco */
+vista.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var g=e.target.closest?e.target.closest("g[data-porta],g[data-zona]"):null;if(!g)return;
+ e.preventDefault();g.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+
+/* Orologio e aggiornamento degli stati aperto/chiuso */
+function orologio(){
+ var a=adesso();
+ document.getElementById("tt-ora").textContent=MRS.ora(a.m)+" · "+GG[a.g]+" "+a.giorno+" "+MESI[a.mese];
+}
+var ultimoMinuto=-1;
+setInterval(function(){
+ var m=adesso().m;if(m===ultimoMinuto)return;ultimoMinuto=m;orologio();
+ if(corrente==="inizio"&&!vista.contains(document.activeElement))vista.innerHTML=inizio();
+},5000);
+
+/* Totem: pagina più grande e ritorno all'inizio (piano del totem) dopo un periodo senza tocchi */
+if(TOTEM){
+ radice.classList.add("tt-totem");
+ var timer=null;
+ var riarma=function(){clearTimeout(timer);timer=setTimeout(function(){var p0=TOTEM_PIANO||PIANI[0];
+  if(corrente!=="inizio"||piano!==p0){piano=p0;mostra("inizio")}else{var r=radice.getBoundingClientRect();if(r.top<0)radice.scrollIntoView({block:"start"})}},ATTESA_MS)};
+ ["pointerdown","keydown","touchstart","wheel"].forEach(function(ev){document.addEventListener(ev,riarma,{passive:true})});
+ riarma();
+}
+
+orologio();mostra("inizio");
+
+/* Apertura diretta da un link (?ufficio=, ?zona=, ?ingresso=): la scheda si apre subito, «indietro» torna all'inizio */
+(function(){
+ if(TOTEM)return;
+ var q=location.search,m,v=null;
+ if((m=/[?&]ufficio=([a-z0-9]+)/.exec(q))&&trova(m[1]))v="u:"+m[1];
+ else if((m=/[?&]zona=([a-z0-9]+)/.exec(q))&&PALAZZO.zone[m[1]])v="z:"+m[1];
+ else if((m=/[?&]ingresso=([0-9A]+)/.exec(q))&&PALAZZO.porte[m[1]])v="p:"+m[1];
+ if(!v)return;
+ v=semplifica(v);storia=["inizio"];corrente=v;vista.innerHTML=disegna(v);
+})();
+})();
+</script>

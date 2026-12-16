@@ -1,0 +1,78 @@
+/* DigiKiosk Marsala — adattamento del kit MRS 2.3 al Totem touchscreen WordPress. */
+#mrs-pagina{
+  --mrs-blu:#650b0c;--mrs-blu-scuro:#4c080a;--mrs-blu-velatura:#f8eeee;
+  --mrs-info:#650b0c;--mrs-info-bg:#f8eeee;
+  --mrs-blu-bg:#f8eeee;--mrs-fondo:#f8eeee;
+  --mrs-testo:#23262f;--mrs-grigio:#536577;--mrs-linee:#d8dfe5;
+  --mrs-ambra:#995c00;--mrs-ambra-velatura:#fbf3e2;
+  --mrs-carattere:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  width:100%;max-width:1450px;margin:0 auto 32px;padding:12px 0 28px;
+  font-size:18px;line-height:1.55;isolation:isolate;
+}
+#mrs-pagina.tt-totem{zoom:1;max-width:1450px;user-select:none;-webkit-user-select:none}
+#mrs-pagina .tt-tile{min-height:92px;padding:16px 18px;border-radius:12px}
+#mrs-pagina .tt-tile-titolo{font-size:20px;line-height:1.3}
+#mrs-pagina .mrs-btn,#mrs-pagina .mrs-chip,#mrs-pagina button.mrs-riga-btn{min-height:54px}
+#mrs-pagina .tt-pianta{max-width:600px}
+#mrs-pagina .tt-pianta--piccola{max-width:490px}
+#mrs-pagina .tt-testa{padding:10px 0 16px;margin-bottom:16px}
+#mrs-pagina .mrs-cifra{font-size:30px}
+#mrs-pagina .mrs-card{border-radius:8px}
+#mrs-pagina .mrs-h2{font-size:clamp(23px,2.4vw,32px);line-height:1.3}
+#mrs-pagina .mrs-h3{font-size:clamp(20px,2vw,26px)}
+#mrs-pagina .mrs-mappa{background:#fbf8f6;border-radius:10px}
+#mrs-pagina .tt-fuori-totem{display:none}
+#mrs-pagina .mrs-fonti{font-size:13px;line-height:1.45}
+#mrs-pagina button,#mrs-pagina [role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (min-width:1100px){#mrs-pagina .tt-due{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media (max-width:760px){#mrs-pagina .tt-testa{align-items:flex-start}#mrs-pagina .tt-tile{min-height:80px}}
+@media (prefers-reduced-motion:reduce){#mrs-pagina *{animation:none!important;transition:none!important}}
+
+/* Isolamento dal tema DigiKiosk / Elementor */
+#mrs-pagina{display:block!important;width:100%!important;max-width:none!important;margin:0 auto!important;position:relative!important;color:#23262f!important;font-family:Arial,system-ui,sans-serif!important;line-height:1.5!important;font-size:18px!important;}
+#mrs-pagina .tt-pianta,#mrs-pagina svg.tt-pianta{display:block!important;width:100%!important;max-width:560px!important;height:auto!important;overflow:visible!important;margin:0 auto!important;background:transparent!important;}
+#mrs-pagina .tt-due{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:22px!important;align-items:start!important;}
+#mrs-pagina .tt-col-mappa,#mrs-pagina .tt-col-cosa{min-width:0!important;}
+#mrs-pagina .mrs-griglia{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;gap:12px!important;}
+#mrs-pagina .tt-tile{min-height:90px!important;white-space:normal!important;text-align:left!important;}
+#mrs-pagina .mrs-card,#mrs-pagina .mrs-box,#mrs-pagina .tt-tile{background-color:#fff!important;color:#23262f!important;}
+#mrs-pagina .mrs-btn,#mrs-pagina .mrs-chip{white-space:normal!important;}
+#mrs-pagina *{box-sizing:border-box;}
+#mrs-pagina .mrs-h2,#mrs-pagina .mrs-cifra,#mrs-pagina .tt-testa .mrs-cifra{color:#fff!important;}
+#mrs-pagina .tt-col-cosa>h2,#mrs-pagina .tt-col-mappa>h2{color:#fff!important;}
+#mrs-pagina .mrs-nota{color:#536577;}
+@media (max-width:900px){#mrs-pagina .tt-due{grid-template-columns:1fr!important;}}
+
+/* DigiKiosk: preserva lo spazio sotto l'intestazione fissa e sopra la barra inferiore. */
+#mrs-pagina{scroll-margin-top:118px!important;padding-bottom:185px!important;}
+#mrs-pagina [id]{scroll-margin-top:118px!important;}
+@media (max-width:760px){#mrs-pagina{scroll-margin-top:108px!important;padding-bottom:170px!important;}}
+
+/* Leggibilità sul fondo amaranto del totem (14/12/2026). I testi che stanno direttamente sul fondo, fuori da
+   schede e riquadri chiari, prima erano grigi (#536577) o amaranto su amaranto: titoli «Quando», «Cosa puoi fare
+   qui», «Telefono», elenchi, note, fonti, l'etichetta in alto e il pulsante «Torna all'inizio». Ora sono bianchi o
+   rosa chiaro, con contrasto di almeno 4,5:1 sull'amaranto. Dentro schede e riquadri i colori restano quelli di prima. */
+#mrs-pagina .tt-testa{border-bottom-color:rgba(255,255,255,.45)!important}
+#mrs-pagina .tt-testa .mrs-etichetta{color:#f6e4e4!important}
+#mrs-pagina #tt-vista .mrs-h3,#mrs-pagina #tt-vista .mrs-h4{color:#fff!important}
+#mrs-pagina #tt-vista>.mrs-p,#mrs-pagina #tt-vista>.mrs-lista,#mrs-pagina #tt-vista>.mrs-nota,
+#mrs-pagina .tt-s-resto>.mrs-p,#mrs-pagina .tt-s-resto>.mrs-lista,#mrs-pagina .tt-s-resto>.mrs-nota,
+#mrs-pagina .tt-col-cosa>.mrs-p,#mrs-pagina .tt-col-cosa>.mrs-nota,
+#mrs-pagina .tt-col-mappa>.mrs-p,#mrs-pagina .tt-col-mappa>.mrs-nota{color:#fff!important}
+#mrs-pagina #tt-vista>.mrs-p a,#mrs-pagina #tt-vista>.mrs-nota a,#mrs-pagina .tt-s-resto>.mrs-p a,#mrs-pagina .tt-s-resto>.mrs-nota a,
+#mrs-pagina .tt-col-cosa>.mrs-nota a,#mrs-pagina .tt-col-mappa>.mrs-nota a{color:#fff!important}
+#mrs-pagina>.mrs-fonti,#mrs-pagina>.mrs-p{color:#f6e4e4!important}
+#mrs-pagina>.mrs-fonti a,#mrs-pagina>.mrs-p a{color:#fff!important}
+#mrs-pagina #tt-vista>.mrs-azioni .mrs-btn--testo{color:#fff!important}
+/* il piano scelto ha lo stesso amaranto del fondo: un bordo bianco lo fa vedere */
+#mrs-pagina .mrs-chip[aria-pressed="true"]{box-shadow:0 0 0 2px #fff!important}
+
+/* Pagina autonoma dal tema del totem (14/12/2026, controllato sul sito DigiKiosk, pagina «mappa-uffici»).
+   - Fondo amaranto proprio, lo stesso del totem (#5b0909, sfondo del tema): i testi chiari restano leggibili anche se
+     la pagina finisce in una sezione o in un'anteprima con un altro fondo.
+   - Margini ai lati: prima titoli, orologio, schede e pianta toccavano i bordi dello schermo.
+   - Caratteri: il tema dà «Encode Sans» ai titoli e «Work Sans» a pulsanti ed elenchi, e una spaziatura tra le lettere
+     a tutto il testo; qui tutto usa il carattere della pagina, senza spaziatura in più. */
+#mrs-pagina{background-color:#5b0909!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important;letter-spacing:normal!important}
+@media (max-width:760px){#mrs-pagina{padding-left:14px!important;padding-right:14px!important}}
+#mrs-pagina :is(h1,h2,h3,h4,h5,h6,ul,ol,button,input,select,textarea){font-family:inherit!important}

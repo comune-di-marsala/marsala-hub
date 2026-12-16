@@ -1,0 +1,168 @@
+<div id="mrs-pagina" data-pagina="bandi">
+@KIT@
+<div class="mrs-avviso mrs-avviso--blu" data-dal="2026-12-15" data-fino="2026-12-31" hidden>
+  <p class="mrs-sovra">Nuovo avviso · 15 dicembre 2026</p>
+  <p class="mrs-evidenza">45 giovani NEET: domande entro il 31 dicembre</p>
+  <p>Formazione, laboratori e tirocini per tutto il 2027, per chi ha tra 18 e 35 anni, risiede a Marsala, ha il diploma e non studia, non lavora e non segue corsi.</p>
+  <div class="mrs-azioni"><a class="mrs-btn" href="https://liberidintrecciare.it/2026/11/03/secondo-bando-pubblico-per-la-selezione-di-n-45-beneficiari-giovani-neet/">Bando e domanda</a><a class="mrs-btn mrs-btn--secondario" href="https://www.comune.marsala.tp.it/it/news/bando-pubblico-per-45-giovani-neet">Leggi la notizia</a></div>
+</div>
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+  <li><a href="#ba-scadenze">Prossime scadenze</a></li>
+  <li><a href="#ba-aperti">Aperti adesso</a></li>
+  <li><a href="#ba-chiusi">Chiusi ed esiti</a></li>
+  <li><a href="#ba-dove">Dove trovare tutti gli atti</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="ba-scadenze">Prossime scadenze</h2>
+<div class="mrs-avviso mrs-avviso--verde" id="ba-prossime"><p>Le scadenze compaiono qui con JavaScript attivo. L'elenco completo degli avvisi è nella sezione «Avvisi» delle notizie del sito.</p></div>
+
+<h2 class="mrs-h2" id="ba-aperti">Aperti adesso</h2>
+<div class="mrs-box">
+  <p class="mrs-label" id="ba-chips-t">Per chi</p>
+  <div class="mrs-chips" id="ba-chips" role="group" aria-labelledby="ba-chips-t"></div>
+  <p class="mrs-stato" id="ba-stato" role="status" aria-live="polite"></p>
+</div>
+<div id="ba-gruppi"></div>
+
+<h2 class="mrs-h2" id="ba-chiusi">Chiusi ed esiti</h2>
+<p class="mrs-p">Gli avvisi scaduti restano qui per qualche settimana, con gli esiti quando il Comune li pubblica.</p>
+<ul class="mrs-elenco" id="ba-chiusi-elenco"></ul>
+
+<h2 class="mrs-h2" id="ba-dove">Dove trovare tutti gli atti</h2>
+<ul class="mrs-lista">
+  <li><a href="https://www.comune.marsala.tp.it/it/news?type=3">Avvisi</a> nelle notizie del sito: tutti gli avvisi pubblicati dal Comune, dal più recente.</li>
+  <li><a href="https://appalti-comunemarsala.maggiolicloud.it/PortaleAppalti/it/homepage.wp">Portale Appalti</a>: gare, indagini di mercato ed elenchi degli operatori economici. Per iscriversi agli elenchi c'è la pagina <a href="@LINK:albo-fornitori@">Albo fornitori</a>.</li>
+  <li><a href="https://sportellotelematico.comune.marsala.tp.it/bandi-concorso">Bandi di concorso</a> sullo Sportello telematico: concorsi e selezioni per lavorare al Comune.</li>
+  <li><a href="https://marsala.trasparenza-valutazione-merito.it/web/trasparenza/trasparenza">Amministrazione trasparente</a>: gli atti con il loro valore legale.</li>
+</ul>
+
+<p class="mrs-fonti">Fonti: avvisi pubblicati nella sezione Novità del sito del Comune di Marsala e sul Portale Appalti del Comune. In caso di differenze vale l'avviso pubblicato.</p>
+</div>
+
+<script>
+/* Pagina «Bandi, avvisi e concorsi aperti» · kit MRS @VERSIONE@. Per aggiornare la pagina cambia solo il blocco DATI DA AGGIORNARE:
+   un avviso nuovo è una riga in BANDI; quando scade passa da solo in «Chiusi ed esiti». */
+(function(){
+"use strict";
+
+/* ===================== DATI DA AGGIORNARE ===================== */
+/* BOZZA: true mostra in pagina i dati ancora da acquisire (riquadri ambra). Va messo a false prima di pubblicare. */
+var BOZZA = false;
+var SITO = "https://www.comune.marsala.tp.it/it/news/", S3 = "https://www.comune.marsala.tp.it/s3/3885/allegati/";
+var PORTALE = "https://appalti-comunemarsala.maggiolicloud.it/PortaleAppalti/it/";
+/* i quattro gruppi, nell'ordine in cui compaiono */
+var GRUPPI = [
+  ["cittadini", "Cittadini e famiglie"],
+  ["giovani", "Giovani, lavoro e concorsi"],
+  ["associazioni", "Associazioni e Terzo settore"],
+  ["imprese", "Imprese e professionisti"]
+];
+/* Un avviso per riga. g: gruppo · t: titolo · chi: a chi si rivolge · scad: ultimo giorno (AAAA-MM-GG; null se non è nella notizia)
+   acq: a chi chiedere la scadenza mancante · dom/domT: dove si fa domanda · avv/avvT: l'avviso o la notizia · uff: chi lo gestisce
+   pub: data di pubblicazione sul sito · chiuso: true se è chiuso senza una data di scadenza · esito: true per graduatorie ed elenchi di beneficiari · nota */
+var BANDI = [
+  {g:"giovani", t:"45 giovani NEET: formazione e tirocini per tutto il 2027", chi:"Residenti a Marsala tra 18 e 35 anni, con il diploma, che non studiano, non lavorano e non seguono corsi.", scad:"2026-12-31",
+   dom:"https://liberidintrecciare.it/2026/11/03/secondo-bando-pubblico-per-la-selezione-di-n-45-beneficiari-giovani-neet/", domT:"Bando e domanda", avv:SITO+"bando-pubblico-per-45-giovani-neet", avvT:"Leggi la notizia",
+   uff:"Consorzio «Umana Solidarietà» con il Comune, programma Metro Plus e Città Medie Sud", pub:"2026-12-15"},
+  {g:"imprese", t:"Licenze taxi e autorizzazioni NCC: rinnovo e vidimazione per il 2027", chi:"Titolari di licenze taxi e di autorizzazioni NCC rilasciate dal Comune di Marsala.", scad:"2027-01-31",
+   dom:"https://www.impresainungiorno.gov.it/", domT:"Presenta l'istanza su impresainungiorno.gov.it", avv:SITO+"rinnovo-e-vidimazione-licenze-taxi-e-ncc", avvT:"Leggi l'avviso",
+   uff:"Settore Servizi pubblici locali", pub:"2026-12-10"},
+  {g:"associazioni", t:"Trasporto delle persone con disabilità: manifestazioni d'interesse", chi:"Enti del Terzo settore, da invitare all'affidamento diretto del servizio di trasporto delle persone con disabilità. Requisiti nell'avviso.", scad:"2026-12-20", nota:"Entro le 23:59, sul Portale Appalti.",
+   dom:"https://appalti-comunemarsala.maggiolicloud.it/PortaleAppalti/it/procedure/codice/A00109", domT:"Manifestazione d'interesse sul Portale Appalti", avv:SITO+"indagine-preliminare-esplorativa-per-l-individuazione-di-operatori-economici-per-il-servizio-di-trasporto-dei-soggetti-diversamente-abili", avvT:"Leggi l'avviso",
+   uff:"Settore Servizi pubblici locali", pub:"2026-12-16"},
+  {g:"associazioni", t:"Programma ComeTE: ente del Terzo settore per la co-progettazione (Distretto socio-sanitario 52)", chi:"Enti del Terzo settore disponibili a co-progettare e attuare interventi socio-educativi per bambine, bambini e adolescenti a rischio di povertà educativa ed esclusione sociale, nel Distretto Marsala-Petrosino.", scad:null, acq:"Settore Servizi alla persona (la scadenza è nell'avviso PDF)",
+   avv:S3+"_avviso-programma_comete_signed_signed_signed.pdf", avvT:"Leggi l'avviso (PDF)", dom:SITO+"individuazione-di-un-ente-del-terzo-settore-per-progetto-inerente-al-programma-comete", domT:"Domanda e allegati",
+   uff:"Settore Servizi alla persona", pub:"2026-12-16"},
+  {g:"cittadini", t:"Bonus caregiver familiare: contributo una tantum (fondo 2022)", chi:"Chi nel 2022 ha assistito un familiare con disabilità grave o gravissima.", scad:null, acq:"Servizi sociali",
+   avv:S3+"f-avviso-bonus-caregiver-anno-2022.pdf", avvT:"Leggi l'avviso (PDF)", dom:SITO+"contributo-economico-una-tantum-per-il-sostegno-del-ruolo-di-cura-e-di-assistenza-dei-caregiver", domT:"Moduli di domanda",
+   uff:"Servizi sociali", pub:"2026-11-24"},
+  {g:"associazioni", t:"Volontariato in convenzione: ODV e APS per il presidio civico", chi:"Organizzazioni di volontariato e associazioni di promozione sociale iscritte al Registro unico del Terzo settore da almeno sei mesi.", scad:null, acq:"Comando della Polizia Municipale (le richieste di chiarimento scadevano il 5 dicembre: verificare se l'avviso è ancora aperto)",
+   avv:S3+"avviso_ets_marsala_revisionato.pdf", avvT:"Leggi l'avviso (PDF)", uff:"Comando della Polizia Municipale", pub:"2026-11-17"},
+  {g:"imprese", t:"Elenco dei professionisti per servizi di architettura e ingegneria: aggiornamento 2026", chi:"Professionisti tecnici, per gli incarichi dell'Ufficio Speciale PNRR, Agenda Urbana e FUA.", scad:null, acq:"Ufficio Speciale attuazione PNRR, Agenda Urbana e FUA",
+   avv:S3+"aggiornamento_long_list-2026.pdf", avvT:"Leggi l'avviso (PDF)", dom:S3+"domanda_partecipazione.docx", domT:"Modulo di domanda",
+   uff:"Ufficio Speciale attuazione PNRR, Agenda Urbana e FUA", pub:"2026-09-29"},
+  {g:"imprese", t:"Gara: conferimento dei rifiuti organici (umido) per il 2027", chi:"Operatori economici. Procedura aperta.", scad:null, acq:"Portale Appalti, scheda della procedura G01415",
+   dom:PORTALE+"ppgare_detail.wp?actionPath=/ExtStr2/do/FrontEnd/Bandi/openProcedura.action&currentFrame=7&codice=G01415", domT:"Scheda della gara sul Portale Appalti",
+   avv:SITO+"affidamento-del-servizio-di-conferimento-nell-ambito-del-territorio-della-regione-sicilia-di-rifiuti-organici-biodegradabili", avvT:"Leggi la notizia", pub:"2026-10-30"},
+  /* chiusi */
+  {g:"imprese", t:"Mezzi comunali 2027: indagini di mercato per ricambi, pneumatici, carrozzeria e manutenzione", scad:"2026-12-09", nota:"Tre avvisi scadevano il 7 dicembre, quello dei ricambi il 9 dicembre.",
+   avv:SITO+"indagine-preliminare-esplorativa-per-l-affidamento-diretto-per-fornitura-di-ricambi-meccanici-elettrici-di-carrozzeria-originali", avvT:"Leggi l'avviso", pub:"2026-12-02"},
+  {g:"cittadini", t:"Aggiornamento dell'albo degli scrutatori", scad:"2026-11-30", avv:SITO+"aggiornamento-albo-scrutatori", avvT:"Leggi l'avviso", pub:"2026-10-31"},
+  {g:"giovani", t:"Selezione di un dirigente tecnico a tempo determinato (Ufficio Speciale PNRR)", scad:"2026-11-21", avv:SITO+"selezione-dirigente-tecnico-al-comune", avvT:"Leggi la notizia", pub:"2026-11-07"},
+  {g:"giovani", t:"Concorso creativo «Il rispetto che cambia la vita»", scad:"2026-11-19", avv:SITO+"concorso-il-rispetto-che-cambia-la-vita", avvT:"Leggi la notizia", pub:"2026-11-12"},
+  {g:"giovani", t:"Concorso di idee per le scuole «Nonno e Nonna dell'anno 2026»", scad:"2026-11-11", avv:SITO+"concorso-di-idee-denominato-nonno-nonna-dellanno-2026", avvT:"Leggi l'avviso", pub:"2026-10-30"},
+  {g:"associazioni", t:"Co-progettazione del Pronto intervento sociale (Distretto socio-sanitario 52)", scad:"2026-10-31", avv:SITO+"avviso-pubblico-per-l-individuazione-di-un-ente-del-terzo-settore-6487534", avvT:"Leggi l'avviso", pub:"2026-10-09"},
+  {g:"imprese", t:"Marsala d'Autunno 2026: imprese espositrici", chiuso:true, nota:"L'iniziativa si è svolta l'11 e il 12 dicembre.", avv:SITO+"avviso-pubblico-per-la-presentazione-di-manifestazioni-di-interesse", avvT:"Leggi l'avviso", pub:"2026-11-23"},
+  /* esiti */
+  {g:"cittadini", t:"Carta «Dedicata a te» 2026: elenco dei beneficiari", esito:true, avv:SITO+"carta-dedicata-a-te-elenco-beneficiari", avvT:"Vedi l'elenco", pub:"2026-10-29"}
+];
+/* quanti chiusi ed esiti mostrare */
+var MAX_CHIUSI = 10;
+
+/* ===================== LOGICA (per aggiornare i dati non serve toccarla) ===================== */
+var E = MRS.esc;
+function $(id){ return document.getElementById(id); }
+var OGGI = MRS.oggi();
+function giorni(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
+function aperto(x){ return !x.esito && !x.chiuso && (!x.scad || x.scad >= OGGI); }
+function nomeGruppo(g){ for (var i = 0; i < GRUPPI.length; i++) if (GRUPPI[i][0] === g) return GRUPPI[i][1]; return g; }
+function quando(x){
+  if (!x.scad) return '<span class="mrs-tag">Scadenza nell\'avviso</span>';
+  var n = giorni(OGGI, x.scad), cl = n <= 7 ? 'mrs-tag mrs-tag--ambra' : 'mrs-tag mrs-tag--verde';
+  var resto = n === 0 ? 'scade oggi' : n === 1 ? 'scade domani' : 'tra ' + n + ' giorni';
+  return '<span class="' + cl + '">Entro il ' + E(MRS.data(x.scad)) + ' · ' + resto + '</span>';
+}
+function scheda(x){
+  var az = [];
+  if (x.dom) az.push('<a class="mrs-btn" href="' + E(x.dom) + '">' + E(x.domT || 'Fai domanda') + '</a>');
+  if (x.avv) az.push('<a class="mrs-btn mrs-btn--secondario" href="' + E(x.avv) + '">' + E(x.avvT || "Leggi l'avviso") + '</a>');
+  return '<div class="mrs-card mrs-card--blu"><h4 class="mrs-h4">' + E(x.t) + '</h4>' +
+    '<div class="mrs-tags">' + quando(x) + '</div>' +
+    (BOZZA && !x.scad && x.acq ? '<div class="mrs-avviso" data-bozza hidden><p><strong>Scadenza da acquisire:</strong> ' + E(x.acq) + '</p></div>' : '') +
+    (x.chi ? '<p class="mrs-p"><strong>Per chi:</strong> ' + E(x.chi) + '</p>' : '') +
+    (x.uff ? '<p class="mrs-nota">A cura di: ' + E(x.uff) + (x.pub ? ' · pubblicato il ' + E(MRS.data(x.pub)) : '') + '</p>' : '') +
+    (x.nota ? '<p class="mrs-nota">' + E(x.nota) + '</p>' : '') +
+    (az.length ? '<div class="mrs-azioni">' + az.join('') + '</div>' : '') + '</div>';
+}
+var aperti = BANDI.filter(aperto);
+
+/* prossime scadenze */
+var conData = aperti.filter(function(x){ return x.scad; }).sort(function(a, b){ return a.scad < b.scad ? -1 : 1; });
+var senza = aperti.length - conData.length;
+$("ba-prossime").innerHTML = conData.length ?
+  '<p class="mrs-avviso-titolo">Le prossime scadenze</p><ul class="mrs-lista">' + conData.slice(0, 4).map(function(x){
+    return '<li><strong>' + E(MRS.data(x.scad)) + '</strong>: <a href="#ba-' + BANDI.indexOf(x) + '">' + E(x.t) + '</a></li>'; }).join('') + '</ul>' +
+    (senza ? '<p class="mrs-nota">Per ' + (senza === 1 ? "un altro avviso" : "altri " + senza + " avvisi") + ' la scadenza è indicata nell\'avviso.</p>' : '')
+  : '<p>In questo momento non ci sono avvisi con una scadenza vicina.</p>';
+
+/* aperti per gruppo, con le chip «Per chi» */
+var scelto = "tutti";
+function disegna(){
+  var html = '', tot = 0;
+  GRUPPI.forEach(function(gr){
+    if (scelto !== "tutti" && scelto !== gr[0]) return;
+    var voci = aperti.filter(function(x){ return x.g === gr[0]; }).sort(function(a, b){ return (a.scad || "9999") < (b.scad || "9999") ? -1 : 1; });
+    tot += voci.length;
+    html += '<h3 class="mrs-h3">' + E(gr[1]) + '</h3>' + (voci.length ?
+      '<div class="mrs-griglia mrs-griglia--due">' + voci.map(function(x){ return '<div id="ba-' + BANDI.indexOf(x) + '">' + scheda(x) + '</div>'; }).join('') + '</div>' :
+      '<p class="mrs-nota">Nessun avviso aperto in questo momento.</p>');
+  });
+  $("ba-gruppi").innerHTML = html;
+  $("ba-stato").textContent = tot === 1 ? "1 avviso aperto." : tot + " avvisi aperti.";
+}
+MRS.chips($("ba-chips"), [{v:"tutti", t:"Tutti"}].concat(GRUPPI.map(function(gr){
+  return {v:gr[0], t:gr[1], n:aperti.filter(function(x){ return x.g === gr[0]; }).length}; })), scelto, function(v){ scelto = v; disegna(); });
+disegna();
+
+/* chiusi ed esiti: i più recenti prima */
+var chiusi = BANDI.filter(function(x){ return !aperto(x); }).sort(function(a, b){ return (b.scad || b.pub || "") < (a.scad || a.pub || "") ? -1 : 1; }).slice(0, MAX_CHIUSI);
+$("ba-chiusi-elenco").innerHTML = chiusi.length ? chiusi.map(function(x){
+  var chiave = x.esito ? 'Esito' : x.scad ? 'Chiuso il ' + MRS.data(x.scad) : 'Chiuso';
+  return '<li class="mrs-riga"><span class="mrs-riga-chiave">' + E(chiave) + '<small>' + E(nomeGruppo(x.g)) + '</small></span><div class="mrs-riga-corpo">' +
+    (x.avv ? '<a href="' + E(x.avv) + '">' + E(x.t) + '</a>' : E(x.t)) + (x.nota ? '<p class="mrs-nota">' + E(x.nota) + '</p>' : '') + '</div></li>';
+}).join('') : '<li class="mrs-riga"><div class="mrs-riga-corpo">Nessun avviso chiuso di recente.</div></li>';
+})();
+</script>

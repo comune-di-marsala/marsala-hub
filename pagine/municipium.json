@@ -1,0 +1,104 @@
+{
+ "trasporto-pubblico.html": {
+  "titolo": "Servizio comunale di trasporto pubblico locale",
+  "indirizzo": "trasporto-pubblico",
+  "descrizione": "Linee, fermate e orari degli autobus urbani, con la posizione dei bus in tempo reale, le coincidenze con treni, pullman e aliscafi, i biglietti e gli abbonamenti.",
+  "argomento": "Trasporto pubblico",
+  "alternativa": "Mobilità sostenibile"
+ },
+ "rifiuti.html": {
+  "titolo": "Calendario Raccolta Rifiuti",
+  "indirizzo": "rifiuti",
+  "descrizione": "Scrivi la tua via o contrada: scopri la tua zona, cosa esporre stasera e i giorni di raccolta. Trovi anche ingombranti e centri di raccolta.",
+  "argomento": "Gestione rifiuti",
+  "alternativa": "Igiene pubblica"
+ },
+ "spazzamento.html": {
+  "titolo": "Divieti di sosta per pulizia notturna delle strade",
+  "indirizzo": "spazzamento",
+  "descrizione": "Scrivi la tua via: scopri in quali notti non puoi lasciare l'auto per lo spazzamento, e in che orario. Oppure guarda l'elenco delle vie di ogni notte.",
+  "argomento": "Igiene pubblica",
+  "alternativa": "Parcheggi"
+ },
+ "dove-si-fa.html": {
+  "titolo": "Dove si fa? Uffici, sportelli e spazi del Comune",
+  "indirizzo": "dove-si-fa",
+  "descrizione": "Cerca una pratica: vedi se si fa da casa, con SPID o CIE, oppure a quale sportello andare, con orari e autobus. Trovi anche lo sportello più vicino alla tua contrada.",
+  "argomento": "Accesso all'informazione",
+  "alternativa": "Residenza"
+ },
+ "uffici-municipio.html": {
+  "titolo": "Dove sono gli uffici del Municipio",
+  "indirizzo": "uffici-municipio",
+  "descrizione": "Tocca quello che devi fare: ti diciamo a quale ingresso del Municipio andare, a che piano, quando l'ufficio è aperto e come telefonare.",
+  "argomento": "Accesso all'informazione",
+  "alternativa": "Comunicazione istituzionale"
+ },
+ "partecipazione.html": {
+  "titolo": "Partecipazione: incontri e spazi di confronto",
+  "indirizzo": "partecipazione",
+  "descrizione": "Dove e quando si tengono gli incontri pubblici del Comune, quali spazi di partecipazione sono aperti e come dire la tua sul portale di democrazia partecipata.",
+  "argomento": "Trasparenza amministrativa",
+  "alternativa": "Comunicazione istituzionale"
+ },
+ "marsala-hub.html": {
+  "titolo": "Marsala Hub: i servizi della città in un solo posto",
+  "indirizzo": "",
+  "descrizione": "Autobus, rifiuti, sosta, sportelli, incontri pubblici: scegli il servizio che ti serve. Ogni servizio funziona anche dal telefono e non chiede di registrarsi.",
+  "argomento": "Accesso all'informazione",
+  "alternativa": "Comunicazione istituzionale"
+ },
+ "kit-guida-di-stile.html": {
+  "titolo": "Kit pagine",
+  "indirizzo": "",
+  "descrizione": "Il kit delle pagine di servizio della Città di Marsala su Municipium: stile, funzioni, scheletro e componenti pronti, con le regole del design system della Città.",
+  "argomento": "Comunicazione istituzionale"
+ },
+ "bandi.html": {
+  "titolo": "Bandi, avvisi e concorsi aperti",
+  "indirizzo": "bandi",
+  "descrizione": "Gli avvisi del Comune aperti adesso, divisi per chi può partecipare: cittadini e famiglie, giovani e lavoro, associazioni, imprese. Con le scadenze e il link per fare domanda.",
+  "argomento": "Accesso all'informazione",
+  "alternativa": "Concorsi"
+ },
+ "albo-fornitori.html": {
+  "titolo": "Albo fornitori",
+  "indirizzo": "albo-fornitori",
+  "descrizione": "Come iscriversi agli elenchi degli operatori economici del Comune sul Portale Appalti: lavori pubblici, servizi tecnici, forniture.",
+  "argomento": "Imprese",
+  "alternativa": "Trasparenza amministrativa"
+ },
+ "disinfestazione.html": {
+  "titolo": "Disinfestazione e derattizzazione",
+  "indirizzo": "disinfestazione",
+  "descrizione": "Il calendario degli interventi nelle strade e nelle aree pubbliche, cosa fare quando passano e a chi segnalare topi o insetti.",
+  "argomento": "Igiene pubblica"
+ },
+ "ncc.html": {
+  "titolo": "Taxi e noleggio con conducente (NCC)",
+  "indirizzo": "ncc",
+  "descrizione": "Rinnovo e vidimazione annuale delle licenze taxi e delle autorizzazioni NCC, nuove licenze e ufficio di riferimento.",
+  "argomento": "Trasporto pubblico",
+  "alternativa": "Imprese"
+ },
+ "imu.html": {
+  "titolo": "IMU",
+  "indirizzo": "imu",
+  "descrizione": "Quando si paga l'IMU, quali aliquote valgono a Marsala, come compilare il modello F24 e dove fare calcoli, rimborsi e pratiche.",
+  "argomento": "Imposte"
+ },
+ "tari.html": {
+  "titolo": "TARI",
+  "indirizzo": "tari",
+  "descrizione": "Come si paga la tassa sui rifiuti, cosa fare se l'avviso non arriva, il portale con estratto conto e pagamenti e gli sportelli in Municipio.",
+  "argomento": "Tassa sui servizi",
+  "alternativa": "Imposte"
+ },
+ "carta-identita.html": {
+  "titolo": "Carta d'identità",
+  "indirizzo": "carta-identita",
+  "descrizione": "Come prenotare la carta d'identità elettronica, cosa portare allo sportello, quanto costa e dove si fa, in Municipio o nelle delegazioni.",
+  "argomento": "Residenza",
+  "alternativa": "Accesso all'informazione"
+ }
+}

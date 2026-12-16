@@ -1,0 +1,453 @@
+<div id="mrs-pagina" data-pagina="rifiuti">
+@KIT@
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+<li><a href="#rd-cerca">Trova il tuo calendario</a></li>
+<li><a href="#rd-calendari">Tutti i calendari</a></li>
+<li><a href="#rd-ingombranti">Ingombranti, centri di raccolta e regole</a></li>
+<li><a href="#rd-pannolini">Pannolini e pannoloni</a></li>
+<li><a href="#rd-segnala">Segnala i rifiuti abbandonati</a></li>
+<li><a href="#rd-cruscotto">Più dettagli su Cruscotto Italia</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="rd-cerca">Trova il tuo calendario</h2>
+<div class="mrs-box">
+<p class="mrs-label">Il calendario è per</p>
+<div class="mrs-chips" role="group" aria-label="Il calendario è per">
+<button type="button" class="mrs-chip rd-tipo" data-cat="casa" aria-pressed="true">Casa</button>
+<button type="button" class="mrs-chip rd-tipo" data-cat="attivita" aria-pressed="false">Attività</button>
+</div>
+<label for="rd-q" class="mrs-label">La tua via o contrada <small>per esempio: Garibaldi, Strasatti</small></label>
+<input type="search" id="rd-q" class="mrs-input" autocomplete="off" spellcheck="false" aria-controls="rd-risultati">
+<ul class="mrs-elenco" id="rd-risultati" hidden></ul>
+<button type="button" class="mrs-btn mrs-btn--secondario" id="rd-posizione" style="margin:12px 0 0">Usa la mia posizione</button>
+<p id="rd-stato" class="mrs-stato" role="status" aria-live="polite"></p>
+<div id="rd-aiuto"></div>
+<div id="rd-esito"></div>
+</div>
+
+<h2 class="mrs-h2" id="rd-calendari">Tutti i calendari</h2>
+<p class="mrs-p">Apri la scheda della tua zona per vedere tutti i giorni di raccolta.</p>
+<p class="mrs-etichetta">Case</p>
+<div id="rd-case" style="margin:0 0 16px"></div>
+<p class="mrs-etichetta">Attività</p>
+<div id="rd-attivita"></div>
+
+<h2 class="mrs-h2" id="rd-ingombranti">Ingombranti, centri di raccolta e regole</h2>
+<p class="mrs-p">Formula Ambiente ritira gli ingombranti a casa tua. Prenota il ritiro per telefono:</p>
+<ul class="mrs-lista">
+<li>da cellulare: <a href="tel:+3909231964434">+39 0923 1964434</a></li>
+<li>da telefono fisso: <a href="tel:800601167">800 601167</a></li>
+</ul>
+<p class="mrs-p">Puoi richiedere il ritiro anche con l'<a href="https://junker.app/scarica-junker/">app Junker</a>: lì trovi anche il calendario della tua zona, dove buttare ogni rifiuto e i punti di raccolta più vicini.</p>
+<h3 class="mrs-h3">Centri di raccolta</h3>
+<p class="mrs-p">Porta i rifiuti già divisi. Ai centri comunali puoi portare anche ingombranti, elettrodomestici, pneumatici, farmaci e batterie. All'isola ecologica dell'ex Salato puoi portare anche piccoli ingombranti e piccoli elettrodomestici, il martedì, mercoledì e sabato dalle 12:00 alle 17:00. Il numero di ogni scheda è lo stesso che vedi sulla mappa.</p>
+<div id="rd-centri" class="mrs-griglia"></div>
+<div class="mrs-mappa" id="rd-mappa-box">
+<p class="mrs-label">I centri di raccolta sulla mappa</p>
+<p class="mrs-nota">Tocca un numero per vedere indirizzo e orari, oppure accendi «La mia posizione» per trovare il centro più vicino. Sulla mappa c'è anche Formula Ambiente, dove si ritirano i mastelli.</p>
+<div id="rd-mappa" class="mrs-mappa-canvas" role="region" aria-label="Mappa dei centri di raccolta" tabindex="0"></div>
+</div>
+<div class="mrs-avviso"><p><strong>Mastelli:</strong> si ritirano da Formula Ambiente, in via del Pianto Romano, il mercoledì 14:00–19:00 e il sabato 8:00–13:00.</p></div>
+<p class="mrs-label">Regole per tutti</p>
+<ul class="mrs-lista">
+<li>Esponi i mastelli solo negli orari della tua zona.</li>
+<li>Non abbandonare i rifiuti per strada o nelle campagne: è un reato.</li>
+<li>Per le case, vetro e metalli si raccolgono una settimana sì e una no.</li>
+<li>Nelle zone Centro e Centro storico ritira i mastelli dopo lo svuotamento.</li>
+<li>Nei giorni festivi la raccolta può cambiare: segui gli avvisi del Comune e di Formula Ambiente.</li>
+</ul>
+
+<h2 class="mrs-h2" id="rd-pannolini">Pannolini e pannoloni</h2>
+<p class="mrs-p">Se in casa usi pannolini o pannoloni, puoi chiedere un giorno di raccolta in più ogni settimana, solo per questi rifiuti. Il giorno dipende dalla tua zona; gli orari di esposizione sono gli stessi delle altre raccolte:</p>
+<ul id="rd-pann" class="mrs-lista"></ul>
+<p class="mrs-p">Per attivarlo presenta l'istanza all'URP o all'Anagrafe, nella sede centrale o in quelle di Strasatti, San Leonardo e Paolini, negli orari di apertura degli sportelli.</p>
+
+<h2 class="mrs-h2" id="rd-segnala">Segnala i rifiuti abbandonati</h2>
+<p class="mrs-p">Hai visto una microdiscarica o dei rifiuti abbandonati? Segnalali al Comune.</p>
+<p class="mrs-label">Dal sito del Comune</p>
+<p class="mrs-azioni"><a class="mrs-btn" href="https://www.comune.marsala.tp.it/it/new-issue">Invia una segnalazione</a></p>
+<p class="mrs-label">Dal telefono, con l'app Municipium</p>
+<ol class="mrs-lista">
+<li><a href="https://www.municipiumapp.it/cittadino/#downloadApp">Scarica l'app Municipium</a> e scegli il Comune di Marsala.</li>
+<li>Apri Segnalazioni.</li>
+<li>Aggiungi una foto e la posizione, poi invia.</li>
+</ol>
+
+<h2 class="mrs-h2" id="rd-cruscotto">Più dettagli su Cruscotto Italia</h2>
+<p class="mrs-p">Quanta raccolta differenziata fa Marsala e quanti rifiuti produce ogni abitante: sono dati dell'ISPRA e li trovi nella sezione <a href="https://cruscotto-italia.dati.gov.it/comune.html?istat=081011#territorio" target="_blank" rel="noopener">Territorio</a> della scheda di Marsala su Cruscotto Italia, il sito dell'Agenzia per l'Italia Digitale (AgID) che raccoglie i dati pubblici dello Stato su ogni comune. Nella pagina <a href="@LINK:indicatori@">Indicatori di Marsala</a> la raccolta differenziata è confrontata con la Sicilia e con l'Italia.</p>
+<div class="mrs-azioni"><a class="mrs-btn mrs-btn--secondario" href="https://cruscotto-italia.dati.gov.it/comune.html?istat=081011#territorio" target="_blank" rel="noopener">I rifiuti di Marsala su Cruscotto Italia</a><a class="mrs-btn mrs-btn--secondario" href="@LINK:indicatori@">Indicatori di Marsala</a></div>
+
+<p class="mrs-fonti">Fonti: Formula Ambiente e Comune di Marsala, calendari in vigore dal 26 ottobre 2026. Per dubbi sulla tua zona chiama Formula Ambiente: <a href="tel:+3909231964434">+39 0923 1964434</a> da cellulare, <a href="tel:800601167">800 601167</a> da fisso.</p>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   DATI DA AGGIORNARE
+   Modifica solo questa parte. La logica della pagina è più in basso.
+   ===================================================================== */
+
+/* Fasce di esposizione. sera:true = dalla sera prima. */
+var SERA_6={sera:true,dalle:"21.00",alle:"6.00"};
+var ORE_6_8={dalle:"6.00",alle:"8.00"},ORE_7_9={dalle:"7.00",alle:"9.00"},ORE_11_13={dalle:"11.00",alle:"13.00"},ORE_19_21={dalle:"19.00",alle:"21.00"},ORE_20_22={dalle:"20.00",alle:"22.00"};
+var RITIRA="Ritira i mastelli dopo lo svuotamento.";
+
+/* ZONE DELLE CASE. giorni: sei elenchi da lunedì a sabato; vetro: un giorno di raccolta del vetro, da cui si contano le settimane alterne.
+   I calendari sono partiti il 26 ottobre 2026 (non il 12 ottobre, come previsto): le date del vetro sono le prime raccolte dopo la partenza,
+   due settimane dopo quelle del piano iniziale, quindi le settimane alterne restano le stesse. */
+var CASE={
+nord1:{nome:"Nord 1",esposizione:SERA_6,vetro:"2026-11-05",
+giorni:[["secco"],["organico","plastica"],["carta"],["vetro"],[],["organico"]]},
+nord2:{nome:"Nord 2",esposizione:SERA_6,vetro:"2026-10-29",
+giorni:[["organico","plastica"],[],["carta"],["organico","vetro"],["secco"],[]]},
+centro:{nome:"Centro",esposizione:ORE_19_21,vetro:"2026-11-02",nota:RITIRA,
+giorni:[["vetro"],["organico"],["secco"],["plastica"],["carta"],["organico"]]},
+centrostorico:{nome:"Centro storico",esposizione:ORE_6_8,vetro:"2026-10-26",nota:RITIRA,
+giorni:[["vetro"],["organico","plastica"],["carta","secco"],[],[],["organico"]]},
+sud1:{nome:"Sud 1",esposizione:SERA_6,vetro:"2026-11-05",
+giorni:[[],["organico"],["secco"],["vetro"],["carta"],["organico","plastica"]]},
+sud2:{nome:"Sud 2",esposizione:SERA_6,vetro:"2026-10-29",
+giorni:[["organico"],[],[],["secco","vetro"],["organico","plastica"],["carta"]]}
+};
+/* ZONE DELLE ATTIVITÀ. fasce: m mattina, p pomeriggio, n notte. giorni: per ogni giorno, le coppie [fascia, rifiuti] (terzo elemento: un orario diverso). */
+var ATTIVITA={
+centro1:{nome:"Centro 1",fasce:{p:ORE_11_13,n:ORE_20_22},giorni:[
+[["p",["cartone","vetro"]],["n",["organico","plastica"]]],
+[["p",["cartone"]],["n",["organico"]]],
+[["p",["cartone"]],["n",["organico","secco"]]],
+[["p",["cartone"]],["n",["organico","plastica"]]],
+[["p",["cartone"]],["n",["organico","carta"]]],
+[["p",["cartone","vetro"]],["n",["organico","secco"]]]]},
+centro2:{nome:"Centro 2",fasce:{p:ORE_11_13,n:ORE_20_22},giorni:[
+[["p",["cartone"]],["n",["organico","plastica"]]],
+[["p",["cartone"]],["n",["organico"]]],
+[["p",["cartone","vetro"]],["n",["organico","secco"]]],
+[["p",["cartone"]],["n",["organico","plastica"]]],
+[["p",["cartone"]],["n",["organico","carta"]]],
+[["p",["cartone","vetro"]],["n",["organico","secco"]]]]},
+centrostorico:{nome:"Centro storico",fasce:{m:ORE_7_9,p:ORE_11_13,n:ORE_20_22},giorni:[
+[["p",["cartone","vetro"]],["n",["organico"]]],
+[["m",["organico","plastica"]],["p",["cartone"]]],
+[["m",["carta","secco"]],["p",["cartone","vetro"]],["n",["organico"]]],
+[["m",["organico"]],["p",["cartone"]]],
+[["p",["cartone"]],["n",["organico"]]],
+[["m",["plastica","secco","organico"]],["p",["cartone","vetro"]]]]},
+sud:{nome:"Sud",fasce:{m:SERA_6,p:ORE_11_13},giorni:[
+[["m",["organico"]],["p",["cartone"]]],
+[["m",["organico","cartone","secco","plastica"]],["p",["vetro"]]],
+[["m",["organico","carta"]]],
+[["m",["organico","vetro","plastica"]],["p",["cartone"]]],
+[["m",["organico","secco","cartone"]]],
+[["m",["organico","plastica","cartone"]]]]},
+nord:{nome:"Nord",fasce:{m:SERA_6,p:ORE_11_13},giorni:[
+[["m",["organico","secco","cartone","plastica"]]],
+[["m",["organico","vetro","cartone"]]],
+[["m",["organico","plastica","carta"]]],
+[["m",["organico","secco","cartone"]],["p",["vetro"]]],
+[["m",["organico","plastica","cartone"]]],
+[["m",["organico","cartone"],ORE_11_13]]]}
+};
+/* VIE per zona delle case. Prefissi: * Via, + Contrada, ^ Vicolo, ~ Piazza, = Viale; senza prefisso il nome è completo. */
+var VIE={
+centro:"Corso Antonio Gramsci|Corso Calatafimi|Isolato degli Orti|Isolato Egadi|Isolato Pozzallo|Largo Salvatore Zerilli|Largo Tonino Sansone|*Boeo|Molo Cristoforo Colombo|~Caprera|~Castello|~del Popolo|~della Vittoria|~Francesco Pizzo|~Guglielmo Marconi|~Piemonte e Lombardo|~San Francesco|~Sant'Agostino|=Ugo Foscolo|Piazzetta Sant'Oliva|*4 Aprile|*Adelaide Forti Bonanno|*Alcamo|*Alcide De Gasperi|*Andrea Spanò|*Antonino Catalfo|*Antonio Messina e Carmelo Orlando|*Archimede|*Aspromonte|*Augusto Elia|*Barbaro|*Bernardino Grignani|*Bezzecca|*Bonifacio Maiorana|*Bottai|*Buscemi|*Caduti di Superga|*Cairoli|*Camillo Finocchiaro Aprile|*Campobello|*Carlo Cattaneo|*Castelfidardo|*Castelvetrano|*Camillo Cavour|*Cicerone|*Circonvallazione dello Stadio|*Colocasio|*Colonnello Maltese|*Corsica|*Dagotti|*Dante Alighieri|*degli Argonauti|*degli Atleti|*dei Calciatori|*dei Campioni|*dei Ludi|*dei Mille|*dei Normanni|*dei Traguardi|*del Fante|*della Gioventù|*delle Cave|*delle Ninfe|*delle Sirene|*dello Sbarco|*dello Sport|*Edmondo De Amicis|*Edoardo Alagna|*Erice|*Ernesto Pomilia|*Falconara|*Favignana|*Ferruccio Angileri|*Filippo Noto|*Filippo Turati|*Fortuna|*Francesco Crispi|*Francesco Gambini|*Francesco Struppa|*Gagini|*Gaspare Culicchia|*Giacinto Bruzzese|*Giattino|*Gibellina|*Giordano Bruno|*Giovanni Amendola|*Giovanni Berta|*Giovanni Ferro|*Girolamo Italia|*Giulio Anca Omodei|*Giuseppe Mazzini|*Giuseppe Verdi|*Grotta del Toro|*Francesco Domenico Guerrazzi|*La Rosa|*Lazzara|*Libertà|*Libia|*Lilibeo|*Magenta|*Marettimo|*Mario Gandolfo|*Mario Nuccio|*Massimo D'Azeglio|*Mentana|*Mergellina|*Messina|*Molini|*Mozia|*Nicolò Fabrizi|*Nino Bixio|*Ogliarello|*Orazio|*Paceco|*Palestro|*Pantelleria|*Pascasino|*Professore Ernesto Del Giudice|*Punica|*Quarto|*Quintino Sella|*Roma|*Rosolino Pilo|*Salvatore Angileri|*Stefano Pellegrino|*Sallustio|*San Domenico Savio|*San Giovanni Bosco|*Sanità|*Santa Lucia|*Santa Rita|*Santo Vito|*Sardegna|*Scipione l'Africano|*Sebastiano Lipari|*Segesta|*Selinunte|*Sibilla|*Simone Marino|*Siracusa|*Sirtori|*Solferino|*Stazzonello|*Stefano Bilardello|*Stretta|*Tagliavia|*Tito Livio|*Titone|*Tommaso Pipitone|*Truglio|*Ugdulena|*Vespri|*Vincenzo Bellini|*Volturno|*Zaccheria|=Amerigo Fazio|=Cesare Battisti|=Isonzo|=Monsignor Andrea Linares|=Nazario Sauro|=Olimpia|=Piave|=Vittorio Veneto|=Whitaker|^degli Sportivi|^dei Maratoneti|^della Croce|^delle Ondine|^delle Saline|^Dogali|^Granitola|^Lepanto|^Levanzo|^Nizza|^San Francesco di Paola|^Sossio|^Stagnone|^Stovigliai|^Tommaso Campanella|~Giacomo Matteotti|~Goffredo Mameli|*Calogero Isgro (dal 65 al 111 e dal 54 al 110)|^Santa Ninfa|*19 Luglio|*Antonino Barraco|*Armando Diaz (tra via Bottino e via Boeo)|*Armando Diaz (tra via Colocasio e via Frisella)|*Biagio Di Pietra|*Franca e Vito Pellegrino|*Teatro|*Trusso|^Angelo Custode|^Carlo Bertolino|^Galluzzo|^Macina|^Pazienza|*San Michele|*Trapani (dispari, dal 1 al 131)|*Trapani (pari, dal 2 al 196)|*Itria|*Francesco Angileri|*Senatore Arturo Armato|^Ludovico Petrulla|^Partanna|^Cavazza|Cortile Buscaino|^dell'Acqua|^Celso|~Paolo Borsellino|^Gibilrossa|*Capitano Vito Falco|Largo Pace|*Madonna della Grotta|^Cantonari|^Xitta|*Castello|^Gaspare Canino|^Paladino|^Tintori|*Giovanni Piazza|^Infermeria|*Cecè Azzaretti|^Picchio|^Pulizzi|^Santa Venera|*Caprai|^Antonino Maggio|^delle Amazzoni|^Baldassare Li Vigni|^Lampedusa|^Scilla|*Woodhouse|^Pitarro|^Santa Chiara|^Evangelista Pace|Isolato Madonna della Grotta|^Vecchio Gassometro|*Alagna|*Antonio Ferraro|*Bruzzesi|*Maestro Giuseppe Caimi|^Veglia|*Medusa|^Officina|^Stazione",
+centrostorico:"~Vittorio Emanuele Orlando|*Angelo Genna|*Armando Diaz (tra via Frisella e via Bottino)|^Bonanno|Largo Andrea Figlioli|~del Carmine|~della Repubblica|~Addolorata|~Francesco Sutera|~Pino e Manlio Chirco|~San Matteo|~XI Maggio|*11 Maggio|*Abele Damiani|*Andrea D'Anna|*Antonino Frazzitta|*Antonino Sarzana|*Ballerino|*Bottino|*Caturca|*della Gancia|*Eliodoro Lombardi|*Fici|*Frisella|*Generale Giuseppe Leonardi|*Giacomo Curatolo Taddei|*Giovanni Bovio|*Giuseppe Garibaldi|*Giuseppe Garraffa|*Grazia Vecchia|*Ludovico Anselmi Correale|*Malta|*Mario Rapisardi|*Rubino|*Salinisti|*San Lorenzo|*Sanclimenti|*Santa Caterina|*Sant'Antonino|*Santo Rocco|*Scalilla|*Sebastiano Cammareri Scurti|*Vaccari|*Vincenzo Pipitone|*Vivona|*Zizzo|^Castellammare|^De Marco|^Figuccia|^Piancina|^Suoro Palma|Cortile Schiaffino|^San Giovannello|^Neve|^Bua|Largo della Dittatura Garibaldina|^Capri|^Ustica|^Rodi|~Monsignor Pasquale Lombardo|^Sollima|^Caltagirone|^Muffa|*Calogero Isgro (dal 1 al 63 e dal 2 al 52)",
+nord1:"+Baronazzo Amafi|+Birgi Nivaloro|+Birgi Novi|+Birgi Vecchi|+Bosco|+Bufalata|+Casazze|+Catenazzi|+Ciappola|+Conca|+Cutusio|+Dara|+Ettore Infersa|+Fontana di Leo|+Giunchi|+Granatello|+Madonna Cava Bufalata|+Mandriglie|+Paolini|+Pecorume|+Perino|+Pispisia|+Porcospino|+Ranna|+San Leonardo|+San Michele Rifugio|+San Teodoro|+Spagnola|+Tabaccaro|Piazzetta San Leonardo|SP21|Strada Marsala in Località Rilievo|*Cluverio|*del Glicine|*Dionisio|*San Teodoro|*Torre Lupa|*Valeria|^delle Opunzie|+Isola di Mothia|+Florio|+Rassallemi|Località Isola Altavilla",
+nord2:"+Addolorata|+Dammusello|+Amabilina|+Cardilla|+Ciavolo|+Ciavolotto|+Colombaio Lasagna|+Digerbato|+Fontanelle|+Giardinello|+Gurgo|+Madonna Alto Oliva|+Matarocco|+Rakalia|+San Giuseppe Tafalia|+Santa Venera|+Santi Filippo e Giacomo|+Sinubio|+Sturiano|+Torrelunga Puleo|Rione Sappusi|*Antonino Bertolino|*Aurelio Saffi|*del Pianto Romano|*Enotria|*Giacomo Dell'Orto|*Giacomo Giustolisi|*Giovanni Falcone|*Giuseppina Vaiana|*Guglielmo Oberdan|*Leonardo De Vita|*Napoleone Colajanni|*Nino Fici Li Bassi|*Omero|*Pola|*Porfirio|*Probo|*Trento|*Trieste|*Vincenzo Grassellino|*Vincenzo Giacalone|*Virgilio|*Vita|*Vito Rubino|*Zara|^Aiace|^Bonagia|^Calipso|^Camporeale|^Etna|^Lero|^Salaparuta|^Stromboli|^Vesuvio|^Villarosa|*Istria|*Salemi (lato nord)|=Regione Siciliana|+Scacciaiazzo|*Trapani (dispari, dal 133 al 271)|*Trapani (pari, dal 200 al 354)|+Misilla|*Favorita|*Vito Curatolo Arini|^Cariddi|*Fiume|^Poggioreale|*Barone Antonio Spanò Grignano|^Giangola|*Badia",
+sud1:"+Canale|+Carillume|+Ciancio|+Pastorella|+San Silvestro|+Sant'Anna|+Santo Padre delle Perriere|+Stazzone|+Ventrischi|+Zizza|*Salemi (lato sud)|+Cuore di Gesù",
+sud2:"+Berbarello|+Casabianca|+Cozzaro|+Fiumara Sant'Onofrio|+Ponte Fiumarella|*Tunisi|^Circe|^Lagosta|^Marechiaro|^Pergusa|^Premuda|+Bambina|+Berbaro|+Fornara|+Fossarunza|+Strasatti|+Terrenove|Lungomare Mediterraneo|*Vincenzo Florio|*Tripoli|^Carnaro|*Mazara|^Paestum|^Lissa|^Linosa|*Vito Parrinello|*Vito Pipitone|^Cherso|*San Vincenzo|*Villa Araba"
+};
+/* Zona delle ATTIVITÀ per ogni via, nello stesso ordine di VIE: 1 Centro 1, 2 Centro 2, s Centro storico, n Nord, u Sud. */
+var VIE_ATT="12211211211212121111221111111211112212211212111221111111211111222122121112222111221121112122122111221221121111111121111212212122221112211221121211112112221221121111111111211122122221ussssssssssssss11121111111121111111ss112sss11121121s111s2221112ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnunnnnnnnnnnnuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu";
+/* CENTRI DI RACCOLTA: [comunale 1/0, nome, indirizzo, orari, lat, lon].
+   Le coordinate sono indicative (ricavate da civici ANNCSU e fermate dell'autobus): verificale sulla mappa e correggile se serve. */
+var CENTRI=[
+[1,"Ponte Fiumarella","Autoparco comunale, contrada Ponte Fiumarella",[["Lunedì, venerdì e sabato","7:00–13:00"],["Martedì e giovedì","12:00–18:00"],["Mercoledì","7:00–19:00"]],37.76933,12.48802],
+[1,"Cutusio","Contrada Cutusio, davanti a BRT",[["Da lunedì a sabato","7:00–13:00"]],37.87200,12.51750],
+[0,"Ex Salato","Via Colonnello Maltese",[["Tutti i giorni","7:00–19:00"],["Piccoli ingombranti ed elettrodomestici: martedì, mercoledì e sabato","12:00–17:00"]],37.79600,12.43250],
+[0,"Signorino","Parcheggio Signorino, contrada Fossarunza",[["Da lunedì a sabato","12:00–18:00"],["Dal 15 giugno al 15 settembre, tutti i giorni","7:00–13:00 e 15:00–21:00"]],37.74580,12.47600]];
+/* Sede di Formula Ambiente (ritiro mastelli): compare sulla mappa con la lettera F. */
+var FORMULA={nome:"Formula Ambiente (ritiro mastelli)",ind:"Via del Pianto Romano",orari:"Mercoledì 14:00–19:00 e sabato 8:00–13:00",lat:37.80250,lon:12.45640};
+/* PANNOLINI: giorno in più per pannolini e pannoloni, per chi ha presentato l'istanza. */
+var PANNOLINI={nord1:"sabato",nord2:"lunedì",centro:"sabato",centrostorico:"sabato",sud1:"sabato",sud2:"lunedì"};
+/* Punti delle vie per «Usa la mia posizione» (si rigenerano con strumenti/punti_vie.py) */
+@PUNTI_VIE@
+/* PDF dei calendari su Municipium */
+var PDF_BASE="https://cloud-ita.municipiumapp.it/s3/3885/allegati/";
+
+/* =====================================================================
+   LOGICA DELLA PAGINA
+   ===================================================================== */
+var RIFIUTI={organico:["Organico","#8b4a14"],plastica:["Plastica","#f5c400"],carta:["Carta","#2e7fd0"],vetro:["Vetro e metalli","#1e8a3c"],secco:["Secco residuo","#8c9299"],cartone:["Cartone","#1f3f7a"]};
+var FASCE={m:"Mattina",p:"Pomeriggio",n:"Notte"};
+var GIORNI=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+var FESTIVI="Nei giorni festivi la raccolta può cambiare: segui gli avvisi del Comune e di Formula Ambiente.";
+var NOTA_CARTONE="Il cartone va piegato e fascettato, davanti all'attività.";
+var NOTA_ATTIVITA="Ogni fascia ha il suo orario, scritto accanto al giorno. "+NOTA_CARTONE;
+var esc=MRS.esc;
+function $(id){return document.getElementById(id)}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+
+var pagina=$("mrs-pagina"),input=$("rd-q"),stato=$("rd-stato"),risultati=$("rd-risultati"),aiuto=$("rd-aiuto"),esito=$("rd-esito");
+var UA=navigator.userAgent,IN_APP=/FBAV|Instagram/.test(UA),ANDROID=/Android/.test(UA);
+
+/* Elenco delle vie: [nome completo, zona case, zona attività] */
+var SAN={s:1,san:1,santo:1,santa:1,sant:1};
+var TIPI_VIA={via:1,viale:1,vicolo:1,piazza:1,piazzetta:1,piazzale:1,largo:1,corso:1,contrada:1,localita:1,lungomare:1,molo:1,isolato:1,rione:1,strada:1,cortile:1,v:1};
+var PREFISSI={"*":"Via ","+":"Contrada ","^":"Vicolo ","~":"Piazza ","=":"Viale "};
+var ZONA_ATT={1:"centro1",2:"centro2",s:"centrostorico",n:"nord",u:"sud"};
+var VIE_TUTTE=[],k=0;
+Object.keys(VIE).forEach(function(z){VIE[z].split("|").forEach(function(v){var p=PREFISSI[v.charAt(0)];VIE_TUTTE.push([p?p+v.slice(1):v,z,ZONA_ATT[VIE_ATT.charAt(k++)]])})});
+function token(t){
+ var parole=MRS.norm(t).split(" ").filter(Boolean),out=[];
+ for(var i=0;i<parole.length;i++){var w=parole[i];
+  if(w==="cda"){out.push("contrada")}else if(w==="c"&&parole[i+1]==="da"){out.push("contrada");i+=1}else out.push(SAN[w]?"san":w)}
+ return out;
+}
+var INDICE=VIE_TUTTE.map(function(v,i){var tk=token(v[0]);return{i:i,v:v,tok:tk,testo:tk.join(" ")}});
+
+var tipo="casa",scelta=null,trovate=[],settimana=0,contaId=0;
+
+/* ---------- Date e orari ---------- */
+function pad(n){return(n<10?"0":"")+n}
+function soloData(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function piuGiorni(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function daISO(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function conOra(d,hm){var p=hm.split(".");return new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1])}
+function oraBreve(hm){return MRS.ora(hm)}
+function oraDi(d){return MRS.ora(d.getHours()*60+d.getMinutes())}
+function diffGiorni(a,b){return Math.round((soloData(a)-soloData(b))/864e5)}
+function lunediDellaSettimana(d){var g=d.getDay();return piuGiorni(soloData(d),g===0?-6:1-g)}        /* la domenica chiude la settimana */
+function lunediDaMostrare(d){var g=d.getDay();return piuGiorni(soloData(d),g===0?1:1-g)}            /* la domenica si mostra già la settimana dopo */
+function quando(d,oggi){var n=diffGiorni(d,oggi);return n===0?"oggi":n===1?"domani":GIORNI[d.getDay()]+(n>=7?" della prossima settimana":"")}
+function testoFascia(f){return f.sera?"dalle "+oraBreve(f.dalle)+" della sera prima alle "+oraBreve(f.alle):"dalle "+oraBreve(f.dalle)+" alle "+oraBreve(f.alle)}
+function settimanaVetro(z,d){var n=Math.round((lunediDellaSettimana(d)-lunediDellaSettimana(daISO(CASE[z].vetro)))/6048e5);return n>=0&&n%2===0}
+function testoVetro(z,d){
+ var oggi=soloData(d),lun=lunediDaMostrare(d),gv=daISO(CASE[z].vetro).getDay(),giornoV=piuGiorni(lun,gv-1),t="Vetro e metalli: il "+GIORNI[gv]+", una settimana sì e una no. ";
+ if(!settimanaVetro(z,lun)){for(var s=1;s<60&&!settimanaVetro(z,piuGiorni(lun,7*s));)s+=1;
+  return s===1?t+"Questa settimana: no. La prossima settimana: sì.":t+"Il primo ritiro del nuovo calendario è "+(s===2?"il "+GIORNI[gv]+" dopo la prossima settimana":"tra "+s+" settimane, di "+GIORNI[gv])+".";}
+ return giornoV<oggi?t+"Questa settimana: sì, ma è già passato. Il prossimo ritiro è tra due settimane.":t+"Questa settimana: sì.";
+}
+function zoneDi(via,t){return[t==="casa"?via[1]:via[2]]}
+function nomeZona(t,zone){return(t==="casa"?CASE:ATTIVITA)[zone[0]].nome}
+function finestra(f,g){return{inizio:conOra(f.sera?piuGiorni(g,-1):g,f.dalle),fine:conOra(g,f.alle)}}
+
+/* Raccolte di un giorno per la selezione {tipo, zone} */
+function raccolte(sel,g){
+ var out=[];if(g.getDay()===0)return out;
+ var i=g.getDay()-1;
+ if(sel.tipo==="casa"){var z=sel.zone[0],c=CASE[z],rif=c.giorni[i].filter(function(r){return r!=="vetro"||settimanaVetro(z,g)});
+  if(rif.length){var w=finestra(c.esposizione,g);out.push({fascia:null,orario:c.esposizione,inizio:w.inizio,fine:w.fine,giorno:g,rifiuti:rif.map(function(r){return{k:r,solo:""}})})}
+  return out;}
+ var per={},ordine=[];
+ sel.zone.forEach(function(z){var a=ATTIVITA[z];a.giorni[i].forEach(function(v){var o=v[2]||a.fasce[v[0]],key=v[0]+"|"+o.dalle+"|"+o.alle;
+  if(!per[key]){per[key]={fascia:v[0],orario:o,per:{},ord:[]};ordine.push(key)}
+  v[1].forEach(function(r){if(!per[key].per[r]){per[key].per[r]=[];per[key].ord.push(r)}per[key].per[r].push(z)})})});
+ ordine.forEach(function(key){var x=per[key],w=finestra(x.orario,g);
+  out.push({fascia:x.fascia,orario:x.orario,inizio:w.inizio,fine:w.fine,giorno:g,rifiuti:x.ord.map(function(r){var zz=x.per[r];return{k:r,solo:zz.length<sel.zone.length?zz.map(function(z){return ATTIVITA[z].nome}).join(", "):""}})})});
+ out.sort(function(a,b){return a.inizio-b.inizio});
+ return out;
+}
+
+/* ---------- Pezzi di pagina ---------- */
+function chips(rifiuti,notaVetro){
+ return '<ul class="mrs-tags">'+rifiuti.map(function(r){var d=RIFIUTI[r.k],extra=r.solo?"solo "+r.solo:notaVetro&&r.k==="vetro"?notaVetro:"";
+  return '<li class="mrs-tag"><i class="mrs-pallino" style="--c:'+d[1]+'"></i><span>'+esc(d[0])+'</span>'+(extra?'<small>'+esc(extra)+'</small>':'')+'</li>'}).join("")+'</ul>';
+}
+function giornata(t,lista,notaVetro){
+ if(!lista.length)return '<span class="mrs-nessuno">Nessuna raccolta</span>';
+ if(t==="casa")return chips(lista[0].rifiuti,notaVetro);
+ return lista.map(function(x){return '<div style="margin:0 0 8px"><span class="mrs-nota" style="display:block;margin:0 0 4px">'+esc(FASCE[x.fascia]+", "+testoFascia(x.orario))+'</span>'+chips(x.rifiuti)+'</div>'}).join("");
+}
+function telefono(num,testo){return '<a href="tel:'+num+'">'+testo+'</a>'}
+function settimanaHTML(sel,adesso){
+ var oggi=soloData(adesso),lun=piuGiorni(lunediDaMostrare(adesso),7*settimana),righe="";
+ for(var c=0;c<6;c++){var g=piuGiorni(lun,c),e=diffGiorni(g,oggi)===0;
+  righe+='<li class="mrs-riga'+(e?' mrs-riga--oggi':'')+'"><span class="mrs-riga-chiave">'+esc(cap(GIORNI[g.getDay()]))+(e?'<small>oggi</small>':'')+'</span><div class="mrs-riga-corpo">'+giornata(sel.tipo,raccolte(sel,g))+'</div></li>'}
+ return '<div class="mrs-chips" role="group" aria-label="Settimana da mostrare">'+["Questa settimana","La prossima"].map(function(t,i){return '<button type="button" class="mrs-chip" data-k="w'+i+'" aria-pressed="'+(settimana===i?"true":"false")+'">'+t+'</button>'}).join("")+'</div><ul class="mrs-elenco" aria-label="Raccolte della settimana">'+righe+'</ul>';
+}
+function quandoEsporre(c){var f=c.esposizione;
+ return(f.sera?"Esponi i mastelli dalle "+oraBreve(f.dalle)+" della sera prima, entro le "+oraBreve(f.alle)+" del giorno di raccolta.":"Esponi i mastelli dalle "+oraBreve(f.dalle)+" alle "+oraBreve(f.alle)+" del giorno di raccolta.")+(c.nota?" "+c.nota:"")}
+function linkPDF(t,z){var d=(t==="casa"?CASE:ATTIVITA)[z],file=(t==="casa"?"dom-":"non-dom-")+z.replace("storico","-storico").replace(/([0-9])$/,"-$1");
+ return '<a href="'+PDF_BASE+file+'.pdf" data-k="'+(t==="casa"?"DOM. ":"NON DOM. ")+d.nome.toUpperCase()+'.pdf" class="mrs-btn--testo">Scarica il calendario della zona '+esc(d.nome)+' (PDF)</a>'}
+function scarica(blob,nome){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=nome;a.click();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+function apriLink(url){var a=document.createElement("a");a.href=url;a.click()}
+function intentChrome(url){return "intent://"+url.slice(8)+"#Intent;scheme=https;package=com.android.chrome;end"}
+
+/* Prossima raccolta (entro 15 giorni) e riquadro "Cosa esporre" */
+function prossima(sel,adesso){
+ var oggi=soloData(adesso),tutte=[];for(var i=0;i<=15;i++)tutte=tutte.concat(raccolte(sel,piuGiorni(oggi,i)));
+ tutte.sort(function(a,b){return a.inizio-b.inizio});
+ for(var j=0;j<tutte.length;j++)if(tutte[j].fine>adesso)return tutte[j];
+ return null;
+}
+function riquadroEsporre(sel,adesso){
+ var p=prossima(sel,adesso);if(!p)return "";
+ var oggi=soloData(adesso),testo;
+ if(adesso>=p.inizio)testo="Adesso, entro le "+oraDi(p.fine)+(diffGiorni(p.giorno,oggi)===0?"":" di "+quando(p.giorno,oggi));
+ else{var n=diffGiorni(p.inizio,oggi),sera=p.inizio.getHours()>=18;
+  testo=(n===0?(sera?"Stasera":"Oggi"):n===1?(sera?"Domani sera":"Domani"):cap(GIORNI[p.inizio.getDay()])+(sera?" sera":"")+(n>=7?" della prossima settimana":""))+" dalle "+oraDi(p.inizio)+(p.orario.sera?", entro le "+oraDi(p.fine)+" di "+quando(p.giorno,oggi):" alle "+oraDi(p.fine));}
+ return '<div class="mrs-avviso mrs-avviso--verde" id="rd-box"><p class="mrs-avviso-titolo">Cosa esporre</p>'+(diffGiorni(p.giorno,oggi)>1?'<p class="mrs-forte">Domani nessuna raccolta.</p>':'')+'<p class="mrs-evidenza">'+esc(testo)+'</p>'+chips(p.rifiuti)+(p.orario.sera?'<p style="margin:10px 0 0">Raccolta di '+esc(GIORNI[p.giorno.getDay()])+'.</p>':'')+'</div>';
+}
+
+/* Esito: la scheda della zona scelta */
+function mostraEsito(focus){
+ if(!scelta){esito.innerHTML="";return}
+ var adesso=new Date(),sel={tipo:tipo,zone:scelta.zone},nome=nomeZona(tipo,scelta.zone);
+ var h='<h3 id="rd-titolo" class="mrs-h3" style="margin-top:16px">'+esc(scelta.via!==null?VIE_TUTTE[scelta.via][0]+" è nella zona "+nome:"Zona "+nome)+'</h3><p class="mrs-nota">'+(tipo==="casa"?"Calendario per le case.":"Calendario per le attività.")+'</p>'+riquadroEsporre(sel,adesso);
+ h+='<p class="mrs-etichetta" style="margin-top:16px">La tua settimana</p><div id="rd-sett">'+settimanaHTML(sel,adesso)+'</div>';
+ if(tipo==="casa"){var z=scelta.zone[0],tv=testoVetro(z,adesso);
+  h+='<p class="mrs-p"><strong>'+esc(tv.replace(/:.*/,""))+':</strong> '+esc(tv.replace(/^[^:]*: /,""))+'</p><p class="mrs-p"><strong>Quando esporre:</strong> '+esc(quandoEsporre(CASE[z]))+'</p>'
+   +(PANNOLINI[z]?'<p class="mrs-p"><strong>Pannolini e pannoloni:</strong> '+esc("se hai presentato l'istanza, hai un ritiro in più il "+PANNOLINI[z]+", negli stessi orari.")+' <a href="#rd-pannolini">Come chiederlo</a></p>':'');
+ }else h+='<p class="mrs-p"><strong>Quando esporre:</strong> '+esc(NOTA_ATTIVITA)+'</p>';
+ h+='<p class="mrs-nota">'+esc(FESTIVI)+'</p><p style="margin:0 0 12px">'+linkPDF(tipo,scelta.zone[0])+'</p>';
+ if(scelta.zone.length===1)h+='<div class="mrs-card"><p class="mrs-titoletto">Vuoi un promemoria sul telefono?</p><p class="mrs-p">Scarica il calendario della tua zona: le raccolte si ripetono ogni settimana, con un avviso mezz\'ora prima.</p><button type="button" class="mrs-btn mrs-btn--secondario" data-k="ics">Aggiungi al tuo calendario</button></div>';
+ h+='<button type="button" class="mrs-btn--testo" id="rd-altra">'+(scelta.via!==null?"Cerca un'altra via":"Cerca la tua via")+'</button>';
+ esito.innerHTML=h;
+ if(focus){var t=$("rd-titolo");if(t){t.tabIndex=-1;t.focus()}}
+}
+function pulisci(){trovate=[];ricerca.chiudi();aiuto.innerHTML="";stato.textContent=""}
+function scegliVia(i,focus){
+ var z=zoneDi(VIE_TUTTE[i],tipo);if(!z.length||!z[0])return;
+ scelta={via:i,zone:z};settimana=0;ricerca.imposta(VIE_TUTTE[i][0]);pulisci();
+ stato.textContent=VIE_TUTTE[i][0]+": zona "+nomeZona(tipo,z)+".";mostraEsito(focus);
+}
+
+/* ---------- Ricerca ---------- */
+function distanza(a,b){if(Math.abs(a.length-b.length)>1)return 2;var m=[],i,j;
+ for(i=0;i<=a.length;i++)m[i]=[i];for(j=1;j<=b.length;j++)m[0][j]=j;
+ for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return m[a.length][b.length]}
+function cerca(testo){
+ var tk=token(testo);if(!tk.length)return[];
+ var parole=tk.filter(function(w){return!TIPI_VIA[w]}),tipiVia=tk.filter(function(w){return TIPI_VIA[w]});
+ if(!parole.length){parole=tipiVia;tipiVia=[]}
+ var intero=tk.join(" ");
+ function corrisponde(w,toks,simili){for(var i=0;i<toks.length;i++){var t=toks[i];if(t.indexOf(w)===0)return true;
+  if(simili&&w.length>=5&&(distanza(w,t)<=1||distanza(w,t.slice(0,w.length))<=1))return true}return false}
+ function filtra(simili){return INDICE.filter(function(e){return parole.every(function(w){return corrisponde(w,e.tok,simili)})}).map(function(e){var p=0;
+  if(e.testo===intero)p+=100;else if(e.testo.indexOf(intero)===0)p+=40;
+  if(((e.tok.filter(function(t){return!TIPI_VIA[t]})[0])||"").indexOf(parole[0])===0)p+=20;
+  tipiVia.forEach(function(t){if(e.tok.indexOf(t)>=0)p+=5});return{e:e,p:p}})}
+ var r=filtra(false);if(!r.length)r=filtra(true);
+ r.sort(function(a,b){return b.p-a.p||a.e.v[0].localeCompare(b.e.v[0],"it")});
+ return r.map(function(x){return x.e.i});
+}
+function mostraAiuto(){var z=tipo==="casa"?CASE:ATTIVITA;
+ aiuto.innerHTML='<div class="mrs-avviso"><p class="mrs-avviso-titolo">Non trovi la tua via?</p><p>Controlla come l\'hai scritta, oppure scegli la tua zona se la conosci.</p><div class="mrs-chips" style="margin:0">'+Object.keys(z).map(function(k){return '<button type="button" class="mrs-chip" data-k="'+k+'">'+esc(z[k].nome)+'</button>'}).join("")+'</div><p style="margin:12px 0 0">Se non conosci la zona, chiedi a Formula Ambiente: '+telefono("+3909231964434","+39 0923 1964434")+' da cellulare, '+telefono("800601167","800 601167")+' da fisso.</p></div>';
+}
+
+/* ---------- Schede "Tutti i calendari" ---------- */
+function schedaZona(t,z){
+ var d=t==="casa"?CASE[z]:ATTIVITA[z],id="rd-z"+(contaId+=1),righe="",adesso=new Date();
+ for(var i=0;i<6;i++){var corpo;
+  if(t==="casa"){var g=d.giorni[i];corpo=g.length?chips(g.map(function(r){return{k:r,solo:""}}),"una settimana sì e una no"):'<span class="mrs-nessuno">Nessuna raccolta</span>'}
+  else corpo=giornata("attivita",d.giorni[i].map(function(v){return{fascia:v[0],orario:v[2]||d.fasce[v[0]],rifiuti:v[1].map(function(r){return{k:r,solo:""}})}}));
+  righe+='<li class="mrs-riga"><span class="mrs-riga-chiave">'+cap(GIORNI[i+1])+'</span><div class="mrs-riga-corpo">'+corpo+'</div></li>'}
+ var sotto=t==="casa"?quandoEsporre(d):"Fasce: "+Object.keys(d.fasce).map(function(f){return FASCE[f].toLowerCase()+" "+testoFascia(d.fasce[f])}).join("; ")+".";
+ var nota=t==="casa"?testoVetro(z,adesso)+(PANNOLINI[z]?" Pannolini e pannoloni, per chi ha presentato l'istanza: "+PANNOLINI[z]+", negli stessi orari.":""):NOTA_CARTONE;
+ return '<div class="mrs-card '+(t==="casa"?"mrs-card--blu":"mrs-card--verde")+'"><div class="mrs-card-testa"><h3 class="mrs-h3">Zona '+esc(d.nome)+'</h3><button type="button" class="mrs-btn--testo" data-apri="Vedi i giorni" data-chiudi="Nascondi i giorni" aria-expanded="false" aria-controls="'+id+'">Vedi i giorni</button></div><p class="mrs-nota" style="margin:0">'+esc(sotto)+'</p>'+linkPDF(t,z)+'<div id="'+id+'" hidden style="margin-top:12px"><ul class="mrs-elenco">'+righe+'</ul><p class="mrs-p" style="margin-bottom:0">'+esc(nota)+'</p></div></div>';
+}
+$("rd-case").innerHTML=Object.keys(CASE).map(function(z){return schedaZona("casa",z)}).join("");
+$("rd-attivita").innerHTML=Object.keys(ATTIVITA).map(function(z){return schedaZona("attivita",z)}).join("");
+
+/* ---------- Centri di raccolta e mappa ---------- */
+$("rd-centri").innerHTML=CENTRI.map(function(c,i){var col=c[0]?"var(--mrs-blu)":"var(--mrs-verde)";
+ return '<div class="mrs-card '+(c[0]?"mrs-card--blu":"mrs-card--verde")+'"><p class="mrs-etichetta"><span class="mrs-badge" style="--c:'+col+'">'+(i+1)+'</span> '+(c[0]?"Centro comunale":"Isola ecologica")+'</p><h3 class="mrs-h3">'+esc(c[1])+'</h3><p class="mrs-nota">'+esc(c[2])+'</p><ul class="mrs-orari">'+c[3].map(function(o){return '<li><span>'+esc(o[0])+'</span><strong>'+MRS.ore(o[1])+'</strong></li>'}).join("")+'</ul><p class="mrs-azioni"><button type="button" class="mrs-btn--testo mrs-btn--piccolo" data-mappa-punto="'+i+'">Vedi sulla mappa</button></p></div>'}).join("");
+var puntiMappa=CENTRI.map(function(c,i){return{lat:c[4],lon:c[5],nome:c[1],colore:c[0]?MRS.colore("blu"):MRS.colore("verde"),testo:String(i+1),html:'<p>'+esc(c[2])+'</p>'+c[3].map(function(o){return '<p>'+esc(o[0])+': <strong>'+esc(o[1])+'</strong></p>'}).join("")+'<p><a href="'+MRS.osm(c[4],c[5],17)+'" target="_blank" rel="noopener">Apri su OpenStreetMap</a></p>'}});
+puntiMappa.push({lat:FORMULA.lat,lon:FORMULA.lon,nome:FORMULA.nome,colore:MRS.colore("ambra"),testo:"F",html:'<p>'+esc(FORMULA.ind)+'</p><p>'+esc(FORMULA.orari)+'</p>'});
+var mappaCentri=MRS.mappa("rd-mappa",{punti:puntiMappa,adatta:true,maxZoomAdatta:13,
+ /* la mia posizione: il centro di raccolta più vicino */
+ suPosizione:function(ctx,qui){var i=0,d=Infinity;CENTRI.forEach(function(c,j){var x=MRS.distanza(qui,[c[4],c[5]]);if(x<d){d=x;i=j}});
+  ctx.puntoScelto(null);var pin=ctx.marcatori[i].getElement&&ctx.marcatori[i].getElement();if(pin&&pin.querySelector(".mrs-pin"))pin.querySelector(".mrs-pin").classList.add("scelto");
+  return {messaggio:"Centro di raccolta più vicino: "+CENTRI[i][1]+", a "+MRS.distanzaTesto(d),inquadra:[[CENTRI[i][4],CENTRI[i][5]]]}}});
+
+/* ---------- Pannolini ---------- */
+(function(){var perGiorno={};Object.keys(CASE).forEach(function(z){if(PANNOLINI[z])(perGiorno[PANNOLINI[z]]=perGiorno[PANNOLINI[z]]||[]).push(CASE[z].nome)});
+ $("rd-pann").innerHTML=Object.keys(perGiorno).sort(function(a,b){return GIORNI.indexOf(a)-GIORNI.indexOf(b)}).map(function(g){return '<li><strong>'+esc(cap(g))+':</strong> '+esc(perGiorno[g].join(", "))+'</li>'}).join("")})();
+
+/* ---------- File .ics per il calendario del telefono ---------- */
+function icsEscape(t){return String(t).replace(/([\\,;])/g,"\\$1")}
+function icsData(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"}
+function icsRiga(t){var out=[];while(t.length>73){out.push(t.slice(0,73));t=" "+t.slice(73)}out.push(t);return out.join("\r\n")}
+function elenco(rif){var n=rif.map(function(r){return RIFIUTI[r][0].toLowerCase()});return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" e "+n[n.length-1]}
+function creaICS(sel,nome){
+ var ora=new Date(),oggi=soloData(ora),conta=0,stamp=ora.getUTCFullYear()+pad(ora.getUTCMonth()+1)+pad(ora.getUTCDate())+"T"+pad(ora.getUTCHours())+pad(ora.getUTCMinutes())+"00Z";
+ var r=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Comune di Marsala//Raccolta rifiuti//IT","CALSCALE:GREGORIAN","X-WR-CALNAME:"+icsEscape("Raccolta rifiuti, zona "+nome)];
+ function evento(giornoIdx,rif,fascia,biset,codFascia){
+  var g=piuGiorni(oggi,1);while(g.getDay()!==giornoIdx+1||(biset&&!settimanaVetro(sel.zone[0],g)))g=piuGiorni(g,1);
+  var w=finestra(fascia,g),titolo="Esponi "+elenco(rif);conta+=1;
+  r.push("BEGIN:VEVENT","UID:rd"+conta+"."+sel.zone[0]+"."+stamp+"@comune.marsala.tp.it","DTSTAMP:"+stamp,"DTSTART:"+icsData(w.inizio),"DTEND:"+icsData(w.fine),"RRULE:FREQ=WEEKLY"+(biset?";INTERVAL=2":""),
+   icsRiga("SUMMARY:"+icsEscape(titolo)),icsRiga("DESCRIPTION:"+icsEscape("Zona "+nome+". Raccolta di "+GIORNI[giornoIdx+1]+(codFascia?", "+FASCE[codFascia].toLowerCase():"")+": esponi "+testoFascia(fascia)+"."+(biset?" Una settimana sì e una no.":"")+" "+FESTIVI)),
+   "BEGIN:VALARM","ACTION:DISPLAY",icsRiga("DESCRIPTION:"+icsEscape(titolo)),"TRIGGER:-PT30M","END:VALARM","END:VEVENT");
+ }
+ for(var i=0;i<6;i++){
+  if(sel.tipo==="casa"){var c=CASE[sel.zone[0]],g=c.giorni[i],senzaVetro=g.filter(function(x){return x!=="vetro"});
+   if(senzaVetro.length)evento(i,senzaVetro,c.esposizione,false,null);
+   if(g.indexOf("vetro")>=0)evento(i,["vetro"],c.esposizione,true,null);
+  }else{var a=ATTIVITA[sel.zone[0]];a.giorni[i].forEach(function(v){evento(i,v[1],v[2]||a.fasce[v[0]],false,v[0])})}
+ }
+ r.push("END:VCALENDAR");return r.join("\r\n")+"\r\n";
+}
+function scaricaICS(){
+ if(!scelta||scelta.zone.length!==1)return;
+ if(IN_APP){stato.textContent=ANDROID?"Si apre Chrome: cerca la via e tocca di nuovo il pulsante.":"Qui i promemoria non si scaricano: apri la pagina in Safari.";if(ANDROID)apriLink(intentChrome(document.URL));return}
+ var nome=nomeZona(tipo,scelta.zone);
+ scarica(new Blob([creaICS({tipo:tipo,zone:scelta.zone},nome)],{type:"text/calendar;charset=utf-8"}),"raccolta-marsala-"+token(nome).join("")+".ics");
+ stato.textContent="File del calendario scaricato: aprilo per aggiungere le raccolte.";
+}
+
+/* ---------- Eventi ---------- */
+/* ricerca: la stessa di tutte le pagine (MRS.ricerca); se non trova la via, propone le zone */
+var ricerca=MRS.ricerca({input:input,elenco:risultati,stato:stato,nessuno:"Nessuna via trovata.",
+ suCambio:function(){aiuto.innerHTML="";if(scelta){scelta=null;mostraEsito(false)}},
+ suNessuno:function(){mostraAiuto()},
+ cerca:function(q){var k=token(q).join(" ");trovate=cerca(q);return trovate.map(function(i){return {testo:VIE_TUTTE[i][0],nota:"zona "+nomeZona(tipo,zoneDi(VIE_TUTTE[i],tipo)),valore:i,esatto:INDICE[i].testo===k}})},
+ scegli:function(i,v,daTastiera){scegliVia(i,daTastiera)}});
+/* «Usa la mia posizione»: sceglie la via dell'elenco più vicina e propone le altre vicine.
+   Se la via più vicina ha calendari diversi per tratto (via Trapani, via Salemi…), fa scegliere il tratto. */
+var VIE_BASE={};VIE_TUTTE.forEach(function(v,i){var n=v[0].replace(/\s*\(.*\)$/,"");(VIE_BASE[n]=VIE_BASE[n]||[]).push(i)});
+function vieVicine(qui){var r=[];
+ Object.keys(PUNTI_VIE).forEach(function(n){if(!VIE_BASE[n])return;var d=Infinity;
+  PUNTI_VIE[n].forEach(function(p){var x=MRS.distanza(qui,[37.6+p[0]/1e4,12.3+p[1]/1e4]);if(x<d)d=x});r.push({n:n,d:d})});
+ return r.sort(function(a,b){return a.d-b.d}).slice(0,4)}
+function sceltaVia(i){return '<button type="button" class="mrs-chip" data-via="'+i+'">'+esc(VIE_TUTTE[i][0])+'</button>'}
+MRS.usaPosizione($("rd-posizione"),{avvisa:function(t){aiuto.innerHTML="";stato.textContent=t},su:function(qui,acc){
+ var v=vieVicine(qui);if(!v.length){stato.textContent="Non trovo vie vicine: scrivi la tua via qui sopra.";return}
+ var prima=VIE_BASE[v[0].n],altre=[],dubbio=acc>200?" La posizione è approssimativa (circa "+MRS.distanzaTesto(acc)+"): controlla che la via sia la tua.":"";
+ v.slice(1).forEach(function(x){VIE_BASE[x.n].forEach(function(i){altre.push(i)})});
+ if(prima.length>1){
+  scelta=null;mostraEsito(false);pulisci();
+  stato.textContent="Sei vicino a "+v[0].n+": il calendario cambia con il numero civico, scegli il tuo tratto."+dubbio;
+  aiuto.innerHTML='<div class="mrs-chips">'+prima.map(sceltaVia).join("")+'</div><p class="mrs-nota">Altre vie vicine:</p><div class="mrs-chips">'+altre.map(sceltaVia).join("")+'</div>';
+  return}
+ scegliVia(prima[0],false);
+ stato.textContent="La via più vicina alla tua posizione è "+VIE_TUTTE[prima[0]][0]+": zona "+nomeZona(tipo,scelta.zone)+"."+dubbio;
+ aiuto.innerHTML='<p class="mrs-nota">Non è la tua via? Vicino a te ci sono anche:</p><div class="mrs-chips">'+altre.map(sceltaVia).join("")+'</div>';
+}});
+pagina.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button"):null;if(!b||!pagina.contains(b))return;
+ if(b.hasAttribute("data-via")){scegliVia(+b.getAttribute("data-via"),true);return}
+ if(b.hasAttribute("data-cat")){var nuovo=b.getAttribute("data-cat");if(nuovo===tipo)return;tipo=nuovo;
+  MRS.premi(pagina.querySelectorAll(".rd-tipo"),b);
+  if(scelta&&scelta.via!==null){scelta.zone=zoneDi(VIE_TUTTE[scelta.via],tipo);mostraEsito(false)}
+  else if(scelta){scelta=null;mostraEsito(false);mostraAiuto()}
+  else if(!risultati.hidden||aiuto.innerHTML){ricerca.chiudi();input.dispatchEvent(new Event("input"))}
+  return}
+ if(b.hasAttribute("data-k")){var k=b.getAttribute("data-k");
+  if(k==="ics")return scaricaICS();
+  if(/^w[01]$/.test(k)){settimana=+k.charAt(1);$("rd-sett").innerHTML=settimanaHTML({tipo:tipo,zone:scelta.zone},new Date());var nb=$("rd-sett").querySelector('[data-k="'+k+'"]');if(nb)nb.focus();return}
+  scelta={via:null,zone:[k]};settimana=0;pulisci();mostraEsito(true);return}
+ if(b.id==="rd-altra"){scelta=null;mostraEsito(false);input.value="";pulisci();input.focus()}
+});
+/* I PDF dei calendari: scaricati col loro nome; nelle app di Facebook e Instagram si aprono e basta */
+pagina.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[data-k]"):null;if(!a)return;e.preventDefault();
+ if(IN_APP){apriLink(ANDROID?intentChrome(a.href):a.href);return}
+ fetch(a.href).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){scarica(b,a.getAttribute("data-k"))}).catch(function(){apriLink(a.href)})});
+})();
+</script>

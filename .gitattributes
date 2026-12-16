@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pptx binary
+
+# file generati da strumenti/costruisci.py: GitHub li mostra chiusi nei confronti
+dist/** linguist-generated=true
+docs/token.md linguist-generated=true
+comuni/punti_vie.js linguist-generated=true

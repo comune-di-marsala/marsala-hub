@@ -1,0 +1,95 @@
+# Scheda del progetto secondo lo standard publiccode.yml (https://yml.publiccode.tools),
+# letta dal catalogo del software a riuso di Developers Italia.
+publiccodeYmlVersion: "0"
+
+name: Marsala Hub
+url: "https://github.com/comune-di-marsala/marsala-hub"
+landingURL: "https://www.comune.marsala.tp.it/it/page/marsala-hub"
+
+softwareVersion: "2.3.0"
+releaseDate: "2026-12-16"
+
+platforms:
+  - web
+
+categories:
+  - design-system
+  - digital-citizenship
+  - data-visualization
+  - geographic-information-systems
+
+usedBy:
+  - Comune di Marsala
+
+developmentStatus: stable
+softwareType: "standalone/web"
+
+organisation:
+  name: Comune di Marsala
+  uri: "urn:x-italian-pa:c_e974"
+
+description:
+  it:
+    localisedName: Marsala Hub
+    shortDescription: >-
+      Pagine di servizio per i cittadini su siti Municipium, con un kit di stile e
+      funzioni comuni e il design system della Città di Marsala.
+    longDescription: >
+      Marsala Hub raccoglie le pagine di servizio che il Comune di Marsala pubblica
+      sul proprio sito istituzionale con Municipium: trasporto pubblico con gli
+      autobus in tempo reale, calendario della raccolta dei rifiuti, divieti di
+      sosta per la pulizia delle strade, «Dove si fa?» (quale pratica si fa online
+      e a quale sportello, con orari e autobus), la guida agli uffici del Municipio
+      con la versione per il totem, partecipazione, bandi e avvisi aperti, tributi
+      e carta d'identità.
+
+      Ogni pagina è un unico blocco HTML da incollare nel campo «Codice sorgente»
+      di una pagina Municipium: non servono librerie da installare sul sito né
+      account per chi la usa. Le pagine sono pensate per il telefono, rispettano le
+      linee guida di design per i servizi digitali della pubblica amministrazione
+      (contrasto, dimensioni dei testi e dei comandi, navigazione da tastiera) e
+      mostrano in fondo le fonti ufficiali dei dati.
+
+      Il kit MRS (stile e funzioni JavaScript) e il design system, con un'unica
+      fonte per colori, caratteri e misure, possono essere riusati da altri enti
+      che usano Municipium: si cambiano i valori del design system e gli indirizzi
+      delle pagine, si rigenerano le pagine e si incollano. Il progetto comprende
+      le prove automatiche a 390 e 1280 pixel e la documentazione per pubblicare,
+      mantenere e creare nuove pagine.
+    documentation: "https://github.com/comune-di-marsala/marsala-hub/blob/HEAD/README.md"
+    features:
+      - Pagine di servizio pronte da incollare su Municipium, senza librerie esterne da installare
+      - Ricerca della via, della fermata o della pratica, con la posizione che resta sul dispositivo
+      - Mappe OpenStreetMap con «La mia posizione» e lo stesso avviso sulla privacy in tutte le pagine
+      - Autobus urbani in tempo reale da feed GTFS-Realtime
+      - Avvisi a tempo che compaiono e spariscono da soli nelle date indicate
+      - Versione per totem informativi generata dalla stessa pagina
+      - Design system con un'unica fonte per colori, caratteri e misure, condiviso con slide e documenti
+      - Prove automatiche di accessibilità e impaginazione su telefono e computer
+    screenshots:
+      - docs/immagini/telefono-marsala-hub.png
+      - docs/immagini/telefono-rifiuti.png
+      - docs/immagini/telefono-trasporto-pubblico.png
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Comune di Marsala
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Assessorato all'Innovazione e alla Transizione Digitale
+      email: "urp@comune.marsala.tp.it"
+      affiliation: Comune di Marsala
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - it
+
+dependsOn:
+  open:
+    - name: Leaflet
+      version: "1.9.4"
+  proprietary:
+    - name: Municipium

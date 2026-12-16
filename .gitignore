@@ -1,0 +1,20 @@
+# pagine pronte da incollare: si generano con «python3 strumenti/costruisci.py»
+dist/
+
+# stampe del Municipio fatte con «npm run stampe» (cartella predefinita dello script)
+materiali/
+
+# dipendenze delle prove
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# foto e esiti delle prove, se si sceglie una cartella dentro il progetto
+prove/
+
+# sistema
+.DS_Store
+Thumbs.db
+*.swp

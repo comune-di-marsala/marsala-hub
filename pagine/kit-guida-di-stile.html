@@ -1,0 +1,277 @@
+<div id="mrs-pagina" data-pagina="kit">
+
+@KIT@
+<style>
+#mrs-pagina .k-codice{margin:0;padding:12px 16px;background:var(--mrs-blu-scuro);color:var(--mrs-bianco);border-radius:var(--mrs-raggio);font:14px/20px var(--mrs-carattere-codice);overflow-x:auto;white-space:pre}
+#mrs-pagina code{font:14px/20px var(--mrs-carattere-codice);background:var(--mrs-blu-velatura);padding:2px 6px;border-radius:var(--mrs-raggio)}
+</style>
+
+<nav class="mrs-indice" aria-label="Indice della pagina">
+<p class="mrs-etichetta">In questa pagina</p>
+<ul>
+<li><a href="#k-regole">Come è fatta una pagina</a></li>
+<li><a href="#k-colori">Colori</a></li>
+<li><a href="#k-testi">Caratteri e testi</a></li>
+<li><a href="#k-componenti">Componenti</a></li>
+<li><a href="#k-mappa">Mappa OpenStreetMap</a></li>
+<li><a href="#k-script">Funzioni comuni (MRS)</a></li>
+<li><a href="#k-slide">Web e slide: le corrispondenze</a></li>
+<li><a href="#k-checklist">Controlli prima di pubblicare</a></li>
+</ul>
+</nav>
+
+<h2 class="mrs-h2" id="k-regole">Come è fatta una pagina</h2>
+<p class="mrs-p">Municipium mette il titolo (H1) e, sotto, la <strong>descrizione</strong>: una frase che dice cosa si può fare qui, scritta nel campo «Descrizione» della pagina (al massimo 200 caratteri), non nell'HTML. È anche il testo che si vede quando la pagina viene condivisa. Nello stesso modulo si sceglie l'<strong>argomento</strong>. L'HTML comincia con il contenitore; poi, nell'ordine:</p>
+<ol class="mrs-passi">
+<li><strong class="mrs-passo-titolo">Stile e funzioni del kit</strong>Un <code>&lt;style&gt;</code> e uno <code>&lt;script&gt;</code>, subito dopo l'apertura del contenitore, uguali in tutte le pagine.</li>
+<li><strong class="mrs-passo-titolo">Avvisi temporanei</strong>Facoltativi, con <code>data-dal</code> e <code>data-fino</code>: compaiono e spariscono da soli.</li>
+<li><strong class="mrs-passo-titolo">Indice «In questa pagina»</strong>Una voce per ogni sezione <code>h2</code>.</li>
+<li><strong class="mrs-passo-titolo">Prima lo strumento, poi il riferimento</strong>La ricerca o il filtro («Trova il tuo calendario», «Scegli il tuo caso») sta nel primo <code>mrs-box</code>; gli elenchi completi vengono dopo. La risposta va in un avviso verde.</li>
+<li><strong class="mrs-passo-titolo">Sezioni</strong><code>h2.mrs-h2</code> con un <code>id</code> stabile, sottosezioni <code>h3</code> e <code>h4</code>: mai più di quattro livelli di titolo, contando l'H1.</li>
+<li><strong class="mrs-passo-titolo">Come fare, contatti, fonti</strong>In chiusura <code>p.mrs-fonti</code> con le fonti. Una data solo se serve a leggere i dati: «Dati letti il …» per cifre prese da banche dati che cambiano ogni giorno, «in vigore dal …» per un calendario o un orario. Niente «Aggiornato il» generico: una data ferma in fondo alla pagina invecchia e fa sembrare vecchie anche le informazioni giuste.</li>
+</ol>
+<div class="mrs-card">
+<p class="mrs-etichetta">Scheletro</p>
+<pre class="k-codice">&lt;div id="mrs-pagina" data-pagina="nome-breve"&gt;
+  &lt;!-- titolo, descrizione e argomento: nei campi della pagina su Municipium --&gt;
+  &lt;style&gt; …mrs.css… &lt;/style&gt;
+  &lt;script&gt; …mrs.js… &lt;/script&gt;
+  &lt;div class="mrs-avviso mrs-avviso--blu" data-dal="2026-12-20" data-fino="2027-01-06" hidden&gt;…&lt;/div&gt;
+  &lt;nav class="mrs-indice" aria-label="Indice della pagina"&gt;&lt;p class="mrs-etichetta"&gt;In questa pagina&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="#xx-cerca"&gt;…&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
+  &lt;h2 class="mrs-h2" id="xx-cerca"&gt;Trova…&lt;/h2&gt;
+  &lt;div class="mrs-box"&gt; …ricerca o filtri… &lt;/div&gt;
+  &lt;h2 class="mrs-h2" id="xx-tutti"&gt;Tutti…&lt;/h2&gt;
+  …
+  &lt;p class="mrs-fonti"&gt;Fonti: …&lt;/p&gt;
+&lt;/div&gt;
+&lt;script&gt;(function(){ "use strict"; /* DATI DA AGGIORNARE */ … /* LOGICA */ … })();&lt;/script&gt;</pre>
+</div>
+<ul class="mrs-lista">
+<li>Il contenitore si chiama sempre <code>id="mrs-pagina"</code>: tutte le regole del kit partono da lì, così lo stile del sito non le scavalca. Gli altri <code>id</code> hanno un prefisso di pagina (<code>rd-</code> rifiuti, <code>ss-</code> spazzamento, <code>cm-</code> sedi, <code>tpl-</code> trasporti, <code>sp-</code> sosta, <code>pm-</code> media kit, <code>dt-</code> mappa della città, <code>ct-</code> contrade).</li>
+<li>Lo script di pagina tiene i <strong>dati in testa</strong>, commentati, separati dalla logica: chi aggiorna un orario non deve leggere il codice.</li>
+<li>Tutto ciò che si tocca è un <code>&lt;button&gt;</code> o un <code>&lt;a&gt;</code>, alto almeno 44 px. Le chip usano <code>aria-pressed</code>, i «mostra / nascondi» <code>aria-expanded</code>, i messaggi dinamici <code>aria-live="polite"</code>.</li>
+<li>Le pagine scritte con la versione 1 funzionano senza modifiche: le classi sono le stesse e i vecchi nomi dei colori restano validi: <code>--mrs-blu</code> e <code>--mrs-blu-scuro</code> sono i blu del sito, <code>--mrs-ardesia</code>, <code>--mrs-bordo</code>… puntano ai nuovi. Basta sostituire stile e funzioni e spostare il vecchio lead nel campo «Descrizione» di Municipium.</li>
+</ul>
+
+<h2 class="mrs-h2" id="k-colori">Colori</h2>
+<p class="mrs-p">I blu sono quelli del tema del sito del Comune, così una pagina del kit sembra parte del sito; testo, grigi e colori di stato sono gli stessi del template istituzionale e del media kit. Nel kit si usano solo attraverso le variabili <code>--mrs-*</code>, mai scritti a mano.</p>
+<ul class="mrs-campioni">
+@CAMPIONI_TUTTI@
+</ul>
+<ul class="mrs-lista">
+<li><strong>Blu del sito</strong> è tutto ciò che si può toccare: link, pulsanti, chip attive. <strong>Blu del sito, scuro</strong> è per titoli e numeri, e per lo stato «sopra» di link e pulsanti. <strong>Blu del sito, velatura</strong> è il fondo di box e indici.</li>
+<li><strong>Verde</strong> per «va bene, scelto, stanotte»; <strong>ambra</strong> per l'attenzione; <strong>rosso Lilibeo</strong> solo per errori, divieti e dati critici. Un colore non dice mai da solo qualcosa: c'è sempre una parola o un segno.</li>
+<li><strong>Linee</strong> è decorativo: non ci si scrive e non fa da bordo a un controllo (lì serve il grigio).</li>
+<li>I blu dello stemma (blu istituzionale, blu stemma, azzurro scudo, velatura) sono per slide, documenti e grafiche: nelle pagine web non si usano. Li trovi nel media kit.</li>
+<li>I colori propri di una linea di autobus o di un tipo di rifiuto si passano con <code>--c</code>: se ci va sopra testo bianco, il contrasto dev'essere almeno 4,5:1.</li>
+</ul>
+
+<h2 class="mrs-h2" id="k-testi">Caratteri e testi</h2>
+<p class="mrs-p">Sul sito il carattere è Titillium Web, quello dei servizi pubblici italiani: il kit usa quello già caricato dal sito, senza collegarsi a servizi esterni. Nei documenti e nelle slide restano Georgia e Arial.</p>
+<div class="mrs-card">
+<h2 class="mrs-h2" style="margin-top:8px">Titolo di sezione h2, 24 px</h2>
+<h3 class="mrs-h3">Sottotitolo h3, 20 px</h3>
+<h3 class="mrs-h4">Titoletto h4 con la barra blu, 18 px</h3>
+<p class="mrs-p">Paragrafo, 18 px su 28 (16 su 24 sul telefono), largo quanto la colonna del sito, come la descrizione di Municipium sopra. <a href="#k-testi">Un link</a> è blu, semigrassetto e sottolineato; nei testi fitti e nelle tabelle si usa il <a href="#k-testi" class="mrs-link-quieto">link quieto</a>.</p>
+<p class="mrs-nota">Nota, 14 px in grigio: fonti, avvertenze, dettagli secondari. È la misura più piccola.</p>
+<p class="mrs-etichetta">Etichetta maiuscola, 14 px</p>
+<p style="margin:0">Un codice da copiare: <span class="mrs-codice">00139550818</span></p>
+</div>
+<div class="mrs-tabella"><table><caption class="mrs-vis-nascosto">Classi di testo</caption><thead><tr><th scope="col">Classe</th><th scope="col">A che cosa serve</th></tr></thead><tbody>
+<tr><td><code>mrs-titoletto</code></td><td><span class="mrs-titoletto">Titoletto in grassetto, 16 px</span>Il nome di un elemento dentro una scheda o un risultato, senza farne un titolo della pagina.</td></tr>
+<tr><td><code>mrs-tenue</code></td><td>Testo secondario in grigio, <span class="mrs-tenue">come questo</span>, alla misura del testo intorno.</td></tr>
+<tr><td><code>mrs-piccolo</code></td><td><span class="mrs-piccolo">Testo a 14 px su 20, la misura più piccola: righe di dettaglio sotto un risultato.</span></td></tr>
+<tr><td><code>mrs-a-capo</code></td><td>Va a capo anche dentro le parole lunghe (indirizzi web, codici), così non esce dallo schermo del telefono.</td></tr>
+<tr><td><code>mrs-blocco</code></td><td>Mette un pezzo di testo su una riga sua.</td></tr>
+<tr><td><code>mrs-separa</code></td><td>Una linea sottile sopra, per separare due parti della stessa scheda.</td></tr>
+<tr><td><code>mrs-fondo</code></td><td><span class="mrs-fondo mrs-blocco">Un fondo azzurro leggero per un riquadro dentro una scheda.</span></td></tr>
+</tbody></table></div>
+<h3 class="mrs-h3">Come si scrive</h3>
+<ul class="mrs-lista">
+<li>Dai del tu, usa la forma attiva e vai al punto: «Scarica il verticale», non «È possibile procedere al download».</li>
+<li>Maiuscola solo all'inizio della frase e nei nomi propri. Il maiuscolo è riservato alle etichette di due o tre parole.</li>
+<li>Date: <span class="mrs-num">22 novembre 2026</span>. Orari: <span class="mrs-num">8:00–14:00</span>. Numeri: <span class="mrs-num">80.065</span>, <span class="mrs-num">7088</span>, <span class="mrs-num">243,5 km²</span>, «circa 80 mila».</li>
+<li>Telefoni con il prefisso e il link: <a href="tel:+390923993111" style="white-space:nowrap">+39 0923 993111</a>. Indirizzi: via Garibaldi 30, 91025, Marsala.</li>
+<li>Le sigle si sciolgono la prima volta: Ufficio relazioni con il pubblico (URP). «La sindaca», «persone con disabilità».</li>
+<li>Il nome dell'aeroporto è sempre «Aeroporto Vincenzo Florio».</li>
+</ul>
+
+<h2 class="mrs-h2" id="k-componenti">Componenti</h2>
+
+<h3 class="mrs-h3">Contenitori</h3>
+<div class="mrs-box"><p class="mrs-label">mrs-box</p><p class="mrs-p">Fondo azzurro chiaro (blu-velatura): ospita ricerche e filtri. È il primo blocco dopo il titolo di sezione.</p></div>
+<div class="mrs-griglia">
+<div class="mrs-card mrs-card--blu"><div class="mrs-card-testa"><h3 class="mrs-h3">mrs-card --blu</h3><button type="button" class="mrs-btn--testo" data-apri="Vedi i giorni" data-chiudi="Nascondi i giorni" aria-expanded="false" aria-controls="k-dem1">Vedi i giorni</button></div><p class="mrs-nota">Scheda bianca con bordo in alto blu stemma: uffici, zone, loghi.</p><div id="k-dem1" hidden><p class="mrs-p" style="margin-top:12px">Contenuto aperto con il pulsante mostra/nascondi del kit.</p></div></div>
+<div class="mrs-card mrs-card--verde"><h3 class="mrs-h3">mrs-card --verde</h3><ul class="mrs-lista mrs-lista--si"><li>Con <code>mrs-lista--si</code>: cosa fare.</li></ul></div>
+<div class="mrs-card mrs-card--rosso"><h3 class="mrs-h3">mrs-card --rosso</h3><ul class="mrs-lista mrs-lista--no"><li>Con <code>mrs-lista--no</code>: cosa non fare.</li></ul></div>
+<div class="mrs-card mrs-card--linea" style="--c:#b0303e"><div class="mrs-riga-apri"><span class="mrs-badge mrs-badge--grande" style="--c:#b0303e">1</span><span style="flex:1 1 auto;min-width:0"><span style="display:block;font-weight:700">mrs-card --linea</span><span class="mrs-nota">Bordo sinistro nel colore <code>--c</code></span></span></div></div>
+</div>
+<div class="mrs-griglia mrs-griglia--stretta">
+<div class="mrs-tile"><p class="mrs-etichetta">mrs-tile</p><p class="mrs-cifra">30.369</p><p class="mrs-nota">residenti in centro</p></div>
+<div class="mrs-tile mrs-tile--blu"><p class="mrs-etichetta">mrs-tile --blu</p><p class="mrs-cifra">91%</p><p class="mrs-nota">entro 10 minuti</p></div>
+<div class="mrs-tile mrs-tile--blu"><p class="mrs-etichetta">Dato critico</p><p class="mrs-cifra mrs-cifra--critica">16</p><p class="mrs-nota">mrs-cifra--critica, al massimo due per pagina</p></div>
+</div>
+<div class="mrs-griglia">
+<div class="mrs-card"><p class="mrs-etichetta">mrs-figura --bianco</p><div class="mrs-figura mrs-figura--bianco"><img src="@FILE:anteprima-stemma@" alt="Stemma della Città di Marsala" width="260" height="408" loading="lazy"></div><p class="mrs-nota">Un logo o una foto, centrati, con il fondo che ne mostra i bordi.</p></div>
+</div>
+
+<h3 class="mrs-h3">Avvisi</h3>
+<div class="mrs-avviso"><p><strong>mrs-avviso</strong> (ambra, predefinito): attenzione, regole da rispettare, «verifica la segnaletica».</p></div>
+<div class="mrs-avviso mrs-avviso--verde"><p class="mrs-avviso-titolo">mrs-avviso --verde</p><p class="mrs-evidenza">Stasera dalle 21:00, entro le 6:00 di domani</p><p>La risposta alla domanda della pagina: cosa esporre, stanotte, la sede più vicina.</p></div>
+<div class="mrs-avviso mrs-avviso--blu"><p class="mrs-sovra">Avviso temporaneo</p><p class="mrs-evidenza">mrs-avviso --blu, con data-dal e data-fino</p><p>Si aggiunge <code>hidden</code> all'elemento: il kit lo mostra solo nelle date indicate e lo toglie quando scade. Senza date è una nota utile, non urgente (<code>--info</code> è lo stesso stile).</p></div>
+<div class="mrs-avviso mrs-avviso--rosso"><p class="mrs-avviso-titolo">mrs-avviso --rosso</p><p>Solo per errori: «la mappa non è disponibile», «nessun dato».</p></div>
+
+<h3 class="mrs-h3">Pulsanti e chip</h3>
+<div class="mrs-azioni"><a class="mrs-btn" href="#k-componenti">mrs-btn</a><button type="button" class="mrs-btn mrs-btn--secondario">mrs-btn --secondario</button><button type="button" class="mrs-btn mrs-btn--verde">mrs-btn --verde</button><button type="button" class="mrs-btn mrs-btn--secondario mrs-btn--piccolo">--piccolo</button><button type="button" class="mrs-btn--testo">mrs-btn--testo</button><a class="mrs-tel" href="tel:+390923993111">Chiama +39 0923 993111</a></div>
+<div class="mrs-chips" id="k-chips" role="group" aria-label="Esempio di chip"><button type="button" class="mrs-chip" aria-pressed="true">Tutte</button><button type="button" class="mrs-chip" aria-pressed="false" style="--c:#b0303e"><i></i>Linea 1</button><button type="button" class="mrs-chip" aria-pressed="false">Attività<small>(5)</small></button><button type="button" class="mrs-chip" aria-pressed="false">Sab → Dom<small>stanotte</small></button></div>
+<p class="mrs-nota">Un solo pulsante pieno per blocco: è l'azione principale. Le chip sono <code>&lt;button class="mrs-chip" aria-pressed&gt;</code>: lo stato attivo è nel CSS, lo script cambia solo <code>aria-pressed</code> (c'è <code>MRS.premi</code>). Il colore proprio va in <code>--c</code>. Prova con il tasto Tab: l'anello nero e bianco è lo stesso del resto del sito.</p>
+
+<h3 class="mrs-h3">Etichette</h3>
+<div class="mrs-tags" style="margin-bottom:8px"><span class="mrs-tag"><i class="mrs-pallino" style="--c:#8b4a14"></i>Organico</span><span class="mrs-tag"><i class="mrs-pallino" style="--c:#1e8a3c"></i>Vetro e metalli<small>una settimana sì e una no</small></span><span class="mrs-tag mrs-tag--info mrs-num">0:00–6:00</span><span class="mrs-tag mrs-tag--verde">Aperto adesso, chiude alle 13:00</span><span class="mrs-tag mrs-tag--ambra">Su appuntamento</span></div>
+<p style="margin:0 0 8px"><span class="mrs-badge">1</span> <span class="mrs-badge" style="--c:var(--mrs-verde)">A</span> <span class="mrs-badge mrs-badge--grande" style="--c:#6a4a9e">8/13</span> <span class="mrs-badge">Lun → Mar</span> <span class="mrs-sigla">s</span> <span class="mrs-sigla mrs-sigla--ambra">scolastica</span></p>
+<p style="margin:0 0 4px"><span class="mrs-ora">6:25</span><span class="mrs-ora mrs-ora--ambra">8:00<sup>s</sup></span><span class="mrs-ora mrs-ora--info">10:40<sup>v</sup></span><span class="mrs-ora mrs-ora--verde">12:50</span></p>
+<p class="mrs-nota"><code>mrs-tag</code> si legge e basta (rifiuto, orario, stato); <code>mrs-badge</code> è una sigla piena (linea, zona, notte); <code>mrs-ora</code> è l'orario di una corsa.</p>
+
+<h3 class="mrs-h3">Moduli, elenchi, passi e tabelle</h3>
+<div class="mrs-box">
+<label class="mrs-label" for="k-in">mrs-label e mrs-input</label>
+<input id="k-in" class="mrs-input" type="text" placeholder="per esempio Garibaldi" autocomplete="off">
+<p class="mrs-stato" role="status" aria-live="polite">mrs-stato: «2 vie trovate: scegli la tua.»</p>
+<label class="mrs-label" for="k-sel" style="margin-top:12px">mrs-select <small>(facoltativo)</small></label>
+<select id="k-sel" class="mrs-select"><option>Scegli la contrada</option><option>Strasatti</option></select>
+</div>
+<ul class="mrs-elenco">
+<li class="mrs-riga"><span class="mrs-riga-chiave">Lunedì</span><div class="mrs-riga-corpo">mrs-elenco / mrs-riga: chiave a sinistra, contenuto a destra</div></li>
+<li class="mrs-riga mrs-riga--oggi"><span class="mrs-riga-chiave">Martedì<small>oggi</small></span><div class="mrs-riga-corpo">mrs-riga --oggi, verde chiaro</div><span class="mrs-riga-coda mrs-tag mrs-tag--info mrs-num">22:00–6:00</span></li>
+<li><button type="button" class="mrs-riga-btn"><strong style="color:var(--mrs-blu)">mrs-riga-btn</strong> <span class="mrs-nota" style="display:inline">· una riga che si tocca (risultati di ricerca)</span></button></li>
+</ul>
+<ol class="mrs-passi">
+<li><strong class="mrs-passo-titolo">mrs-passi</strong>Una procedura in ordine: ogni passo ha un titolo breve (<code>mrs-passo-titolo</code>) e una o due frasi.</li>
+<li><strong class="mrs-passo-titolo">Dove si usa</strong>«Come chiedere il patrocinio», «Come si paga», «Cosa succede dopo».</li>
+</ol>
+<div class="mrs-tabella"><table><caption class="mrs-vis-nascosto">Esempio di tabella</caption><thead><tr><th scope="col">Zona</th><th scope="col" class="mrs-dx">Residenti</th><th scope="col">Sportello più vicino</th></tr></thead><tbody><tr><td>Strasatti</td><td class="mrs-dx mrs-num">3165</td><td>Delegazione di Strasatti</td></tr><tr><td class="mrs-td--fondo mrs-forte">Centro</td><td class="mrs-dx mrs-num mrs-td--fondo mrs-forte">30.369</td><td class="mrs-td--fondo">Municipio</td></tr></tbody></table></div>
+<p class="mrs-nota">Le tabelle hanno sempre una <code>&lt;caption&gt;</code> (anche nascosta) e <code>scope</code> sulle intestazioni. Le intestazioni di riga (<code>th scope="row"</code>) servono per le schede di dati, come «La Città di Marsala in breve».</p>
+
+<h2 class="mrs-h2" id="k-mappa">Mappa OpenStreetMap</h2>
+<p class="mrs-p">Una sola mappa per tutte le pagine: Leaflet 1.9.4 (caricato una volta, con hash di integrità) e tessere di OpenStreetMap, desaturate perché i segnaposti restino i protagonisti. Niente Google. La mappa si carica solo quando scorre in vista, o quando si preme il pulsante se è chiusa: prima di quel momento la pagina non si collega a nessun servizio esterno.</p>
+<ul class="mrs-lista">
+<li><strong>«La mia posizione»</strong> c'è su tutte le mappe, in alto a destra, ed è spenta finché non la si tocca. Toccandola si accende (pulsante blu, punto «sei qui» che segue chi cammina, cerchio della precisione) e la pagina dice che cosa c'è vicino: la zona di raccolta, il parcometro, la fermata, la sede comunale. Toccandola di nuovo si spegne. Sul telefono resta solo l'icona.</li>
+<li>Sotto ogni mappa il kit scrive da solo lo stesso avviso, uguale in tutte le pagine: «<span data-k-nota-mappa></span>» Non si scrive a mano.</li>
+<li>Gli altri pulsanti sopra la mappa (strati da accendere, «Tutti i bus») si fanno con <code>MRS.pulsanteMappa</code>, così hanno lo stesso aspetto; se accendono o spengono qualcosa usano <code>aria-pressed</code>.</li>
+<li>I messaggi brevi («Fermata più vicina: …») compaiono nella nuvoletta blu in fondo alla mappa, letta anche dai lettori di schermo.</li>
+<li>Fuori dalla mappa, per esempio sotto una ricerca, «Usa la mia posizione» è un pulsante secondario con la stessa icona, fatto con <code>MRS.usaPosizione</code>: stessi messaggi, stesso avviso sulla posizione. Se la risposta può essere sbagliata (una via lunga, un confine tra zone), la pagina propone anche le alternative vicine.</li>
+<li>Un pulsante «Vedi sulla mappa» non ha bisogno di script: basta <code>data-mappa-punto="3"</code> (il numero del segnaposto) e, se nella pagina ci sono più mappe, <code>data-mappa-canvas="id della mappa"</code>.</li>
+</ul>
+<div class="mrs-mappa">
+<p class="mrs-label">mrs-mappa</p>
+<p class="mrs-nota">Segnaposti numerati in blu, verde e ambra; i numeri corrispondono alle schede della pagina.</p>
+<div id="k-mappa-demo" class="mrs-mappa-canvas" role="region" aria-label="Mappa di esempio" tabindex="0"></div>
+</div>
+<button type="button" class="mrs-btn mrs-btn--secondario mrs-btn--piccolo" data-mappa-apri="k-mappa-chiusa" data-chiudi="Nascondi la mappa" aria-expanded="false">Mostra la mappa (mappa chiusa)</button>
+<div id="k-mappa-chiusa" class="mrs-mappa" hidden style="margin-top:12px"><p class="mrs-nota">Una linea GeoJSON con tooltip.</p><div id="k-mappa-demo2" class="mrs-mappa-canvas" role="region" aria-label="Seconda mappa di esempio" tabindex="0"></div></div>
+<div class="mrs-card" style="margin-top:16px">
+<p class="mrs-etichetta">Codice</p>
+<pre class="k-codice">&lt;div class="mrs-mappa"&gt;
+  &lt;p class="mrs-label"&gt;Titolo della mappa&lt;/p&gt;
+  &lt;div id="xx-mappa" class="mrs-mappa-canvas" role="region" aria-label="Mappa di …" tabindex="0"&gt;&lt;/div&gt;
+  &lt;!-- l'avviso sotto la mappa lo scrive il kit --&gt;
+&lt;/div&gt;
+…
+var m = MRS.mappa("xx-mappa", {
+  punti: [{lat:37.7983, lon:12.4339, nome:"Municipio", testo:"1", html:"&lt;p&gt;Via Garibaldi 30&lt;/p&gt;"}],
+  linee: geojson,            // facoltativo: FeatureCollection di LineString, properties.nome
+  adatta: true,              // inquadra punti e linee
+  quando: "visibile",        // o "subito"
+  pronto: function(ctx){ /* ctx.L, ctx.mappa, ctx.strato, ctx.marcatori, ctx.puntoScelto(i), ctx.avvisa(testo) */ },
+  /* «La mia posizione»: alla prima posizione, che cosa c'è vicino (posizione:false la toglie, ma serve un buon motivo) */
+  suPosizione: function(ctx, qui, precisione, lontano){
+    return {messaggio: "Sede più vicina: Municipio, a " + MRS.distanzaTesto(MRS.distanza(qui, [37.7983, 12.4339])), inquadra: [[37.7983, 12.4339]]};
+  },
+  suPosizioneSpenta: function(ctx){ /* togli dalla legenda «la tua posizione» */ }
+});
+m.quando(function(ctx){ MRS.pulsanteMappa(ctx, {testo: "Tutto il territorio", azione: function(){ ctx.mappa.setView([37.79, 12.47], 11); }}); });
+m.mostra(0);                 // porta la pagina sulla mappa e apre il segnaposto 0
+&lt;button type="button" class="mrs-btn mrs-btn--secondario mrs-btn--piccolo" data-mappa-punto="1"&gt;Vedi sulla mappa&lt;/button&gt;</pre>
+</div>
+
+<h2 class="mrs-h2" id="k-script">Funzioni comuni (MRS)</h2>
+<div class="mrs-tabella"><table><caption class="mrs-vis-nascosto">Funzioni del kit</caption><thead><tr><th scope="col">Funzione</th><th scope="col">Cosa fa</th></tr></thead><tbody>
+<tr><td><code>MRS.oggi()</code></td><td>Data di oggi in ora italiana, «AAAA-MM-GG».</td></tr>
+<tr><td><code>MRS.data(d, {giorno})</code></td><td>Data per esteso: «22 novembre 2026», con <code>giorno:true</code> «domenica 22 novembre 2026».</td></tr>
+<tr><td><code>MRS.numero(n, decimali)</code></td><td>Numero all'italiana: 80.065 · 7088 · 243,5; «—» se il dato manca.</td></tr>
+<tr><td><code>MRS.euro(n)</code></td><td>Importo con l'euro davanti: € 480.000 · € 16,75 milioni · −€ 1200.</td></tr>
+<tr><td><code>MRS.ora(x)</code></td><td>Orario come lo vuole il design system: «06.35», «6:35» o 395 minuti diventano «6:35».</td></tr>
+<tr><td><code>MRS.distanza(a, b)</code>, <code>MRS.distanzaTesto(m)</code></td><td>Metri in linea d'aria tra due punti <code>[lat, lon]</code>, e la stessa distanza scritta: «350 m», «1,2 km».</td></tr>
+<tr><td><code>MRS.esc(testo)</code></td><td>Rende sicuro un testo da inserire nell'HTML.</td></tr>
+<tr><td><code>MRS.norm(testo)</code></td><td>Testo per le ricerche: minuscolo, senza accenti né punteggiatura.</td></tr>
+<tr><td><code>MRS.conTel(testo)</code></td><td>Rende cliccabili i numeri di telefono dentro un testo, scritti con il +39 davanti.</td></tr>
+<tr><td><code>MRS.premi(chip, scelta)</code></td><td>Imposta <code>aria-pressed</code> su un gruppo di chip.</td></tr>
+<tr><td><code>MRS.copia(testo)</code></td><td>Copia negli appunti; ritorna una Promise con vero o falso.</td></tr>
+<tr><td><code>MRS.colore(nome)</code></td><td>Il valore di un colore del kit, per esempio <code>MRS.colore("verde")</code>: così gli script non riscrivono i codici.</td></tr>
+<tr><td><code>MRS.ricerca(opzioni)</code></td><td>Ricerca con l'elenco dei risultati, uguale in tutte le pagine: l'elenco compare mentre si scrive, Invio sceglie il primo, freccia giù entra nell'elenco, Esc lo chiude; se un solo risultato è proprio il testo scritto, si sceglie da solo. Opzioni: <code>input</code>, <code>elenco</code> (<code>ul.mrs-elenco</code>), <code>stato</code> (<code>p.mrs-stato</code>), <code>cerca(testo)</code> → <code>[{testo, nota, valore, esatto}]</code>, <code>scegli(valore)</code>, <code>nessuno</code>.</td></tr>
+<tr><td><code>MRS.chips(box, voci, scelto, su)</code></td><td>Gruppo di chip a scelta singola per i filtri: <code>voci = [{v, t, n}]</code>, <code>su(valore)</code> alla scelta.</td></tr>
+<tr><td><code>MRS.tabella(box, colonne, righe, ordine)</code></td><td>Tabella ordinabile toccando il titolo di una colonna (con <code>aria-sort</code>); ritorna <code>{righe(nuove)}</code> per ridisegnarla dopo un filtro.</td></tr>
+<tr><td><code>MRS.cifre(box, voci)</code></td><td>Riquadri con un numero chiave dentro una <code>mrs-griglia</code>: <code>voci = [{t, v, n}]</code>.</td></tr>
+<tr><td><code>MRS.fonti(registro)</code></td><td>Collega i nomi delle fonti ai loro indirizzi nelle righe <code>mrs-fonti</code>: ritorna <code>{html(testo), collega()}</code>. Il registro è lo stesso in tutte le pagine del Marsala Hub.</td></tr>
+<tr><td><code>MRS.mappa(canvas, opzioni)</code></td><td>Crea la mappa OpenStreetMap con «La mia posizione» e l'avviso; ritorna <code>{apri(), quando(f), mostra(i), ctx}</code>.</td></tr>
+<tr><td><code>MRS.posizione(ctx, opzioni)</code></td><td>«La mia posizione» (acceso / spento) su una mappa Leaflet fatta a parte, come quella degli autobus.</td></tr>
+<tr><td><code>MRS.pulsanteMappa(ctx, o)</code></td><td>Pulsante in alto a destra sulla mappa: <code>{id, icona, testo, titolo, premuto, azione}</code>.</td></tr>
+<tr><td><code>MRS.NOTA_MAPPA</code></td><td>Il testo dell'avviso che il kit scrive sotto ogni mappa.</td></tr>
+<tr><td><code>MRS.ore(testo)</code></td><td>Orari per le righe <code>ul.mrs-orari</code> (<code>&lt;li&gt;&lt;span&gt;giorni&lt;/span&gt;&lt;strong&gt;ore&lt;/strong&gt;&lt;/li&gt;</code>): ogni fascia, come «7:00–13:00», resta intera; in una scheda stretta le ore vanno sotto i giorni invece di uscire dal bordo.</td></tr>
+<tr><td><code>MRS.usaPosizione(pulsante, {su, avvisa})</code></td><td>«Usa la mia posizione» fuori dalla mappa, per esempio sotto una ricerca: chiede la posizione una volta, mette l'icona nel pulsante e sotto l'avviso sulla posizione (<code>MRS.NOTA_POSIZIONE</code>), con gli stessi messaggi della mappa. Nella pagina dei rifiuti sceglie la via più vicina e propone le altre.</td></tr>
+<tr><td><code>MRS.pin({colore, testo})</code></td><td>Icona del segnaposto (serve dentro <code>pronto</code>).</td></tr>
+<tr><td><code>MRS.osm(lat, lon, zoom)</code></td><td>Link alla posizione su openstreetmap.org.</td></tr>
+<tr><td>automatico</td><td>Avvisi con <code>data-dal</code>/<code>data-fino</code>; pulsanti <code>data-apri</code>/<code>data-chiudi</code> + <code>aria-controls</code>; pulsanti <code>data-mappa-apri</code>; pulsanti «Vedi sulla mappa» con <code>data-mappa-punto</code>; pulsanti <code>data-copia</code> + <code>data-copia-stato</code>.</td></tr>
+</tbody></table></div>
+<div class="mrs-card">
+<p class="mrs-etichetta">Prova</p>
+<p class="mrs-p" id="k-copia-testo">Marsala, circa 80 mila abitanti, sei su dieci nelle contrade.</p>
+<button type="button" class="mrs-btn mrs-btn--secondario mrs-btn--piccolo" data-copia="k-copia-testo" data-copia-stato="k-copia-stato">Copia il testo</button>
+<p class="mrs-stato" id="k-copia-stato" role="status" aria-live="polite"></p>
+</div>
+
+<h2 class="mrs-h2" id="k-slide">Web e slide: le corrispondenze</h2>
+<p class="mrs-p">Pagine, documenti e presentazioni usano le stesse regole e gli stessi colori di stato; cambiano i caratteri, i nomi dei componenti e i blu: sul web quelli del sito, nelle slide quelli dello stemma.</p>
+<div class="mrs-tabella"><table><caption class="mrs-vis-nascosto">Corrispondenze tra il kit e il template istituzionale</caption><thead><tr><th scope="col">Sul web (kit)</th><th scope="col">Nel template PowerPoint</th></tr></thead><tbody>
+<tr><td><code>mrs-etichetta</code>, <code>mrs-sovra</code></td><td>Occhiello: Arial grassetto 11 pt, maiuscolo, blu stemma</td></tr>
+<tr><td>Blu del sito: <code>--mrs-blu</code>, <code>--mrs-blu-scuro</code>, <code>--mrs-blu-velatura</code></td><td>Blu dello stemma: blu stemma, blu istituzionale, velatura</td></tr>
+<tr><td><code>mrs-h2</code> con il filetto blu</td><td>Titolo della slide in Georgia 28 pt con il filetto sotto</td></tr>
+<tr><td><code>mrs-tile</code> e <code>mrs-cifra</code></td><td>Riquadro «numero chiave»: Georgia 40 pt su velatura</td></tr>
+<tr><td><code>mrs-avviso</code></td><td>Riquadro messaggio: bianco su blu istituzionale, uno per slide</td></tr>
+<tr><td><code>mrs-passi</code></td><td>Layout «Cronologia»</td></tr>
+<tr><td><code>mrs-tabella</code></td><td>Tabella con intestazione blu istituzionale e righe alterne in velatura</td></tr>
+<tr><td><code>mrs-fonti</code></td><td>Campo «Fonte» in basso, 10 pt in grigio</td></tr>
+<tr><td>Titillium Web</td><td>Georgia (titoli e numeri) e Arial (testi)</td></tr>
+</tbody></table></div>
+
+<h2 class="mrs-h2" id="k-checklist">Controlli prima di pubblicare</h2>
+<ul class="mrs-lista mrs-lista--si">
+<li>Titolo, descrizione e argomento sono nei campi della pagina su Municipium, non nell'HTML; lo stile del kit è la prima cosa dentro il contenitore; l'indice ha tutte le <code>h2</code>; in fondo ci sono le fonti, con una data solo dove serve a leggere i dati.</li>
+<li>La pagina si prova con il CSS del sito sotto (Bootstrap Italia dà a <code>p</code>, <code>ul</code> ed etichette misure e rientri suoi, e un anello di fuoco con !important): il kit lo neutralizza, ma un elenco o un orario scritti a mano possono ancora uscire dal riquadro.</li>
+<li>Ogni mappa ha «La mia posizione» (spenta finché non si tocca) e l'avviso del kit, una volta sola; le ricerche usano <code>MRS.ricerca</code>, i filtri <code>MRS.chips</code>, le tabelle da ordinare <code>MRS.tabella</code>.</li>
+<li>Nessun colore scritto a mano, nessun testo sotto i 14 px, nessuna mappa Google, nessun carattere o script caricato da altri siti oltre a Leaflet e OpenStreetMap.</li>
+<li>Chip e pulsanti sono <code>&lt;button&gt;</code>; i «mostra/nascondi» hanno <code>aria-expanded</code> e <code>aria-controls</code>; gli esiti dinamici hanno <code>aria-live</code>; le immagini hanno un testo alternativo; le tabelle una <code>caption</code>.</li>
+<li>Un'informazione non è mai data solo dal colore: c'è una parola, un numero o un segno.</li>
+<li>Provata a 390 px di larghezza (telefono), ingrandita al 400% e con la sola tastiera (Tab, Invio, Spazio).</li>
+<li>Date, orari («8:30–13:00»), importi («€ 1,20»), numeri e telefoni («+39 0923 993111») scritti come sopra; sigle sciolte la prima volta; «Aeroporto Vincenzo Florio».</li>
+<li>Dati in testa allo script, commentati; coordinate verificate sulla mappa.</li>
+</ul>
+
+<p class="mrs-fonti">Kit MRS v@VERSIONE@, parte web del design system della Città di Marsala. Riferimenti: Linee guida di design per i siti internet e i servizi digitali della PA (AgID, 2022); design system .italia di Designers Italia (colori, tipografia, spaziature, linguaggio, accessibilità). Pagine che usano il kit: Trasporto pubblico locale, Sosta a pagamento, Raccolta dei rifiuti, Spazzamento delle strade, Dove si fa?, Servizi e contrade, Mappa della città, Partecipazione, Indicatori, Marsala in chiaro, Dati aperti, Media kit e Marsala Hub.</p>
+
+</div>
+<script>
+(function(){
+"use strict";
+if (!window.MRS) return;
+var chips=document.querySelectorAll("#k-chips .mrs-chip");
+Array.prototype.forEach.call(document.querySelectorAll("[data-k-nota-mappa]"),function(s){s.textContent=MRS.NOTA_MAPPA});
+Array.prototype.forEach.call(chips,function(b){b.addEventListener("click",function(){MRS.premi(chips,b)})});
+MRS.mappa("k-mappa-demo",{punti:[
+ {lat:37.79829,lon:12.43386,nome:"Municipio",testo:"1",html:"<p>Via Garibaldi 30</p>"},
+ {lat:37.80395,lon:12.43820,nome:"Ex Tribunale",testo:"2",html:"<p>Piazza Paolo Borsellino</p>"},
+ {lat:37.800083,lon:12.43469,nome:"Biblioteca Struppa",testo:"A",colore:MRS.colore("verde")},
+ {lat:37.80250,lon:12.45640,nome:"Formula Ambiente",testo:"F",colore:MRS.colore("ambra")}],adatta:true,maxZoomAdatta:15});
+MRS.mappa("k-mappa-demo2",{centro:[37.7965,12.4400],zoom:15,adatta:true,linee:{type:"FeatureCollection",features:[{type:"Feature",properties:{nome:"Corso Calatafimi"},geometry:{type:"LineString",coordinates:[[12.4445,37.7937],[12.4475,37.7925],[12.4500,37.7916]]}}]}});
+})();
+</script>
