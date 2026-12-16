@@ -6,27 +6,29 @@ Qui ci sono solo le pagine già pubblicate sul sito, più la guida del kit. L'el
 
 In ogni pagina i dati da aggiornare stanno all'inizio dello script, nel blocco `DATI DA AGGIORNARE`: per cambiare un orario, un indirizzo o un numero si tocca solo quel blocco.
 
-| File | Titolo su Municipium | Indirizzo | Strumenti del kit |
+| File | Titolo su Municipium | Indirizzo sul sito | Strumenti del kit |
 |---|---|---|---|
-| `trasporto-pubblico.html` | Servizio comunale di trasporto pubblico locale | [page/413680](https://www.comune.marsala.tp.it/it/page/413680) | widget proprio con `MRS.posizione` |
-| `rifiuti.html` | Calendario Raccolta Rifiuti | [page/414618](https://www.comune.marsala.tp.it/it/page/414618) | ricerca, mappa, «Usa la mia posizione» |
-| `spazzamento.html` | Divieti di sosta per pulizia notturna delle strade | [page/414399](https://www.comune.marsala.tp.it/it/page/414399) | ricerca, mappe, chip, «Usa la mia posizione» |
-| `dove-si-fa.html` | Dove si fa? Uffici, sportelli e spazi del Comune | [page/414905](https://www.comune.marsala.tp.it/it/page/414905) | mappa |
-| `uffici-municipio.html` | Dove sono gli uffici del Municipio | [page/municipio](https://www.comune.marsala.tp.it/it/page/municipio) | griglia, elenchi, avvisi, `MRS.ora` |
-| `partecipazione.html` | Partecipazione: incontri e spazi di confronto | [page/partecipazione-incontri-e-spazi-di-confronto](https://www.comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto) | mappa, chip, tabella, cifre |
-| `marsala-hub.html` | Marsala Hub: i servizi della città in un solo posto | [page/marsala-hub](https://www.comune.marsala.tp.it/it/page/marsala-hub) | fonti |
-| `kit-guida-di-stile.html` | Kit pagine | da definire (pagina interna) | tutti |
-| `bandi.html` | Bandi, avvisi e concorsi aperti | page/414416 (pubblicata) | chip, avvisi, elenchi · da completare |
-| `albo-fornitori.html` | Albo fornitori | page/albo-fornitori (415141, pubblicata) | passi, schede · da completare |
-| `disinfestazione.html` | Disinfestazione e derattizzazione | page/disinfestazione-e-derattizzazione (415142, pubblicata) | avvisi, elenchi · da completare |
-| `ncc.html` | Taxi e noleggio con conducente (NCC) | page/taxi-e-noleggio-con-conducente-ncc (415143, pubblicata) | avviso temporaneo, passi · da completare |
-| `imu.html` | IMU | page/imu (415144, pubblicata) | avvisi, tabella, orari · da completare |
-| `tari.html` | TARI | page/tari (415145, pubblicata) | passi, schede, orari · da completare |
-| `carta-identita.html` | Carta d'identità | page/carta-d-identita (415146, pubblicata) | avviso temporaneo, cifre, schede · da completare |
+| `trasporto-pubblico.html` | Servizio comunale di trasporto pubblico locale | [comune.marsala.tp.it/it/page/413680](https://www.comune.marsala.tp.it/it/page/413680) | widget proprio con `MRS.posizione` |
+| `rifiuti.html` | Calendario Raccolta Rifiuti | [comune.marsala.tp.it/it/page/414618](https://www.comune.marsala.tp.it/it/page/414618) | ricerca, mappa, «Usa la mia posizione» |
+| `spazzamento.html` | Divieti di sosta per pulizia notturna delle strade | [comune.marsala.tp.it/it/page/414399](https://www.comune.marsala.tp.it/it/page/414399) | ricerca, mappe, chip, «Usa la mia posizione» |
+| `dove-si-fa.html` | Dove si fa? Uffici, sportelli e spazi del Comune | [comune.marsala.tp.it/it/page/414905](https://www.comune.marsala.tp.it/it/page/414905) | mappa |
+| `uffici-municipio.html` | Dove sono gli uffici del Municipio | [comune.marsala.tp.it/it/page/municipio](https://www.comune.marsala.tp.it/it/page/municipio) | griglia, elenchi, avvisi, `MRS.ora` |
+| `partecipazione.html` | Partecipazione: incontri e spazi di confronto | [comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto](https://www.comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto) | mappa, chip, tabella, cifre |
+| `marsala-hub.html` | Marsala Hub: i servizi della città in un solo posto | [comune.marsala.tp.it/it/page/marsala-hub](https://www.comune.marsala.tp.it/it/page/marsala-hub) | fonti |
+| `kit-guida-di-stile.html` | Kit pagine | non pubblicata (pagina interna) | tutti |
+| `bandi.html` | Bandi, avvisi e concorsi aperti | [comune.marsala.tp.it/it/page/bandi-comune-di-marsala](https://www.comune.marsala.tp.it/it/page/bandi-comune-di-marsala) | chip, avvisi, elenchi · da completare |
+| `albo-fornitori.html` | Albo fornitori | [comune.marsala.tp.it/it/page/albo-fornitori](https://www.comune.marsala.tp.it/it/page/albo-fornitori) | passi, schede · da completare |
+| `disinfestazione.html` | Disinfestazione e derattizzazione | [comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione](https://www.comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione) | avvisi, elenchi · da completare |
+| `ncc.html` | Taxi e noleggio con conducente (NCC) | [comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc](https://www.comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc) | avviso temporaneo, passi · da completare |
+| `imu.html` | IMU | [comune.marsala.tp.it/it/page/imu](https://www.comune.marsala.tp.it/it/page/imu) | avvisi, tabella, orari · da completare |
+| `tari.html` | TARI | [comune.marsala.tp.it/it/page/tari](https://www.comune.marsala.tp.it/it/page/tari) | passi, schede, orari · da completare |
+| `carta-identita.html` | Carta d'identità | [comune.marsala.tp.it/it/page/carta-d-identita](https://www.comune.marsala.tp.it/it/page/carta-d-identita) | avviso temporaneo, cifre, schede · da completare |
 
 Le pagine in anteprima si aprono aggiungendo `?force_preview=true` all'indirizzo.
 
 ## Servizio comunale di trasporto pubblico locale
+
+**Sul sito:** [comune.marsala.tp.it/it/page/413680](https://www.comune.marsala.tp.it/it/page/413680)
 
 Linee, fermate e orari degli autobus urbani, con la posizione dei bus in tempo reale.
 
@@ -39,6 +41,8 @@ Linee, fermate e orari degli autobus urbani, con la posizione dei bus in tempo r
 
 ## Calendario Raccolta Rifiuti
 
+**Sul sito:** [comune.marsala.tp.it/it/page/414618](https://www.comune.marsala.tp.it/it/page/414618)
+
 Si scrive la via o la contrada, oppure si usa «Usa la mia posizione», e la pagina dice la zona, che cosa esporre stasera e i giorni di raccolta.
 
 - Calendari in vigore dal 26 ottobre 2026 (`CASE`, `ATTIVITA`, `VIE`); le vie con calendari diversi per tratto fanno scegliere il tratto in base al numero civico.
@@ -48,6 +52,8 @@ Si scrive la via o la contrada, oppure si usa «Usa la mia posizione», e la pag
 
 ## Divieti di sosta per pulizia notturna delle strade
 
+**Sul sito:** [comune.marsala.tp.it/it/page/414399](https://www.comune.marsala.tp.it/it/page/414399)
+
 Si scrive la via, oppure si usa «Usa la mia posizione», e la pagina dice in quali notti passa la spazzatrice e in che orario c'è il divieto di sosta. In cima, il riquadro «Stanotte» con il numero di vie e gli orari della notte in corso (fino alle 7 del mattino vale ancora la notte prima).
 
 - Vie e orari in `NOTTI`, una riga per notte, scritti come nel calendario («00.00 - 06.00»); la pagina li mostra come «0:00–6:00».
@@ -55,6 +61,8 @@ Si scrive la via, oppure si usa «Usa la mia posizione», e la pagina dice in qu
 - Le vie di ogni notte, in elenco e su una mappa che si apre a richiesta; «La mia posizione» sulla mappa dice se si è a meno di 60 metri da una via con il divieto quella notte, «Usa la mia posizione» sotto la ricerca sceglie la via con il divieto più vicina (entro 80 metri).
 
 ## Dove si fa? Uffici, sportelli e spazi del Comune
+
+**Sul sito:** [comune.marsala.tp.it/it/page/414905](https://www.comune.marsala.tp.it/it/page/414905)
 
 Si cerca una pratica e la pagina dice se si fa da casa (con SPID o CIE) o a quale sportello andare, con orari e autobus.
 
@@ -72,6 +80,8 @@ Si cerca una pratica e la pagina dice se si fa da casa (con SPID o CIE) o a qual
 
 ## Dove sono gli uffici del Municipio
 
+**Sul sito:** [comune.marsala.tp.it/it/page/municipio](https://www.comune.marsala.tp.it/it/page/municipio)
+
 Si tocca quello che si deve fare e la pagina dice a quale porta del cortile andare, a che piano, se l'ufficio è aperto adesso e come telefonare. C'è anche la pianta dei due piani, con le porte e le stanze che si possono toccare.
 
 - Gli uffici sono in `UFFICI`, i pulsanti della schermata iniziale in `BISOGNI`, la pianta in `PALAZZO`. Tutto è nel blocco `DATI DA AGGIORNARE`. La base dei dati è il registro degli uffici tenuto dall'Assessorato, che non è in questo repository perché contiene note di lavoro.
@@ -88,11 +98,15 @@ Si tocca quello che si deve fare e la pagina dice a quale porta del cortile anda
 
 ## Partecipazione: incontri e spazi di confronto
 
+**Sul sito:** [comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto](https://www.comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto)
+
 Dove e quando si tengono gli incontri pubblici, quali spazi di partecipazione sono aperti sul portale di democrazia partecipata e come partecipare.
 
 - Incontri in `INCONTRI`, spazi in `SPAZI`, numeri del portale in `NUMERI`: si aggiornano dopo ogni incontro.
 
 ## Marsala Hub
+
+**Sul sito:** [comune.marsala.tp.it/it/page/marsala-hub](https://www.comune.marsala.tp.it/it/page/marsala-hub)
 
 La pagina che raccoglie i servizi: si sceglie il servizio e si va alla sua pagina.
 
@@ -102,11 +116,23 @@ La pagina che raccoglie i servizi: si sceglie il servizio e si va alla sua pagin
 
 ## Kit pagine (guida di stile)
 
+**Sul sito:** non è pubblicata.
+
 Il catalogo del kit per chi prepara le pagine: com'è fatta una pagina, colori, caratteri, componenti dal vivo, mappe, funzioni `MRS`, corrispondenze tra web e slide, controlli prima di pubblicare. È una pagina interna.
 
 ## Pagine di servizio del riordino
 
 Sette pagine del riordino del sito, scritte il 16 dicembre 2026 dalle fonti ufficiali (notizie e avvisi del sito del Comune, Portale Appalti, Dipartimento delle Finanze, Ministero dell'Interno). Non sono pagine del Marsala Hub.
+
+Indirizzi sul sito:
+
+- Bandi, avvisi e concorsi aperti: [comune.marsala.tp.it/it/page/bandi-comune-di-marsala](https://www.comune.marsala.tp.it/it/page/bandi-comune-di-marsala)
+- Albo fornitori: [comune.marsala.tp.it/it/page/albo-fornitori](https://www.comune.marsala.tp.it/it/page/albo-fornitori)
+- Disinfestazione e derattizzazione: [comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione](https://www.comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione)
+- Taxi e noleggio con conducente (NCC): [comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc](https://www.comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc)
+- IMU: [comune.marsala.tp.it/it/page/imu](https://www.comune.marsala.tp.it/it/page/imu)
+- TARI: [comune.marsala.tp.it/it/page/tari](https://www.comune.marsala.tp.it/it/page/tari)
+- Carta d'identità: [comune.marsala.tp.it/it/page/carta-d-identita](https://www.comune.marsala.tp.it/it/page/carta-d-identita)
 
 - **Sono pubblicate.** Caricate su Municipium il 16 dicembre 2026 (la 414416 aggiornata, le altre sei nuove, id 415141-415146) e pubblicate lo stesso giorno. Impostazioni come le altre pagine del kit: Full Screen acceso, Abilita Social e data di pubblicazione spenti, Tipo «Codice sorgente», un argomento, descrizione breve da `municipium.json`. Se si cambia l'HTML, va ricaricato dal `dist/` nello stesso campo.
 - **Dati ancora da completare, nascosti.** Dove manca un dato c'è un riquadro «Da acquisire» con l'ufficio a cui chiederlo: per la pubblicazione è nascosto (`data-bozza hidden`) e nelle pagine con lo script `BOZZA = false`. Per rivederli in pagina basta togliere `hidden` o mettere `BOZZA = true` in una copia di prova. `dist/MUNICIPIUM.md` dice per ogni pagina quanti dati mancano. Quando un dato arriva: scriverlo nella pagina e togliere il suo riquadro.

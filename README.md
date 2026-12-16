@@ -22,28 +22,28 @@ Stato al 16 dicembre 2026. Nel repository ci sono le pagine già pubblicate sul 
 
 ### Servizi del Marsala Hub
 
-| Pagina | Che cosa fa | Sul sito | File |
+| Pagina | Che cosa fa | Indirizzo sul sito | File |
 |---|---|---|---|
-| [Marsala Hub](https://www.comune.marsala.tp.it/it/page/marsala-hub) | Tutti i servizi in un solo posto, con la ricerca «Che cosa ti serve?» | pubblicata | `marsala-hub.html` |
-| [Servizio comunale di trasporto pubblico locale](https://www.comune.marsala.tp.it/it/page/413680) | Bus in tempo reale, fermate, orari delle linee, coincidenze con treni, pullman e aliscafi | pubblicata | `trasporto-pubblico.html` |
-| [Calendario Raccolta Rifiuti](https://www.comune.marsala.tp.it/it/page/414618) | Scrivi la via o usa la posizione: che cosa esporre stasera e i giorni di raccolta | pubblicata | `rifiuti.html` |
-| [Divieti di sosta per pulizia notturna delle strade](https://www.comune.marsala.tp.it/it/page/414399) | In quali notti passa la spazzatrice nella tua via e in che orario non si parcheggia | pubblicata | `spazzamento.html` |
-| [Dove si fa? Uffici, sportelli e spazi del Comune](https://www.comune.marsala.tp.it/it/page/414905) | Se una pratica si fa da casa o a quale sportello, con orari, autobus e lo sportello più vicino alla tua contrada | pubblicata | `dove-si-fa.html` |
-| [Dove sono gli uffici del Municipio](https://www.comune.marsala.tp.it/it/page/municipio) | A quale porta del cortile andare, a che piano e quando l'ufficio è aperto; è anche la pagina del totem nel cortile | pubblicata | `uffici-municipio.html` |
-| [Partecipazione: incontri e spazi di confronto](https://www.comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto) | Incontri pubblici e spazi di partecipazione aperti | pubblicata | `partecipazione.html` |
-| Kit pagine | Guida di stile e catalogo dei componenti, per chi prepara le pagine | pagina interna | `kit-guida-di-stile.html` |
+| Marsala Hub | Tutti i servizi in un solo posto, con la ricerca «Che cosa ti serve?» | [comune.marsala.tp.it/it/page/marsala-hub](https://www.comune.marsala.tp.it/it/page/marsala-hub) | `marsala-hub.html` |
+| Servizio comunale di trasporto pubblico locale | Bus in tempo reale, fermate, orari delle linee, coincidenze con treni, pullman e aliscafi | [comune.marsala.tp.it/it/page/413680](https://www.comune.marsala.tp.it/it/page/413680) | `trasporto-pubblico.html` |
+| Calendario Raccolta Rifiuti | Scrivi la via o usa la posizione: che cosa esporre stasera e i giorni di raccolta | [comune.marsala.tp.it/it/page/414618](https://www.comune.marsala.tp.it/it/page/414618) | `rifiuti.html` |
+| Divieti di sosta per pulizia notturna delle strade | In quali notti passa la spazzatrice nella tua via e in che orario non si parcheggia | [comune.marsala.tp.it/it/page/414399](https://www.comune.marsala.tp.it/it/page/414399) | `spazzamento.html` |
+| Dove si fa? Uffici, sportelli e spazi del Comune | Se una pratica si fa da casa o a quale sportello, con orari, autobus e lo sportello più vicino alla tua contrada | [comune.marsala.tp.it/it/page/414905](https://www.comune.marsala.tp.it/it/page/414905) | `dove-si-fa.html` |
+| Dove sono gli uffici del Municipio | A quale porta del cortile andare, a che piano e quando l'ufficio è aperto; è anche la pagina del totem nel cortile | [comune.marsala.tp.it/it/page/municipio](https://www.comune.marsala.tp.it/it/page/municipio) | `uffici-municipio.html` |
+| Partecipazione: incontri e spazi di confronto | Incontri pubblici e spazi di partecipazione aperti | [comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto](https://www.comune.marsala.tp.it/it/page/partecipazione-incontri-e-spazi-di-confronto) | `partecipazione.html` |
+| Kit pagine | Guida di stile e catalogo dei componenti, per chi prepara le pagine | non pubblicata (pagina interna) | `kit-guida-di-stile.html` |
 
 ### Pagine di servizio del riordino del sito
 
-| Pagina | Che cosa fa | Sul sito | File |
+| Pagina | Che cosa fa | Indirizzo sul sito | File |
 |---|---|---|---|
-| [Bandi, avvisi e concorsi aperti](https://www.comune.marsala.tp.it/it/page/bandi-comune-di-marsala) | Gli avvisi aperti divisi per chi può partecipare, con le scadenze e il link per fare domanda | pubblicata | `bandi.html` |
-| [Albo fornitori](https://www.comune.marsala.tp.it/it/page/albo-fornitori) | Come iscriversi agli elenchi degli operatori economici sul Portale Appalti | pubblicata | `albo-fornitori.html` |
-| [Disinfestazione e derattizzazione](https://www.comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione) | Calendario degli interventi, cosa fare quando passano, a chi segnalare | pubblicata | `disinfestazione.html` |
-| [Taxi e noleggio con conducente (NCC)](https://www.comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc) | Rinnovo e vidimazione annuale, nuove licenze, ufficio di riferimento | pubblicata | `ncc.html` |
-| [IMU](https://www.comune.marsala.tp.it/it/page/imu) | Scadenze, aliquote, modello F24 e uffici | pubblicata | `imu.html` |
-| [TARI](https://www.comune.marsala.tp.it/it/page/tari) | Come si paga, cosa fare se l'avviso non arriva, portale e sportelli | pubblicata | `tari.html` |
-| [Carta d'identità](https://www.comune.marsala.tp.it/it/page/carta-d-identita) | Prenotazione, cosa portare, costi e dove si fa | pubblicata | `carta-identita.html` |
+| Bandi, avvisi e concorsi aperti | Gli avvisi aperti divisi per chi può partecipare, con le scadenze e il link per fare domanda | [comune.marsala.tp.it/it/page/bandi-comune-di-marsala](https://www.comune.marsala.tp.it/it/page/bandi-comune-di-marsala) | `bandi.html` |
+| Albo fornitori | Come iscriversi agli elenchi degli operatori economici sul Portale Appalti | [comune.marsala.tp.it/it/page/albo-fornitori](https://www.comune.marsala.tp.it/it/page/albo-fornitori) | `albo-fornitori.html` |
+| Disinfestazione e derattizzazione | Calendario degli interventi, cosa fare quando passano, a chi segnalare | [comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione](https://www.comune.marsala.tp.it/it/page/disinfestazione-e-derattizzazione) | `disinfestazione.html` |
+| Taxi e noleggio con conducente (NCC) | Rinnovo e vidimazione annuale, nuove licenze, ufficio di riferimento | [comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc](https://www.comune.marsala.tp.it/it/page/taxi-e-noleggio-con-conducente-ncc) | `ncc.html` |
+| IMU | Scadenze, aliquote, modello F24 e uffici | [comune.marsala.tp.it/it/page/imu](https://www.comune.marsala.tp.it/it/page/imu) | `imu.html` |
+| TARI | Come si paga, cosa fare se l'avviso non arriva, portale e sportelli | [comune.marsala.tp.it/it/page/tari](https://www.comune.marsala.tp.it/it/page/tari) | `tari.html` |
+| Carta d'identità | Prenotazione, cosa portare, costi e dove si fa | [comune.marsala.tp.it/it/page/carta-d-identita](https://www.comune.marsala.tp.it/it/page/carta-d-identita) | `carta-identita.html` |
 
 **Kiosk e pagine esterne.** «Dove sono gli uffici del Municipio» ha anche una versione per il totem DigiKiosk nel cortile del Municipio, con i colori del totem. Si costruisce insieme alle altre pagine (`dist/esterne/digikiosk-uffici-municipio.html`), quindi segue sempre la pagina di Municipium. Istruzioni in [esterne/README.md](esterne/README.md).
 

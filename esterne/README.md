@@ -4,7 +4,7 @@ Versioni delle pagine del progetto per siti che non sono Municipium, come il tot
 
 | File pronto | Pagina di partenza | Dove va |
 |---|---|---|
-| `dist/esterne/digikiosk-uffici-municipio.html` | `uffici-municipio.html` (Dove sono gli uffici del Municipio) | Totem DigiKiosk del Municipio (WordPress/Elementor) |
+| `dist/esterne/digikiosk-uffici-municipio.html` | `uffici-municipio.html` (Dove sono gli uffici del Municipio, [comune.marsala.tp.it/it/page/municipio](https://www.comune.marsala.tp.it/it/page/municipio)) | Totem DigiKiosk del Municipio (WordPress/Elementor) |
 
 ## Che cosa si modifica dove
 
