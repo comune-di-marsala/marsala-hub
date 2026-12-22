@@ -2,6 +2,10 @@
 
 Le versioni sono quelle del kit MRS (`VERSIONE_KIT` in `sistema/sistema.py`). Il kit è copiato dentro ogni pagina: quando cambia, tutte le pagine vanno reincollate su Municipium.
 
+## Pagine · 22 dicembre 2026
+
+- **«Dove si fa?»**: cambio di residenza e cambio di indirizzo si fanno di persona solo nella sede centrale (Anagrafe del Municipio), non nelle delegazioni. Tolto il numero diretto dell'Anagrafe dai contatti e dalla scheda del Municipio: resta il centralino.
+
 ## Pagine · 16 dicembre 2026
 
 - **«Dove si fa?»**: il condono edilizio diventa una voce a sé, allo Sportello unico per l'edilizia (SUE), che ne ha la competenza; «Abusivismo edilizio» resta all'Urbanistica e rimanda al SUE. La ricerca trova il SUE anche con «condono» e «sanatoria».

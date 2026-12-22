@@ -49,7 +49,6 @@
 <h3 id="cm-contatti-t" class="mrs-h3" style="margin:0 0 8px">Contatti</h3>
 <div class="mrs-contatti">
 <a class="mrs-contatto" href="tel:+390923993111"><small>Centralino</small><strong>+39 0923 993111</strong></a>
-<a class="mrs-contatto" href="tel:+390923993325"><small>Anagrafe</small><strong>+39 0923 993325</strong></a>
 <a class="mrs-contatto" href="tel:+390923993371"><small>URP – informazioni</small><strong>+39 0923 993371</strong></a>
 <a class="mrs-contatto" href="tel:+390923993271"><small>URP – informazioni</small><strong>+39 0923 993271</strong></a>
 <a class="mrs-contatto" href="tel:+390923993100"><small>Polizia locale</small><strong>+39 0923 993100</strong></a>
@@ -132,7 +131,7 @@ var SM=[540,780],SP=[930,1020],PCP=[1020,1140],PPM=[540,720],PPP=[900,1080],AA=[
    pianta   : 1 = nella scheda c'è il pulsante per la pagina «Dove sono gli uffici del Municipio» (porte, piani, orari)
    fonte    : pagina del sito da cui vengono i dati, per chi aggiorna */
 var SEDI_FISICHE=[
- {id:"municipio",lat:37.79829,lon:12.43386,tipo:"sportello",d:0,breve:"Municipio",nome:"Municipio",ind:"Via Garibaldi, 30",tel:"0923 993111 (centralino) · Anagrafe 0923 993325",
+ {id:"municipio",lat:37.79829,lon:12.43386,tipo:"sportello",d:0,breve:"Municipio",nome:"Municipio",ind:"Via Garibaldi, 30",tel:"0923 993111 (centralino)",
   giorni:[[MM],[MM,MP],[MM],[MM,MP],[MM],[]],
   nota:"Orari di apertura del palazzo. Agli uffici si entra dalle porte numerate sul cortile; Stato civile e Anagrafe hanno le porte su Via Garibaldi, ai lati del portone. La pianta degli uffici ti dice quale porta e a che piano. Ogni ufficio riceve con il suo orario (vedi sotto); dove l'orario manca, telefona prima.",
   pianta:1,
@@ -315,7 +314,8 @@ var OURP="lun, mer, ven 8:30–13:00; mar e gio 8:30–13:00 e 15:00–17:00"; /
    Leva e certificati storici: come l'Anagrafe, pomeriggio martedì e giovedì (confermato dall'Assessorato, 1/12/2026).
    SUE e SUAP: ricevono lun e mer di mattina e gio di pomeriggio, su appuntamento; il martedì no (confermato dall'Assessorato, 1/12/2026).
    OSU sono le fasce prenotabili su Municipium; la prenotazione è solo online (confermato dall'Assessorato, 9/12/2026).
-   Condono edilizio: è di competenza del SUE, non dell'abusivismo (comunicazione all'Assessorato, 16/12/2026). */
+   Condono edilizio: è di competenza del SUE, non dell'abusivismo (comunicazione all'Assessorato, 16/12/2026).
+   Cambio di residenza e cambio di indirizzo: di persona solo nella sede centrale, non nelle delegazioni; tolto il numero diretto dell'Anagrafe, resta il centralino (comunicazione all'Assessorato, 22/12/2026). */
 var OSU="lun e mer 9:00–12:30; gio 15:30–17:00";
 /* Polizia Locale: orari dei due uffici del Comando (comunicazione scritta del Comando, 10/12/2026); vedi la sede «polizialocale» */
 var OPC="mer 11:00–13:00; gio 17:00–19:00";
@@ -352,8 +352,8 @@ var SERVIZI=[
  {id:"certificati-stato-civile",c:"documenti",n:"Certificati di stato civile (nascita, matrimonio, morte)",url:ANPR,label:"Gratis su ANPR",sedi:[M("Stato civile",{orario:OA,ver:"cartello"})]},
  {id:"autocertificazione",c:"documenti",top:1,n:"Autocertificazione",url:ANPR,label:"Subito su ANPR"},
  /* Residenza */
- {id:"residenza-altro-comune",c:"residenza",top:1,n:"Cambio di residenza da un altro comune",url:ANPR,label:"Online su ANPR",sedi:ANAG},
- {id:"cambio-indirizzo",c:"residenza",top:1,n:"Cambio di indirizzo dentro il comune",url:ANPR,label:"Online su ANPR",sedi:ANAG},
+ {id:"residenza-altro-comune",c:"residenza",top:1,n:"Cambio di residenza da un altro comune",url:ANPR,label:"Online su ANPR",sedi:[{s:"municipio",uff:"Anagrafe",orario:OA,ver:"cartello"}],nota:"Di persona solo nella sede centrale, all'Anagrafe del Municipio: non nelle delegazioni."},
+ {id:"cambio-indirizzo",c:"residenza",top:1,n:"Cambio di indirizzo dentro il comune",url:ANPR,label:"Online su ANPR",sedi:[{s:"municipio",uff:"Anagrafe",orario:OA,ver:"cartello"}],nota:"Di persona solo nella sede centrale, all'Anagrafe del Municipio: non nelle delegazioni."},
  {id:"rettifica-dati",c:"residenza",n:"Rettifica dei dati anagrafici",url:ANPR,label:"Online su ANPR",sedi:[{s:"municipio",uff:"Anagrafe",orario:OA}]},
  {id:"domicilio-digitale",c:"residenza",n:"Domicilio digitale (PEC)",url:ANPR,label:"Online su ANPR"},
  {id:"convivenza",c:"residenza",n:"Convivenza di fatto",url:ST+"/activity/52",label:"Sportello telematico",sedi:[{s:"municipio",uff:"Anagrafe",orario:OA}]},
