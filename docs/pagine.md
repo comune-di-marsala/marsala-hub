@@ -47,7 +47,7 @@ Si scrive la via o la contrada, oppure si usa «Usa la mia posizione», e la pag
 
 - Calendari in vigore dal 26 ottobre 2026 (`CASE`, `ATTIVITA`, `VIE`); le vie con calendari diversi per tratto fanno scegliere il tratto in base al numero civico.
 - «Usa la mia posizione» usa i punti delle vie in `comuni/punti_vie.js` (generati da uno strumento che non è nel repository: vedi [sviluppo.md](sviluppo.md#i-dati-comuni)).
-- Ingombranti, centri di raccolta con mappa e orari (`CENTRI`), pannolini e pannoloni, segnalazione dei rifiuti abbandonati.
+- Ingombranti, centri di raccolta con mappa e orari (`CENTRI`), pannolini e pannoloni (la richiesta si fa all'URP, comunicazione del 22/12/2026; gli orari dell'URP devono essere uguali a quelli di «Dove si fa?»), segnalazione dei rifiuti abbandonati.
 - In fondo, «Più dettagli su Cruscotto Italia»: raccolta differenziata e rifiuti per abitante (ISPRA) nella sezione Territorio, e rimando agli Indicatori di Marsala (pagina non ancora pubblicata).
 
 ## Divieti di sosta per pulizia notturna delle strade

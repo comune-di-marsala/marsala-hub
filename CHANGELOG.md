@@ -5,6 +5,7 @@ Le versioni sono quelle del kit MRS (`VERSIONE_KIT` in `sistema/sistema.py`). Il
 ## Pagine · 22 dicembre 2026
 
 - **«Dove si fa?»**: cambio di residenza e cambio di indirizzo si fanno di persona solo nella sede centrale (Anagrafe del Municipio), non nelle delegazioni. Tolto il numero diretto dell'Anagrafe dai contatti e dalla scheda del Municipio: resta il centralino.
+- **Calendario dei rifiuti**: la raccolta in più per pannolini e pannoloni si chiede solo all'URP, non più anche all'Anagrafe e nelle delegazioni.
 
 ## Pagine · 16 dicembre 2026
 
