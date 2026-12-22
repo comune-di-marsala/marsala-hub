@@ -7,6 +7,14 @@ Le versioni sono quelle del kit MRS (`VERSIONE_KIT` in `sistema/sistema.py`). Il
 - **«Dove si fa?»**: cambio di residenza e cambio di indirizzo si fanno di persona solo nella sede centrale (Anagrafe del Municipio), non nelle delegazioni. Tolto il numero diretto dell'Anagrafe dai contatti e dalla scheda del Municipio: resta il centralino.
 - **Calendario dei rifiuti**: la raccolta in più per pannolini e pannoloni si chiede solo all'URP, non più anche all'Anagrafe e nelle delegazioni.
 
+## Pagine · 20 dicembre 2026
+
+- **Trasporto pubblico**: navette gratuite delle feste (Stadio – centro e presepi viventi di Gravano e Ciavolo) nella mappa, negli orari e nell'indice, con il riconoscimento in tempo reale dei bus che le fanno. Dopo il 6 gennaio 2027 spariscono da sole.
+
+## Pagine · 18 dicembre 2026
+
+- **Divieti di sosta per la pulizia delle strade**: in via Francesco Struppa il divieto è dalle 00.00 alle 06.00 (prima 22.00 – 07.00), martedì e venerdì.
+
 ## Pagine · 16 dicembre 2026
 
 - **«Dove si fa?»**: il condono edilizio diventa una voce a sé, allo Sportello unico per l'edilizia (SUE), che ne ha la competenza; «Abusivismo edilizio» resta all'Urbanistica e rimanda al SUE. La ricerca trova il SUE anche con «condono» e «sanatoria».
